@@ -91,6 +91,26 @@
             "warnings": 0,
             "unresolvedLinks": 0
         },
+        "ldap": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
+        "csv-export": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
+        "soft-delete": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
+        "time-picker": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
         "dynamicform": {
             "errors": 0,
             "warnings": 0,
@@ -142,6 +162,11 @@
             "unresolvedLinks": 0
         },
         "html-svg": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
+        "debug-core": {
             "errors": 0,
             "warnings": 0,
             "unresolvedLinks": 0

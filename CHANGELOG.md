@@ -107,3 +107,8 @@
 - docs: integrate DynamicForm, Diff, Foxy, Scaffold and Yii3 Debug; update API generation, package skills and documentation dependencies.
 - feat(docs): integrate UI Awesome guides, APIs and skills; fix empty API catalogs; add ecosystem and collection selections.
 - docs: integrate Coding Standard guides and package skill into the documentation site.
+- docs: integrate Debug Core documentation, API reference and package skill.
+- docs: integrate TimePicker guides, API reference and package skill.
+- docs: integrate Soft Delete guides, API reference and package skill.
+- docs: integrate CSV Export guides, API reference and package skill.
+- docs: integrate LDAP guides and API reference into the documentation site.

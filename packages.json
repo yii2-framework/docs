@@ -271,6 +271,87 @@
         "skillsDir": "skills"
     },
     {
+        "name": "ldap",
+        "title": "LDAP",
+        "repo": "https://github.com/yii2-extensions/ldap",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "yii2\\extensions\\ldap",
+        "localPath": "../../yii2-extensions/ldap",
+        "packagist": "yii2-extensions/ldap",
+        "order": [
+            "installation",
+            "configuration",
+            "examples",
+            "agents",
+            "testing"
+        ],
+        "skillsDir": "skills"
+    },
+    {
+        "name": "csv-export",
+        "title": "CSV Export",
+        "repo": "https://github.com/yii2-extensions/csv-export",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "yii2\\extensions\\csvexport",
+        "localPath": "../../yii2-extensions/csv-export",
+        "packagist": "yii2-extensions/csv-export",
+        "order": [
+            "installation",
+            "configuration",
+            "examples",
+            "agents",
+            "testing"
+        ],
+        "skillsDir": "skills"
+    },
+    {
+        "name": "soft-delete",
+        "title": "Soft Delete",
+        "repo": "https://github.com/yii2-extensions/soft-delete",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "yii2\\extensions\\softdelete",
+        "localPath": "../../yii2-extensions/soft-delete",
+        "packagist": "yii2-extensions/soft-delete",
+        "order": [
+            "installation",
+            "configuration",
+            "examples",
+            "agents",
+            "testing"
+        ],
+        "skillsDir": "skills"
+    },
+    {
+        "name": "time-picker",
+        "title": "TimePicker",
+        "repo": "https://github.com/yii2-extensions/time-picker",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "yii2\\extensions\\timepicker",
+        "localPath": "../../yii2-extensions/time-picker",
+        "packagist": "yii2-extensions/time-picker",
+        "order": [
+            "installation",
+            "configuration",
+            "examples",
+            "data-contract",
+            "agents",
+            "testing"
+        ],
+        "skillsDir": "skills"
+    },
+    {
         "name": "dynamicform",
         "title": "DynamicForm",
         "repo": "https://github.com/yii2-extensions/dynamicform",
@@ -352,6 +433,20 @@
             "console",
             "testing"
         ]
+    },
+    {
+        "name": "debug-core",
+        "title": "Debug Core",
+        "repo": "https://github.com/php-forge/debug-core",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "PHPForge\\Debug",
+        "localPath": "../../php-forge/debug-core",
+        "packagist": "php-forge/debug-core",
+        "order": ["agents"],
+        "skillsDir": "skills"
     },
     {
         "name": "yii3-debug",

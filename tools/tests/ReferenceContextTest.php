@@ -62,6 +62,13 @@ final class ReferenceContextTest extends TestCase
                 private $secret;
                 /** Private helper. */
                 private function hidden() {}
+                /** Private limit. */
+                private const SECRET_LIMIT = 4;
+                /**
+                 * Internal limit.
+                 * @internal
+                 */
+                public const INTERNAL_LIMIT = 5;
                 /**
                  * Internal state.
                  * @internal
@@ -81,6 +88,12 @@ final class ReferenceContextTest extends TestCase
                  * @param string $promoted Promoted field description.
                  */
                 public function __construct(public string $promoted) {}
+            }
+            /** A fixture enum for references to cases. */
+            enum ExampleKind
+            {
+                /** An available case. */
+                case OPEN;
             }
             /** Child overrides the label accessor. */
             class ChildObject extends ParentObject
@@ -291,6 +304,36 @@ final class ReferenceContextTest extends TestCase
         unset($this->context->sourceUrls[$parent->name]);
         self::assertNull($resolver->resolve('internalHelper()', $child));
         self::assertNull($resolver->resolve('$internalState', $child));
+    }
+
+    public function testQualifiedSelfAndExcludedConstantsResolveOnlyToTheirOwnSource(): void
+    {
+        $type = $this->context->classes['fixture\\ParentObject'];
+        $url = 'https://example.test/source/ParentObject.php';
+        $this->context->sourceUrls[$type->name] = $url;
+        $resolver = new LinkResolver($this->context);
+        $reflector = $this->context->reflectors[$type->name];
+        $constants = [];
+
+        foreach ($reflector->getConstants() as $constant) {
+            $constants[$constant->getName()] = $constant->getLocation()->getLineNumber();
+        }
+
+        foreach (['self::SECRET_LIMIT', '\\fixture\\self::SECRET_LIMIT'] as $target) {
+            self::assertSame($url . '#L' . $constants['SECRET_LIMIT'], $resolver->resolve($target, $type)->externalUrl);
+        }
+
+        self::assertSame($url . '#L' . $constants['INTERNAL_LIMIT'],
+            $resolver->resolve('self::INTERNAL_LIMIT', $type)->externalUrl);
+        self::assertStringStartsWith($url . '#L', $resolver->resolve('\\fixture\\self::hidden()', $type)->externalUrl);
+        self::assertNull($resolver->resolve('self::NOT_A_CONSTANT', $type));
+        self::assertNull($resolver->resolve('\\other\\self::hidden()', $type));
+        self::assertStringStartsWith($url . '#L', $resolver->resolve('self::hidden', $type)->externalUrl);
+
+        $enum = $this->context->enums['fixture\\ExampleKind'];
+        self::assertSame('fixture\\ExampleKind', $resolver->resolve('self::OPEN', $enum)->type);
+        self::assertSame('fixture\\ExampleKind', $resolver->resolve('\\fixture\\self::OPEN', $enum)->type);
+        self::assertNull($resolver->resolve('self::MISSING', $enum));
     }
 
     public function testGenuinelyUndocumentedFieldStillProducesWarnings(): void

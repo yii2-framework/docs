@@ -89,6 +89,12 @@ final class LinkResolver
         if (($position = strpos($target, '::')) !== false) {
             $typeName = substr($target, 0, $position);
             $member = substr($target, $position + 2);
+
+            // phpDocumentor may qualify `self` in an inline reference as `\<namespace>\self`.
+            if ($context !== null && strtolower(ltrim($typeName, '\\')) === strtolower($context->namespace . '\\self')) {
+                $typeName = 'self';
+            }
+
             $type = $this->findTypeInContexts($typeName, $context);
 
             if ($type === null) {
@@ -419,7 +425,11 @@ final class LinkResolver
             return null;
         }
 
-        $subjects = str_starts_with($member, '$') ? $reflector->getProperties() : $reflector->getMethods();
+        $subjects = str_starts_with($member, '$')
+            ? $reflector->getProperties()
+            : (str_ends_with($member, '()')
+                ? $reflector->getMethods()
+                : [...$reflector->getMethods(), ...$reflector->getConstants()]);
         $name = str_starts_with($member, '$') ? substr($member, 1) : rtrim($member, '()');
 
         foreach ($subjects as $subject) {
