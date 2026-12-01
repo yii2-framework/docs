@@ -1,0 +1,34 @@
+{
+    "id": "php-forge/debug-core",
+    "name": "Debug Core",
+    "summary": "Framework-agnostic snapshots, storage and shared frontend for PHP debugger adapters.",
+    "family": "php-forge",
+    "topic": "quality-debugging",
+    "tags": ["debug", "debugger", "profiling"],
+    "ecosystems": ["php"],
+    "kind": "library",
+    "php": ">=8.3",
+    "compatibility": [
+        {
+            "ecosystem": "php",
+            "constraint": ">=8.3",
+            "evidence": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json"
+        }
+    ],
+    "docsUrl": "/extensions/debug-core/",
+    "repository": "https://github.com/php-forge/debug-core",
+    "license": "BSD-3-Clause",
+    "maintainer": {
+        "name": "Wilmer Arambula",
+        "url": "https://github.com/terabytesoftw"
+    },
+    "relationship": "maintained",
+    "relationshipEvidence": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json",
+    "provenance": {
+        "ref": "main",
+        "commit": "f946bb94adf8282a796296e8a2adb1113af933a4",
+        "reviewedAt": "2026-11-16",
+        "url": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json",
+        "kind": "source"
+    }
+}

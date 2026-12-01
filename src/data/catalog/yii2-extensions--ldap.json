@@ -1,0 +1,34 @@
+{
+    "id": "yii2-extensions/ldap",
+    "name": "LDAP",
+    "summary": "Connect Yii2 to LDAP directories with native LdapRecord models, paginated user sync, and group membership management.",
+    "family": "yii2-extensions",
+    "topic": "security-auth",
+    "tags": ["ldap", "authentication", "directory"],
+    "ecosystems": ["yii2"],
+    "kind": "extension",
+    "php": "~8.3.25 || >=8.4.12",
+    "compatibility": [
+        {
+            "ecosystem": "yii2",
+            "constraint": "~2.0.55 || ^22.0@dev",
+            "evidence": "https://github.com/yii2-extensions/ldap/blob/d0e3b1737d8aa62071dc52956e777307daf33838/composer.json"
+        }
+    ],
+    "docsUrl": "/extensions/ldap/",
+    "repository": "https://github.com/yii2-extensions/ldap",
+    "license": "BSD-3-Clause",
+    "maintainer": {
+        "name": "Wilmer Arambula",
+        "url": "https://github.com/terabytesoftw"
+    },
+    "relationship": "maintained",
+    "relationshipEvidence": "https://github.com/yii2-extensions/ldap/blob/d0e3b1737d8aa62071dc52956e777307daf33838/composer.json",
+    "provenance": {
+        "ref": "main",
+        "commit": "d0e3b1737d8aa62071dc52956e777307daf33838",
+        "reviewedAt": "2026-11-30",
+        "url": "https://github.com/yii2-extensions/ldap/blob/d0e3b1737d8aa62071dc52956e777307daf33838/composer.json",
+        "kind": "source"
+    }
+}
