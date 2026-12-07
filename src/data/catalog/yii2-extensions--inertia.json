@@ -11,8 +11,8 @@
     "compatibility": [
         {
             "ecosystem": "yii2",
-            "constraint": "^22.0@dev",
-            "evidence": "https://github.com/yii2-extensions/inertia/blob/e256958c788d13382ce5f1f1ddce60556d656a78/composer.json"
+            "constraint": "~2.0.55 || ^22.0@dev",
+            "evidence": "https://github.com/yii2-extensions/inertia/blob/db9ad8295a0519b371ef6a097a169c11bb8dfc56/composer.json"
         }
     ],
     "docsUrl": "/extensions/inertia/",
@@ -23,18 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/yii2-extensions/inertia/blob/e256958c788d13382ce5f1f1ddce60556d656a78/composer.json",
+    "relationshipEvidence": "https://github.com/yii2-extensions/inertia/blob/db9ad8295a0519b371ef6a097a169c11bb8dfc56/composer.json",
     "provenance": {
-        "ref": "0.6.2",
-        "commit": "e256958c788d13382ce5f1f1ddce60556d656a78",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/yii2-extensions/inertia/blob/e256958c788d13382ce5f1f1ddce60556d656a78/composer.json",
+        "ref": "0.6.3",
+        "commit": "db9ad8295a0519b371ef6a097a169c11bb8dfc56",
+        "reviewedAt": "2026-12-07",
+        "url": "https://github.com/yii2-extensions/inertia/blob/db9ad8295a0519b371ef6a097a169c11bb8dfc56/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 753,
-        "downloadsTotal": 3999,
+        "downloadsMonthly": 624,
+        "downloadsTotal": 4695,
         "favers": 3,
-        "fetchedAt": "2026-10-25"
+        "fetchedAt": "2026-12-07"
     }
 }

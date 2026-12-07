@@ -30,5 +30,11 @@
         "reviewedAt": "2026-11-22",
         "url": "https://github.com/yii2-extensions/time-picker/blob/91747094366f8b46b27bffd5c50fea5e37de3b69/composer.json",
         "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 24,
+        "downloadsTotal": 192,
+        "favers": 2,
+        "fetchedAt": "2026-12-07"
     }
 }

@@ -37,5 +37,11 @@
         "reviewedAt": "2026-10-25",
         "url": "https://github.com/yii2-extensions/template/blob/46811d6f55888cae59390df93ff49e7a472c61e3/composer.json",
         "kind": "source"
+    },
+    "stats": {
+        "downloadsMonthly": 0,
+        "downloadsTotal": 0,
+        "favers": 1,
+        "fetchedAt": "2026-12-07"
     }
 }

@@ -19,7 +19,7 @@
         {
             "ecosystem": "yii2",
             "constraint": "~2.0.55 || ^22.0@dev",
-            "evidence": "https://github.com/yii2-extensions/filepond/blob/37162e9fdb996cbe25c47879741b06a5e0d24bc8/composer.json"
+            "evidence": "https://github.com/yii2-extensions/filepond/blob/04f83c8f520d0eb427cbc49f89768458209cbc1a/composer.json"
         }
     ],
     "docsUrl": "/extensions/filepond/",
@@ -30,18 +30,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/yii2-extensions/filepond/blob/37162e9fdb996cbe25c47879741b06a5e0d24bc8/composer.json",
+    "relationshipEvidence": "https://github.com/yii2-extensions/filepond/blob/04f83c8f520d0eb427cbc49f89768458209cbc1a/composer.json",
     "provenance": {
-        "ref": "0.2.1",
-        "commit": "37162e9fdb996cbe25c47879741b06a5e0d24bc8",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/yii2-extensions/filepond/blob/37162e9fdb996cbe25c47879741b06a5e0d24bc8/composer.json",
+        "ref": "0.2.2",
+        "commit": "04f83c8f520d0eb427cbc49f89768458209cbc1a",
+        "reviewedAt": "2026-12-07",
+        "url": "https://github.com/yii2-extensions/filepond/blob/04f83c8f520d0eb427cbc49f89768458209cbc1a/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 5,
-        "downloadsTotal": 743,
+        "downloadsMonthly": 15,
+        "downloadsTotal": 788,
         "favers": 2,
-        "fetchedAt": "2026-10-25"
+        "fetchedAt": "2026-12-07"
     }
 }
