@@ -1,516 +1,516 @@
 {
-  "topics": [
-    {
-      "id": "forms",
-      "title": "Build forms",
-      "description": "Choose fields, arrange labels, and collect input.",
-      "icon": "layers"
-    },
-    {
-      "id": "navigation",
-      "title": "Guide navigation",
-      "description": "Move between pages, steps, and sections.",
-      "icon": "shelf"
-    },
-    {
-      "id": "content",
-      "title": "Present content",
-      "description": "Reveal details, show images, and switch views.",
-      "icon": "book"
-    },
-    {
-      "id": "feedback",
-      "title": "Give feedback",
-      "description": "Show status, explain errors, and confirm actions.",
-      "icon": "play"
-    },
-    {
-      "id": "files",
-      "title": "Work with files",
-      "description": "Select, preview, crop, and store attachments.",
-      "icon": "file"
-    },
-    {
-      "id": "integration",
-      "title": "Connect components",
-      "description": "Use helpers, configure plugins, and respond to events.",
-      "icon": "api"
+    "topics": [
+        {
+            "id": "forms",
+            "title": "Build forms",
+            "description": "Choose fields, arrange labels, and collect input.",
+            "icon": "layers"
+        },
+        {
+            "id": "navigation",
+            "title": "Guide navigation",
+            "description": "Move between pages, steps, and sections.",
+            "icon": "shelf"
+        },
+        {
+            "id": "content",
+            "title": "Present content",
+            "description": "Reveal details, show images, and switch views.",
+            "icon": "book"
+        },
+        {
+            "id": "feedback",
+            "title": "Give feedback",
+            "description": "Show status, explain errors, and confirm actions.",
+            "icon": "play"
+        },
+        {
+            "id": "files",
+            "title": "Work with files",
+            "description": "Select, preview, crop, and store attachments.",
+            "icon": "file"
+        },
+        {
+            "id": "integration",
+            "title": "Connect components",
+            "description": "Use helpers, configure plugins, and respond to events.",
+            "icon": "api"
+        }
+    ],
+    "items": {
+        "bootstrap6/checkbox-and-radio-lists-1": {
+            "topic": "forms",
+            "group": "Checkbox and radio lists",
+            "variant": "",
+            "keywords": "Topics Plan PHP JavaScript Free Pro choices SignupForm multi-select single choice"
+        },
+        "bootstrap6/default-layout-1": {
+            "topic": "forms",
+            "group": "Form layouts",
+            "variant": "Stacked labels",
+            "keywords": "sign up email password remember labels"
+        },
+        "bootstrap6/horizontal-layout-1": {
+            "topic": "forms",
+            "group": "Form layouts",
+            "variant": "Horizontal labels",
+            "keywords": "horizontal labels grid signup"
+        },
+        "bootstrap6/horizontal-layout-2": {
+            "topic": "forms",
+            "group": "Form layouts",
+            "variant": "Custom label columns",
+            "keywords": "horizontal labels grid signup"
+        },
+        "bootstrap6/floating-layout-1": {
+            "topic": "forms",
+            "group": "Form layouts",
+            "variant": "Floating labels",
+            "keywords": "floating email label"
+        },
+        "bootstrap6/inline-layout-1": {
+            "topic": "forms",
+            "group": "Form layouts",
+            "variant": "Inline controls",
+            "keywords": "inline email remember single row"
+        },
+        "bootstrap6/select-range-static-control-and-input-group-1": {
+            "topic": "forms",
+            "group": "Field types",
+            "variant": "",
+            "keywords": "country Spain Venezuela volume username amount currency select range static control input group"
+        },
+        "bootstrap6/switch-1": {
+            "topic": "forms",
+            "group": "Switch",
+            "variant": "",
+            "keywords": "notify notifications on off checkbox"
+        },
+        "bootstrap6/range-1": {
+            "topic": "forms",
+            "group": "Range slider",
+            "variant": "",
+            "keywords": "volume mute max ticks bubble step"
+        },
+        "bootstrap6/datepicker-1": {
+            "topic": "forms",
+            "group": "Date picker",
+            "variant": "Earliest selectable date",
+            "keywords": "date calendar input"
+        },
+        "bootstrap6/datepicker-2": {
+            "topic": "forms",
+            "group": "Date picker",
+            "variant": "Inline range selection",
+            "keywords": "date calendar input"
+        },
+        "bootstrap6/chips-1": {
+            "topic": "forms",
+            "group": "Tag input",
+            "variant": "",
+            "keywords": "chips tags php yii"
+        },
+        "bootstrap6/combobox-1": {
+            "topic": "forms",
+            "group": "Combobox",
+            "variant": "",
+            "keywords": "choose fruit Apple Pear searchable selection"
+        },
+        "bootstrap6/otpinput-1": {
+            "topic": "forms",
+            "group": "One-time code",
+            "variant": "",
+            "keywords": "OTP input verification digits"
+        },
+        "bootstrap6/strength-1": {
+            "topic": "forms",
+            "group": "Password strength",
+            "variant": "",
+            "keywords": "password strength meter weak strong"
+        },
+        "bootstrap6/togglebuttongroup-1": {
+            "topic": "forms",
+            "group": "Toggle button group",
+            "variant": "",
+            "keywords": "bold italic formatting multiple selection"
+        },
+        "bootstrap6/button-1": {
+            "topic": "forms",
+            "group": "Buttons",
+            "variant": "",
+            "keywords": "save bold submit action"
+        },
+        "bootstrap6/buttongroup-1": {
+            "topic": "forms",
+            "group": "Button group",
+            "variant": "",
+            "keywords": "left middle right grouped actions"
+        },
+        "bootstrap6/buttontoolbar-1": {
+            "topic": "forms",
+            "group": "Button toolbar",
+            "variant": "",
+            "keywords": "numbers actions toolbar"
+        },
+        "bootstrap6/breadcrumbs-1": {
+            "topic": "navigation",
+            "group": "Breadcrumbs",
+            "variant": "Links from an array",
+            "keywords": "Home Library Data path links"
+        },
+        "bootstrap6/breadcrumbs-2": {
+            "topic": "navigation",
+            "group": "Breadcrumbs",
+            "variant": "BreadcrumbLink objects",
+            "keywords": "Home Library Data path links"
+        },
+        "bootstrap6/nav-1": {
+            "topic": "navigation",
+            "group": "Navigation pills",
+            "variant": "Links from an array",
+            "keywords": "home docs guide API disabled menu"
+        },
+        "bootstrap6/nav-2": {
+            "topic": "navigation",
+            "group": "Navigation pills",
+            "variant": "NavItem objects",
+            "keywords": "home docs guide API disabled menu"
+        },
+        "bootstrap6/navbar-1": {
+            "topic": "navigation",
+            "group": "Navigation bar",
+            "variant": "",
+            "keywords": "my app menu home about responsive navbar"
+        },
+        "bootstrap6/navoverflow-1": {
+            "topic": "navigation",
+            "group": "Overflow navigation",
+            "variant": "",
+            "keywords": "Overview Reports overflow menu"
+        },
+        "bootstrap6/menu-1": {
+            "topic": "navigation",
+            "group": "Menu",
+            "variant": "Account menu with a trigger",
+            "keywords": "options account profile more settings submenu"
+        },
+        "bootstrap6/menu-2": {
+            "topic": "navigation",
+            "group": "Menu",
+            "variant": "MenuItem objects",
+            "keywords": "options account profile more settings submenu"
+        },
+        "bootstrap6/buttonmenu-1": {
+            "topic": "navigation",
+            "group": "Dropdown button",
+            "variant": "Actions menu",
+            "keywords": "action menu split button"
+        },
+        "bootstrap6/buttonmenu-2": {
+            "topic": "navigation",
+            "group": "Dropdown button",
+            "variant": "Split Save button",
+            "keywords": "action menu split button"
+        },
+        "bootstrap6/linkpager-1": {
+            "topic": "navigation",
+            "group": "Pagination",
+            "variant": "Compact page links",
+            "keywords": "LinkPager pagination links posts pages"
+        },
+        "bootstrap6/linkpager-2": {
+            "topic": "navigation",
+            "group": "Pagination",
+            "variant": "Pager in a ListView",
+            "keywords": "LinkPager pagination links posts pages"
+        },
+        "bootstrap6/stepper-1": {
+            "topic": "navigation",
+            "group": "Step indicator",
+            "variant": "Checkout steps",
+            "keywords": "stepper walkthrough workflow steps"
+        },
+        "bootstrap6/stepper-2": {
+            "topic": "navigation",
+            "group": "Step indicator",
+            "variant": "Responsive account steps",
+            "keywords": "stepper walkthrough workflow steps"
+        },
+        "bootstrap6/stepper-3": {
+            "topic": "navigation",
+            "group": "Step indicator",
+            "variant": "StepItem objects",
+            "keywords": "stepper walkthrough workflow steps"
+        },
+        "bootstrap6/accordion-1": {
+            "topic": "content",
+            "group": "Accordion",
+            "variant": "Questions from an array",
+            "keywords": "questions answers FAQ open disclosure what is yii"
+        },
+        "bootstrap6/accordion-2": {
+            "topic": "content",
+            "group": "Accordion",
+            "variant": "AccordionItem objects",
+            "keywords": "questions answers FAQ open disclosure what is yii"
+        },
+        "bootstrap6/tabs-1": {
+            "topic": "content",
+            "group": "Tabs",
+            "variant": "Panes from an array",
+            "keywords": "Home Profile disabled pane panels"
+        },
+        "bootstrap6/tabs-2": {
+            "topic": "content",
+            "group": "Tabs",
+            "variant": "TabItem objects",
+            "keywords": "Home Profile disabled pane panels"
+        },
+        "bootstrap6/collapse-1": {
+            "topic": "content",
+            "group": "Collapsible section",
+            "variant": "Details button",
+            "keywords": "details hidden content show collapse"
+        },
+        "bootstrap6/collapse-2": {
+            "topic": "content",
+            "group": "Collapsible section",
+            "variant": "Styled toggle and panel",
+            "keywords": "details hidden content show collapse"
+        },
+        "bootstrap6/carousel-1": {
+            "topic": "content",
+            "group": "Image carousel",
+            "variant": "Slides from an array",
+            "keywords": "slides slideshow autoplay previous next pause"
+        },
+        "bootstrap6/carousel-2": {
+            "topic": "content",
+            "group": "Image carousel",
+            "variant": "CarouselItem objects",
+            "keywords": "slides slideshow autoplay previous next pause"
+        },
+        "bootstrap6/avatar-1": {
+            "topic": "content",
+            "group": "Avatar",
+            "variant": "",
+            "keywords": "profile picture initials WA"
+        },
+        "bootstrap6/popover-1": {
+            "topic": "content",
+            "group": "Popover",
+            "variant": "",
+            "keywords": "click contextual information"
+        },
+        "bootstrap6/tooltip-1": {
+            "topic": "content",
+            "group": "Tooltip",
+            "variant": "",
+            "keywords": "hover focus copied hint"
+        },
+        "bootstrap6/drawer-1": {
+            "topic": "content",
+            "group": "Filter drawer",
+            "variant": "",
+            "keywords": "show filters offcanvas slide-out panel"
+        },
+        "bootstrap6/toggler-1": {
+            "topic": "content",
+            "group": "Content toggle",
+            "variant": "",
+            "keywords": "highlight show details toggle class"
+        },
+        "bootstrap6/alert-1": {
+            "topic": "feedback",
+            "group": "Alert",
+            "variant": "Dismissible success message",
+            "keywords": "inline message banner feedback"
+        },
+        "bootstrap6/alert-2": {
+            "topic": "feedback",
+            "group": "Alert",
+            "variant": "Persistent input warning",
+            "keywords": "inline message banner feedback"
+        },
+        "bootstrap6/dialog-1": {
+            "topic": "feedback",
+            "group": "Dialog",
+            "variant": "Delete confirmation with footer",
+            "keywords": "modal open close dismiss"
+        },
+        "bootstrap6/dialog-2": {
+            "topic": "feedback",
+            "group": "Dialog",
+            "variant": "Outlined trigger",
+            "keywords": "modal open close dismiss"
+        },
+        "bootstrap6/dialog-3": {
+            "topic": "feedback",
+            "group": "Dialog",
+            "variant": "Scrollable terms of service",
+            "keywords": "modal open close dismiss"
+        },
+        "bootstrap6/toast-1": {
+            "topic": "feedback",
+            "group": "Toast",
+            "variant": "Toast widget",
+            "keywords": "notification message hello world"
+        },
+        "bootstrap6/toast-2": {
+            "topic": "feedback",
+            "group": "Toast",
+            "variant": "Show on page load",
+            "keywords": "notification message hello world"
+        },
+        "bootstrap6/progress-1": {
+            "topic": "feedback",
+            "group": "Progress bar",
+            "variant": "Striped percentage",
+            "keywords": "progress indicator upload segments"
+        },
+        "bootstrap6/progress-2": {
+            "topic": "feedback",
+            "group": "Progress bar",
+            "variant": "Segmented bar from an array",
+            "keywords": "progress indicator upload segments"
+        },
+        "bootstrap6/progress-3": {
+            "topic": "feedback",
+            "group": "Progress bar",
+            "variant": "ProgressBar objects",
+            "keywords": "progress indicator upload segments"
+        },
+        "bootstrap6/spinner-1": {
+            "topic": "feedback",
+            "group": "Loading spinner",
+            "variant": "",
+            "keywords": "busy loading indicator"
+        },
+        "bootstrap6/placeholder-1": {
+            "topic": "feedback",
+            "group": "Loading placeholder",
+            "variant": "",
+            "keywords": "skeleton loading lines"
+        },
+        "bootstrap6/badge-1": {
+            "topic": "feedback",
+            "group": "Badge",
+            "variant": "",
+            "keywords": "new label status"
+        },
+        "bootstrap6/forms-1": {
+            "topic": "feedback",
+            "group": "Form errors",
+            "variant": "Model error summary",
+            "keywords": "signup form model validation invalid email error summary"
+        },
+        "bootstrap6/client-side-validation-styling-and-error-summary-1": {
+            "topic": "feedback",
+            "group": "Form errors",
+            "variant": "Validation styles and summary",
+            "keywords": "client side validation signup email invalid feedback"
+        },
+        "filepond/plain-input-1": {
+            "topic": "files",
+            "group": "File selection",
+            "variant": "Single attachment",
+            "keywords": "choose browse drop attachment single file"
+        },
+        "filepond/multiple-files-with-limits-1": {
+            "topic": "files",
+            "group": "File selection",
+            "variant": "Multiple files with limits",
+            "keywords": "multiple files upload limits size count"
+        },
+        "filepond/screenshots-pasted-from-the-clipboard-1": {
+            "topic": "files",
+            "group": "File selection",
+            "variant": "Paste a screenshot",
+            "keywords": "screenshot paste clipboard capture images"
+        },
+        "filepond/avatar-with-the-crop-editor-1": {
+            "topic": "files",
+            "group": "Image editing",
+            "variant": "Square avatar crop",
+            "keywords": "avatar square crop rotate flip image preview editor"
+        },
+        "filepond/image-transform-and-resolution-1": {
+            "topic": "files",
+            "group": "Image editing",
+            "variant": "Transform and check resolution",
+            "keywords": "image transform validation resolution dimensions resize"
+        },
+        "filepond/encoded-gallery-1": {
+            "topic": "files",
+            "group": "File previews",
+            "variant": "Encoded image gallery",
+            "keywords": "encoded image gallery multiple images"
+        },
+        "filepond/multiple-documents-with-pdf-previews-1": {
+            "topic": "files",
+            "group": "File previews",
+            "variant": "PDF documents",
+            "keywords": "PDF documents browser native viewer preview limits"
+        },
+        "filepond/update-form-with-a-stored-file-1": {
+            "topic": "files",
+            "group": "File previews",
+            "variant": "Previously stored image",
+            "keywords": "update existing attachment entry poster logo"
+        },
+        "filepond/multipart-upload-with-crop-1": {
+            "topic": "files",
+            "group": "Upload handling",
+            "variant": "Crop a multipart upload",
+            "keywords": "multipart upload apply crop submitted image PHP output"
+        },
+        "filepond/encoded-uploads-with-kept-files-1": {
+            "topic": "files",
+            "group": "Upload handling",
+            "variant": "Keep existing files",
+            "keywords": "keep existing image encoded files new upload PHP output"
+        },
+        "filepond/storing-every-submitted-file-1": {
+            "topic": "files",
+            "group": "Upload handling",
+            "variant": "Store all submitted files",
+            "keywords": "save every submitted attachment order PDF files PHP output"
+        },
+        "bootstrap6/widgets-as-fields-1": {
+            "topic": "integration",
+            "group": "Widgets as form fields",
+            "variant": "",
+            "keywords": "ActiveForm chips tags fruit combobox birthday datepicker"
+        },
+        "bootstrap6/html-helpers-1": {
+            "topic": "integration",
+            "group": "HTML helpers",
+            "variant": "",
+            "keywords": "badge email me card free pro Html helper markup"
+        },
+        "bootstrap6/plugin-options-and-client-events-1": {
+            "topic": "integration",
+            "group": "Plugin events",
+            "variant": "",
+            "keywords": "client events toast saved autohide JavaScript"
+        },
+        "bootstrap6/accessing-plugin-instances-with-import-1": {
+            "topic": "integration",
+            "group": "Module imports",
+            "variant": "",
+            "keywords": "JavaScript import bootstrap dialog getOrCreateInstance"
+        },
+        "filepond/extension-options-and-callbacks-1": {
+            "topic": "integration",
+            "group": "FilePond callbacks",
+            "variant": "",
+            "keywords": "extensions validate size rename file callback report"
+        },
+        "filepond/using-the-bundle-without-the-widget-1": {
+            "topic": "integration",
+            "group": "FilePond without a widget",
+            "variant": "",
+            "keywords": "asset bundle JavaScript input create manual mounting"
+        }
     }
-  ],
-  "items": {
-    "bootstrap6/checkbox-and-radio-lists-1": {
-      "topic": "forms",
-      "group": "Checkbox and radio lists",
-      "variant": "",
-      "keywords": "Topics Plan PHP JavaScript Free Pro choices SignupForm multi-select single choice"
-    },
-    "bootstrap6/default-layout-1": {
-      "topic": "forms",
-      "group": "Form layouts",
-      "variant": "Stacked labels",
-      "keywords": "sign up email password remember labels"
-    },
-    "bootstrap6/horizontal-layout-1": {
-      "topic": "forms",
-      "group": "Form layouts",
-      "variant": "Horizontal labels",
-      "keywords": "horizontal labels grid signup"
-    },
-    "bootstrap6/horizontal-layout-2": {
-      "topic": "forms",
-      "group": "Form layouts",
-      "variant": "Custom label columns",
-      "keywords": "horizontal labels grid signup"
-    },
-    "bootstrap6/floating-layout-1": {
-      "topic": "forms",
-      "group": "Form layouts",
-      "variant": "Floating labels",
-      "keywords": "floating email label"
-    },
-    "bootstrap6/inline-layout-1": {
-      "topic": "forms",
-      "group": "Form layouts",
-      "variant": "Inline controls",
-      "keywords": "inline email remember single row"
-    },
-    "bootstrap6/select-range-static-control-and-input-group-1": {
-      "topic": "forms",
-      "group": "Field types",
-      "variant": "",
-      "keywords": "country Spain Venezuela volume username amount currency select range static control input group"
-    },
-    "bootstrap6/switch-1": {
-      "topic": "forms",
-      "group": "Switch",
-      "variant": "",
-      "keywords": "notify notifications on off checkbox"
-    },
-    "bootstrap6/range-1": {
-      "topic": "forms",
-      "group": "Range slider",
-      "variant": "",
-      "keywords": "volume mute max ticks bubble step"
-    },
-    "bootstrap6/datepicker-1": {
-      "topic": "forms",
-      "group": "Date picker",
-      "variant": "Earliest selectable date",
-      "keywords": "date calendar input"
-    },
-    "bootstrap6/datepicker-2": {
-      "topic": "forms",
-      "group": "Date picker",
-      "variant": "Inline range selection",
-      "keywords": "date calendar input"
-    },
-    "bootstrap6/chips-1": {
-      "topic": "forms",
-      "group": "Tag input",
-      "variant": "",
-      "keywords": "chips tags php yii"
-    },
-    "bootstrap6/combobox-1": {
-      "topic": "forms",
-      "group": "Combobox",
-      "variant": "",
-      "keywords": "choose fruit Apple Pear searchable selection"
-    },
-    "bootstrap6/otpinput-1": {
-      "topic": "forms",
-      "group": "One-time code",
-      "variant": "",
-      "keywords": "OTP input verification digits"
-    },
-    "bootstrap6/strength-1": {
-      "topic": "forms",
-      "group": "Password strength",
-      "variant": "",
-      "keywords": "password strength meter weak strong"
-    },
-    "bootstrap6/togglebuttongroup-1": {
-      "topic": "forms",
-      "group": "Toggle button group",
-      "variant": "",
-      "keywords": "bold italic formatting multiple selection"
-    },
-    "bootstrap6/button-1": {
-      "topic": "forms",
-      "group": "Buttons",
-      "variant": "",
-      "keywords": "save bold submit action"
-    },
-    "bootstrap6/buttongroup-1": {
-      "topic": "forms",
-      "group": "Button group",
-      "variant": "",
-      "keywords": "left middle right grouped actions"
-    },
-    "bootstrap6/buttontoolbar-1": {
-      "topic": "forms",
-      "group": "Button toolbar",
-      "variant": "",
-      "keywords": "numbers actions toolbar"
-    },
-    "bootstrap6/breadcrumbs-1": {
-      "topic": "navigation",
-      "group": "Breadcrumbs",
-      "variant": "Links from an array",
-      "keywords": "Home Library Data path links"
-    },
-    "bootstrap6/breadcrumbs-2": {
-      "topic": "navigation",
-      "group": "Breadcrumbs",
-      "variant": "BreadcrumbLink objects",
-      "keywords": "Home Library Data path links"
-    },
-    "bootstrap6/nav-1": {
-      "topic": "navigation",
-      "group": "Navigation pills",
-      "variant": "Links from an array",
-      "keywords": "home docs guide API disabled menu"
-    },
-    "bootstrap6/nav-2": {
-      "topic": "navigation",
-      "group": "Navigation pills",
-      "variant": "NavItem objects",
-      "keywords": "home docs guide API disabled menu"
-    },
-    "bootstrap6/navbar-1": {
-      "topic": "navigation",
-      "group": "Navigation bar",
-      "variant": "",
-      "keywords": "my app menu home about responsive navbar"
-    },
-    "bootstrap6/navoverflow-1": {
-      "topic": "navigation",
-      "group": "Overflow navigation",
-      "variant": "",
-      "keywords": "Overview Reports overflow menu"
-    },
-    "bootstrap6/menu-1": {
-      "topic": "navigation",
-      "group": "Menu",
-      "variant": "Account menu with a trigger",
-      "keywords": "options account profile more settings submenu"
-    },
-    "bootstrap6/menu-2": {
-      "topic": "navigation",
-      "group": "Menu",
-      "variant": "MenuItem objects",
-      "keywords": "options account profile more settings submenu"
-    },
-    "bootstrap6/buttonmenu-1": {
-      "topic": "navigation",
-      "group": "Dropdown button",
-      "variant": "Actions menu",
-      "keywords": "action menu split button"
-    },
-    "bootstrap6/buttonmenu-2": {
-      "topic": "navigation",
-      "group": "Dropdown button",
-      "variant": "Split Save button",
-      "keywords": "action menu split button"
-    },
-    "bootstrap6/linkpager-1": {
-      "topic": "navigation",
-      "group": "Pagination",
-      "variant": "Compact page links",
-      "keywords": "LinkPager pagination links posts pages"
-    },
-    "bootstrap6/linkpager-2": {
-      "topic": "navigation",
-      "group": "Pagination",
-      "variant": "Pager in a ListView",
-      "keywords": "LinkPager pagination links posts pages"
-    },
-    "bootstrap6/stepper-1": {
-      "topic": "navigation",
-      "group": "Step indicator",
-      "variant": "Checkout steps",
-      "keywords": "stepper walkthrough workflow steps"
-    },
-    "bootstrap6/stepper-2": {
-      "topic": "navigation",
-      "group": "Step indicator",
-      "variant": "Responsive account steps",
-      "keywords": "stepper walkthrough workflow steps"
-    },
-    "bootstrap6/stepper-3": {
-      "topic": "navigation",
-      "group": "Step indicator",
-      "variant": "StepItem objects",
-      "keywords": "stepper walkthrough workflow steps"
-    },
-    "bootstrap6/accordion-1": {
-      "topic": "content",
-      "group": "Accordion",
-      "variant": "Questions from an array",
-      "keywords": "questions answers FAQ open disclosure what is yii"
-    },
-    "bootstrap6/accordion-2": {
-      "topic": "content",
-      "group": "Accordion",
-      "variant": "AccordionItem objects",
-      "keywords": "questions answers FAQ open disclosure what is yii"
-    },
-    "bootstrap6/tabs-1": {
-      "topic": "content",
-      "group": "Tabs",
-      "variant": "Panes from an array",
-      "keywords": "Home Profile disabled pane panels"
-    },
-    "bootstrap6/tabs-2": {
-      "topic": "content",
-      "group": "Tabs",
-      "variant": "TabItem objects",
-      "keywords": "Home Profile disabled pane panels"
-    },
-    "bootstrap6/collapse-1": {
-      "topic": "content",
-      "group": "Collapsible section",
-      "variant": "Details button",
-      "keywords": "details hidden content show collapse"
-    },
-    "bootstrap6/collapse-2": {
-      "topic": "content",
-      "group": "Collapsible section",
-      "variant": "Styled toggle and panel",
-      "keywords": "details hidden content show collapse"
-    },
-    "bootstrap6/carousel-1": {
-      "topic": "content",
-      "group": "Image carousel",
-      "variant": "Slides from an array",
-      "keywords": "slides slideshow autoplay previous next pause"
-    },
-    "bootstrap6/carousel-2": {
-      "topic": "content",
-      "group": "Image carousel",
-      "variant": "CarouselItem objects",
-      "keywords": "slides slideshow autoplay previous next pause"
-    },
-    "bootstrap6/avatar-1": {
-      "topic": "content",
-      "group": "Avatar",
-      "variant": "",
-      "keywords": "profile picture initials WA"
-    },
-    "bootstrap6/popover-1": {
-      "topic": "content",
-      "group": "Popover",
-      "variant": "",
-      "keywords": "click contextual information"
-    },
-    "bootstrap6/tooltip-1": {
-      "topic": "content",
-      "group": "Tooltip",
-      "variant": "",
-      "keywords": "hover focus copied hint"
-    },
-    "bootstrap6/drawer-1": {
-      "topic": "content",
-      "group": "Filter drawer",
-      "variant": "",
-      "keywords": "show filters offcanvas slide-out panel"
-    },
-    "bootstrap6/toggler-1": {
-      "topic": "content",
-      "group": "Content toggle",
-      "variant": "",
-      "keywords": "highlight show details toggle class"
-    },
-    "bootstrap6/alert-1": {
-      "topic": "feedback",
-      "group": "Alert",
-      "variant": "Dismissible success message",
-      "keywords": "inline message banner feedback"
-    },
-    "bootstrap6/alert-2": {
-      "topic": "feedback",
-      "group": "Alert",
-      "variant": "Persistent input warning",
-      "keywords": "inline message banner feedback"
-    },
-    "bootstrap6/dialog-1": {
-      "topic": "feedback",
-      "group": "Dialog",
-      "variant": "Delete confirmation with footer",
-      "keywords": "modal open close dismiss"
-    },
-    "bootstrap6/dialog-2": {
-      "topic": "feedback",
-      "group": "Dialog",
-      "variant": "Outlined trigger",
-      "keywords": "modal open close dismiss"
-    },
-    "bootstrap6/dialog-3": {
-      "topic": "feedback",
-      "group": "Dialog",
-      "variant": "Scrollable terms of service",
-      "keywords": "modal open close dismiss"
-    },
-    "bootstrap6/toast-1": {
-      "topic": "feedback",
-      "group": "Toast",
-      "variant": "Toast widget",
-      "keywords": "notification message hello world"
-    },
-    "bootstrap6/toast-2": {
-      "topic": "feedback",
-      "group": "Toast",
-      "variant": "Show on page load",
-      "keywords": "notification message hello world"
-    },
-    "bootstrap6/progress-1": {
-      "topic": "feedback",
-      "group": "Progress bar",
-      "variant": "Striped percentage",
-      "keywords": "progress indicator upload segments"
-    },
-    "bootstrap6/progress-2": {
-      "topic": "feedback",
-      "group": "Progress bar",
-      "variant": "Segmented bar from an array",
-      "keywords": "progress indicator upload segments"
-    },
-    "bootstrap6/progress-3": {
-      "topic": "feedback",
-      "group": "Progress bar",
-      "variant": "ProgressBar objects",
-      "keywords": "progress indicator upload segments"
-    },
-    "bootstrap6/spinner-1": {
-      "topic": "feedback",
-      "group": "Loading spinner",
-      "variant": "",
-      "keywords": "busy loading indicator"
-    },
-    "bootstrap6/placeholder-1": {
-      "topic": "feedback",
-      "group": "Loading placeholder",
-      "variant": "",
-      "keywords": "skeleton loading lines"
-    },
-    "bootstrap6/badge-1": {
-      "topic": "feedback",
-      "group": "Badge",
-      "variant": "",
-      "keywords": "new label status"
-    },
-    "bootstrap6/forms-1": {
-      "topic": "feedback",
-      "group": "Form errors",
-      "variant": "Model error summary",
-      "keywords": "signup form model validation invalid email error summary"
-    },
-    "bootstrap6/client-side-validation-styling-and-error-summary-1": {
-      "topic": "feedback",
-      "group": "Form errors",
-      "variant": "Validation styles and summary",
-      "keywords": "client side validation signup email invalid feedback"
-    },
-    "filepond/plain-input-1": {
-      "topic": "files",
-      "group": "File selection",
-      "variant": "Single attachment",
-      "keywords": "choose browse drop attachment single file"
-    },
-    "filepond/multiple-files-with-limits-1": {
-      "topic": "files",
-      "group": "File selection",
-      "variant": "Multiple files with limits",
-      "keywords": "multiple files upload limits size count"
-    },
-    "filepond/screenshots-pasted-from-the-clipboard-1": {
-      "topic": "files",
-      "group": "File selection",
-      "variant": "Paste a screenshot",
-      "keywords": "screenshot paste clipboard capture images"
-    },
-    "filepond/avatar-with-the-crop-editor-1": {
-      "topic": "files",
-      "group": "Image editing",
-      "variant": "Square avatar crop",
-      "keywords": "avatar square crop rotate flip image preview editor"
-    },
-    "filepond/image-transform-and-resolution-1": {
-      "topic": "files",
-      "group": "Image editing",
-      "variant": "Transform and check resolution",
-      "keywords": "image transform validation resolution dimensions resize"
-    },
-    "filepond/encoded-gallery-1": {
-      "topic": "files",
-      "group": "File previews",
-      "variant": "Encoded image gallery",
-      "keywords": "encoded image gallery multiple images"
-    },
-    "filepond/multiple-documents-with-pdf-previews-1": {
-      "topic": "files",
-      "group": "File previews",
-      "variant": "PDF documents",
-      "keywords": "PDF documents browser native viewer preview limits"
-    },
-    "filepond/update-form-with-a-stored-file-1": {
-      "topic": "files",
-      "group": "File previews",
-      "variant": "Previously stored image",
-      "keywords": "update existing attachment entry poster logo"
-    },
-    "filepond/multipart-upload-with-crop-1": {
-      "topic": "files",
-      "group": "Upload handling",
-      "variant": "Crop a multipart upload",
-      "keywords": "multipart upload apply crop submitted image PHP output"
-    },
-    "filepond/encoded-uploads-with-kept-files-1": {
-      "topic": "files",
-      "group": "Upload handling",
-      "variant": "Keep existing files",
-      "keywords": "keep existing image encoded files new upload PHP output"
-    },
-    "filepond/storing-every-submitted-file-1": {
-      "topic": "files",
-      "group": "Upload handling",
-      "variant": "Store all submitted files",
-      "keywords": "save every submitted attachment order PDF files PHP output"
-    },
-    "bootstrap6/widgets-as-fields-1": {
-      "topic": "integration",
-      "group": "Widgets as form fields",
-      "variant": "",
-      "keywords": "ActiveForm chips tags fruit combobox birthday datepicker"
-    },
-    "bootstrap6/html-helpers-1": {
-      "topic": "integration",
-      "group": "HTML helpers",
-      "variant": "",
-      "keywords": "badge email me card free pro Html helper markup"
-    },
-    "bootstrap6/plugin-options-and-client-events-1": {
-      "topic": "integration",
-      "group": "Plugin events",
-      "variant": "",
-      "keywords": "client events toast saved autohide JavaScript"
-    },
-    "bootstrap6/accessing-plugin-instances-with-import-1": {
-      "topic": "integration",
-      "group": "Module imports",
-      "variant": "",
-      "keywords": "JavaScript import bootstrap dialog getOrCreateInstance"
-    },
-    "filepond/extension-options-and-callbacks-1": {
-      "topic": "integration",
-      "group": "FilePond callbacks",
-      "variant": "",
-      "keywords": "extensions validate size rename file callback report"
-    },
-    "filepond/using-the-bundle-without-the-widget-1": {
-      "topic": "integration",
-      "group": "FilePond without a widget",
-      "variant": "",
-      "keywords": "asset bundle JavaScript input create manual mounting"
-    }
-  }
 }
