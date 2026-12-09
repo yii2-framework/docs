@@ -1,0 +1,26 @@
+---
+import '../styles/demo-gallery.css';
+---
+<dialog id="demo-viewer" class="folio-viewer" aria-labelledby="viewer-title">
+  <header class="viewer-header">
+    <div><p data-owner></p><h2 id="viewer-title"></h2></div>
+    <button type="button" class="viewer-close" autofocus>Close</button>
+  </header>
+  <div class="viewer-bar">
+    <div role="tablist" aria-label="Example view">
+      <button type="button" role="tab" aria-controls="viewer-preview" id="viewer-live-tab">Live preview</button>
+      <button type="button" role="tab" aria-controls="viewer-code" id="viewer-code-tab">PHP source</button>
+    </div>
+    <button type="button" class="viewer-reset">Reset example</button>
+  </div>
+  <div role="tabpanel" id="viewer-preview" aria-labelledby="viewer-live-tab"></div>
+  <div role="tabpanel" id="viewer-code" aria-labelledby="viewer-code-tab" hidden>
+    <button type="button" class="viewer-copy">Copy PHP</button>
+    <pre tabindex="0"><code></code></pre>
+  </div>
+</dialog>
+<script>
+  import { initializeDemoViewer } from '../lib/demo-viewer';
+  const viewer = document.querySelector<HTMLDialogElement>('#demo-viewer');
+  if (viewer) initializeDemoViewer(viewer);
+</script>

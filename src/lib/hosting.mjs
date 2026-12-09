@@ -65,11 +65,15 @@ function readJson(file, fallback) {
  * @param {string} root Project root.
  * @param {{ name: string, title: string, status?: string, order?: string[], demos?: boolean, skillsDir?: string }}
  *   entry
- * @param {"extension" | "tool"} type
+ * @param {"extension" | "tool" | "package-guide"} type
  * @param {Record<string, { package?: string }>} skills Skills of `public/skills/index.json`, or `{}`.
  */
 function describe(root, entry, type, skills) {
-  const section = type === "tool" ? "development-tools" : "extensions";
+  const section = {
+    extension: "extensions",
+    tool: "development-tools",
+    "package-guide": "package-guides",
+  }[type];
   const directory = path.join(root, "src/content/docs", section, entry.name);
   const url = `/${section}/${entry.name}/`;
   const guide = existsSync(path.join(directory, "index.md"));
@@ -99,7 +103,7 @@ function describe(root, entry, type, skills) {
     : [];
 
   return {
-    name: entry.name,
+    name: type === "package-guide" ? entry.name.replace("/", "-") : entry.name,
     title: entry.title,
     description: guide
       ? (frontmatterField(path.join(directory, "index.md"), "description") ??
@@ -141,7 +145,8 @@ function readOnly(entries) {
 
 /**
  * Loads what the site hosts for each package, keyed by Composer id (`packagist` of `packages.json`; the framework
- * entry is left out). Tools of `tools.json` have no Composer id and are keyed `tool:<name>`. Each value is
+ * entry is left out) and the checked-in package guides of `package-guides.json`. Tools of `tools.json` have no
+ * Composer id and are keyed `tool:<name>`. Each value is
  * `{ name, title, description, type, status, guide, url, pages, reference, referenceUrl, demos, skill, agentSkill, skillUrl }`:
  * `guide` when the synced `index.md` exists, `pages` the landing page (`Overview`) and each page of the manifest
  * `order` that exists, with its frontmatter title and content path (`file`); `description` the landing page's; `skill` from `public/skills/index.json` (`null` when the index
@@ -160,6 +165,7 @@ export function loadHosting({ root = DEFAULT_ROOT } = {}) {
     ({ type }) => type !== "framework",
   );
   const tools = readJson(path.join(root, "tools.json"));
+  const guideSources = readJson(path.join(root, "package-guides.json"), []);
   const skills =
     readJson(path.join(root, "public/skills/index.json"), {}).skills ?? {};
   const hosting = readOnly([
@@ -169,6 +175,15 @@ export function loadHosting({ root = DEFAULT_ROOT } = {}) {
         entry.packagist,
         describe(root, entry, "extension", skills),
       ]),
+    ...guideSources.map(({ id, order }) => [
+      id,
+      describe(
+        root,
+        { name: id, title: getPackage(id).name, order },
+        "package-guide",
+        {},
+      ),
+    ]),
     ...tools.map((entry) => [
       `tool:${entry.name}`,
       describe(root, entry, "tool", skills),
@@ -224,23 +239,17 @@ export function displayOrder(records, hosting = loadHosting()) {
 }
 
 /**
- * Returns the catalog record of an extension guide landing page (route id `extensions/<name>`, English only), or
+ * Returns the catalog record of a hosted guide landing page (English only), or
  * `null` for any other page and for packages without a record.
  *
  * @param {string} routeId Starlight route or content entry id.
- * @param {ReadonlyMap<string, { type: string, name: string }>} [hosting]
+ * @param {ReadonlyMap<string, { url: string | null }>} [hosting]
  */
 export function guideLandingPackage(routeId, hosting = loadHosting()) {
-  const name = /^extensions\/([^/]+)$/.exec(routeId)?.[1];
-
-  if (name === undefined) {
-    return null;
-  }
+  if (!/^(extensions|package-guides)\//.test(routeId)) return null;
 
   for (const [id, value] of hosting) {
-    if (value.type === "extension" && value.name === name) {
-      return getPackage(id) ?? null;
-    }
+    if (value.url === `/${routeId}/`) return getPackage(id) ?? null;
   }
 
   return null;

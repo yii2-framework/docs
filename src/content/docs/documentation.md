@@ -16,6 +16,7 @@ before choosing one, use the [package directory](/docs/packages/).
 | Understand how a Yii application is organized | [Application structure](guide/structure-overview.md)                                                        |
 | Upgrade an existing application               | [Upgrading from Yii 2.0](guide/intro-upgrade-from-v2.md)                                                    |
 | Look up a class, method or property           | [API reference](api/index.md)                                                                               |
+| Try a widget before choosing it               | [Live examples](/docs/examples/)                                                                            |
 | Add a widget, integration or tool             | [Extension guides](#extension-guides) below, or compare options in the [package directory](/docs/packages/) |
 | Deploy and operate an application             | [Cookbook](cookbook/index.md)                                                                               |
 | Develop in containers                         | [Docker environments](development-tools/docker/index.md)                                                    |

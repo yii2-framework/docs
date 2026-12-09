@@ -9,6 +9,8 @@
         "build": "astro build",
         "postbuild": "node scripts/check-site.mjs && node scripts/llms-sizes.mjs && node scripts/check-skill-installation.mjs",
         "preview": "astro preview",
+        "folio:build": "FOLIO_PREVIEW_ORIGIN=http://127.0.0.1:4387 SYNC_LOCAL=1 npm run build",
+        "folio:preview": "FOLIO_PREVIEW_ORIGIN=http://127.0.0.1:4387 astro preview --host 127.0.0.1 --port 4387",
         "reference": "php tools/bin/reference",
         "astro": "astro",
         "demos": "php tools/bin/demos",

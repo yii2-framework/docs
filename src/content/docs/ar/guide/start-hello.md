@@ -1,5 +1,5 @@
 ---
-title: '<div dir="rtl">قل مرحبا - Saying Hello</div>'
+title: 'قل مرحبا - Saying Hello'
 description: 'في هذا الموضوع سنتعرف على كيفية إنشاء صفحة "Hello" جديدة في التطبيق الذي قمت بتثبيته، ولتحقيق ذلك، يجب عليك القيام بإنشاء action و view لهذه الصفحة.'
 ---
 

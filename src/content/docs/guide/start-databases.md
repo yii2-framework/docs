@@ -184,7 +184,7 @@ To limit the number of countries returned in each request, the query object is p
 - It's used in the view to display a pager consisting of a list of page buttons, as will be explained in
   the next subsection.
 
-Next, [all()](<https://www.yiiframework.com/doc/api/2.0/yii-db-activequery#all()-detail>) returns all `country` records based on the query results.
+Next, [[yii\db\ActiveQuery::all()|all()]] returns all `country` records based on the query results.
 
 At the end of the code, the `index` action renders a view named `index`, and passes the returned country data as well as the pagination
 information to it.

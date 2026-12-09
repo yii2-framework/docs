@@ -12,6 +12,7 @@ import { test } from "node:test";
 import { packages } from "../src/lib/catalog.mjs";
 import {
   displayOrder,
+  guideLandingPackage,
   hostedPackages,
   hostingFor,
   loadHosting,
@@ -133,4 +134,28 @@ test("unknown packages have no hosting and hosted entries are listed first", () 
     firstExternal === -1 ||
       ordered.slice(firstExternal).every(({ id }) => !hosted.has(id)),
   );
+});
+
+test("catalog guides use local reader routes for every chapter of each pinned edition", () => {
+  const sources = JSON.parse(
+    readFileSync(new URL("../package-guides.json", import.meta.url), "utf8"),
+  );
+  for (const { id, order } of sources) {
+    const guide = hostingFor(id);
+    assert.equal(guide?.url, `/package-guides/${id}/`);
+    assert.equal(guideLandingPackage(guide.url.slice(1, -1))?.id, id);
+    assert.deepEqual(
+      guide.pages.map((page) => page.slug),
+      ["", ...order],
+    );
+    const pkg = packages.find((record) => record.id === id);
+    for (const page of guide.pages) {
+      const text = readFileSync(
+        new URL(`../src/content/docs/${page.file}`, import.meta.url),
+        "utf8",
+      );
+      assert.ok(text.includes(pkg.provenance.commit), page.file);
+      assert.ok(page.url.startsWith(guide.url));
+    }
+  }
 });

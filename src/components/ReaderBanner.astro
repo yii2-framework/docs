@@ -1,0 +1,18 @@
+---
+import Default from "@astrojs/starlight/components/Banner.astro";
+import { readerContext } from "../lib/reader";
+
+const route = Astro.locals.starlightRoute;
+const context = route.hasSidebar && await readerContext(route, Astro.url.pathname);
+---
+
+<Default />
+{context && (
+  <nav class="reader-breadcrumbs" aria-label={route.entry.data.title} data-pagefind-ignore>
+    <ol>
+      <li><a href={route.siteTitleHref}>{route.siteTitle}</a></li>
+      {!context.isScopeRoot && <li><a href={context.scopeHref}>{context.scopeTitle}</a></li>}
+      <li aria-current="page">{route.entry.data.title}</li>
+    </ol>
+  </nav>
+)}

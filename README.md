@@ -54,6 +54,18 @@ npm run dev
 
 The site will be available at `http://localhost:4321/docs/`.
 
+### Preview the field guide on Omarchy
+
+Build the field guide from the local source checkouts and start the private
+preview from the repository root.
+
+```bash
+mise exec php@8.5 -- npm run folio:build
+npm run folio:preview
+```
+
+Open [the field guide](http://127.0.0.1:4387/docs/) in a browser on Omarchy.
+
 ## Build
 
 ```bash

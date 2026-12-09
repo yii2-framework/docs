@@ -22,9 +22,10 @@ import {
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { BUNDLE_LIMIT } from "../plugins/llms-sets.mjs";
+import { publishedOrigin } from "../src/site-meta.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const SITE = "https://yii2-framework.github.io";
+const SITE = process.env.FOLIO_PREVIEW_ORIGIN || publishedOrigin;
 const BASE = "/docs/";
 const SUFFIX = / \(~[0-9.]+k tokens\)$/;
 const LINK = /\]\(([^)\s]+)\)/;

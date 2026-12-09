@@ -25,7 +25,7 @@ export function contentPathToSlug(relativePath) {
  *
  * @param {string} href The link as written in the source.
  * @param {string} sourceRelative POSIX path of the source file relative to the content directory.
- * @returns {{ slug: string, hash: string } | null} The target slug and the `#fragment` (or `''`), or `null` when the
+ * @returns {{ slug: string, suffix: string } | null} The target slug and the query/fragment suffix (or `''`), or `null` when the
  * link is not a relative Markdown link inside the content directory.
  */
 export function resolveMarkdownLink(href, sourceRelative) {
@@ -38,7 +38,7 @@ export function resolveMarkdownLink(href, sourceRelative) {
     return null;
   }
 
-  const match = /^([^?#]+\.mdx?)(#.*)?$/.exec(href);
+  const match = /^([^?#]+\.mdx?)([?#].*)?$/.exec(href);
 
   if (!match) {
     return null;
@@ -52,7 +52,7 @@ export function resolveMarkdownLink(href, sourceRelative) {
     return null;
   }
 
-  return { slug: contentPathToSlug(target), hash: match[2] ?? "" };
+  return { slug: contentPathToSlug(target), suffix: match[2] ?? "" };
 }
 
 /**

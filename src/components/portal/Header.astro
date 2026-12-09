@@ -3,51 +3,62 @@ import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import LanguageSelect from '../LanguageSelect.astro';
 import { PROJECT_NAME } from '../../site-meta.mjs';
-import { NAVIGATION as navigation, currentNavigation } from '../../lib/navigation.mjs';
+import { NAVIGATION, currentNavigation } from '../../lib/navigation.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// Documentation covers the guide, API reference, extension and tool guides, Cookbook and project pages too.
 const current = currentNavigation(Astro.url.pathname, base);
-// `page` on the item's own page, `true` (current section) on the pages it covers.
-const active = (path: string) =>
-  current !== path ? undefined : Astro.url.pathname.replace(/\/?$/, '/') === `${base}${path}` ? 'page' : 'true';
-const { hasSidebar } = Astro.locals.starlightRoute;
+const active = (path: string) => current === path
+  ? Astro.url.pathname.replace(/\/?$/, '/') === base + path ? 'page' : 'true'
+  : undefined;
 ---
-
-<div class:list={['portal-header', { 'portal-header-sidebar': hasSidebar }]}>
-  <a class="portal-brand" href={base} aria-label={`${PROJECT_NAME} home`}>
-    <span class="portal-brand-symbol" aria-hidden="true">p<span>h</span>p</span>
+<div class="folio-mast">
+  <a class="folio-brand" href={base} aria-label={PROJECT_NAME + ' home'}>
+    <svg viewBox="0 0 36 36" width="35" height="35" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="8" fill="#243e88"/>
+      <path d="m7.7 11.2 10.3-4.4 10.3 4.4L18 16.3zM7.7 17.2l10.3 5.1 10.3-5.1M7.7 23.2 18 28.3l10.3-5.1"
+        stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
     <span>{PROJECT_NAME}</span>
   </a>
-  <nav class="portal-desktop-nav" aria-label="Main navigation">
-    {navigation.map(({ label, path }) => (
-      <a href={`${base}${path}`} aria-current={active(path)}>{label}</a>
+  <nav class="folio-nav" aria-label="Main navigation">
+    {NAVIGATION.map(({ path, label }) => (
+      <a href={base + path} aria-current={active(path)} aria-label={label}>
+        {path === "documentation/" ? <>
+          <span class="full-nav-label">{label}</span><span class="short-nav-label" aria-hidden="true">Docs</span>
+        </> : label}
+      </a>
     ))}
   </nav>
-  <div class="portal-header-tools">
+  <div class="folio-tools">
     <Search />
-    <ThemeSelect />
-    <span class="portal-language"><LanguageSelect /></span>
+    <details class="folio-settings">
+      <summary title="Library menu" aria-label="Library menu">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+        </svg>
+      </summary>
+      <div class="folio-tools-panel">
+        <nav aria-label="More from the library">
+          <a href={base + 'projects/'}>Collections</a>
+          <a href={base + 'contribute/'}>Propose a package</a>
+          <a href={base + 'about/'}>About the library</a>
+        </nav>
+        <ThemeSelect />
+        <LanguageSelect />
+      </div>
+    </details>
   </div>
-  <details class="portal-mobile-nav">
-    <summary aria-label="Main navigation">Explore</summary>
-    <nav aria-label="Mobile main navigation">
-      {navigation.map(({ label, path }) => (
-        <a href={`${base}${path}`} aria-current={active(path)}>{label}</a>
-      ))}
-      <a href={`${base}about/`}>About</a>
-    </nav>
-  </details>
 </div>
-
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('.portal-mobile-nav').forEach((menu) => {
+  const menu = document.querySelector<HTMLDetailsElement>('.folio-settings');
+  if (menu) {
     menu.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
+      if (event.key !== 'Escape') return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
     });
-    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
-  });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
 </script>

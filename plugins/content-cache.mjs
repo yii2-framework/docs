@@ -6,7 +6,7 @@ import path from "node:path";
  * `getDataStoreDir()` in `node_modules/astro/dist/content/paths.js`) writes it to `settings.dotAstroDir`
  * (`<root>/.astro/`) during `astro dev` and to `config.cacheDir` (default `./node_modules/.astro`) during
  * `astro build`: one `data-store.json` file, or a `data-store/` directory when `experimental.collectionStorage`
- * splits it into chunks. This repository sets neither `cacheDir` nor `collectionStorage`.
+ * splits it into chunks, as it does for the full documentation collection.
  */
 export const DATA_STORE_PATHS = Object.freeze([
   ".astro/data-store.json",

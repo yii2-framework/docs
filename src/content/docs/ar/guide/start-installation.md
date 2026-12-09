@@ -1,5 +1,5 @@
 ---
-title: '<div dir="rtl">تثبيت ال Yii</div>'
+title: 'تثبيت ال Yii'
 description: "يمكنك تثبيت ال Yii بطريقتين ، الأولى باستخدام مدير الحزم Composer أو عن طريق تنزيل Archive File."
 ---
 

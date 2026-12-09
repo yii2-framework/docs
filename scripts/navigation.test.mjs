@@ -13,6 +13,7 @@ test("documentation areas, including translations, mark Documentation as current
     "/docs/guide/start-installation/",
     "/docs/api/yii/base/widget/",
     "/docs/extensions/filepond/",
+    "/docs/package-guides/php-forge/vite/",
     "/docs/development-tools/docker/testing/",
     "/docs/cookbook/",
     "/docs/project/ai-agents/",
@@ -25,30 +26,25 @@ test("documentation areas, including translations, mark Documentation as current
   }
 });
 
-test("packages, projects and contribute pages mark their own item", () => {
+test("packages and examples mark their directory; general pages mark the library", () => {
   assert.equal(
     currentNavigation("/docs/packages/yii2-extensions/filepond/", "/docs/"),
     "packages/",
   );
   assert.equal(currentNavigation("/docs/packages/", "/docs"), "packages/");
-  assert.equal(currentNavigation("/docs/projects/", "/docs/"), "projects/");
-  assert.equal(currentNavigation("/docs/contribute/", "/docs/"), "contribute/");
-  assert.equal(currentNavigation("/docs/contribute", "/docs/"), "contribute/");
+  assert.equal(currentNavigation("/docs/examples/", "/docs/"), "examples/");
+  for (const path of ["", "ja/", "about/", "projects/", "contribute"]) {
+    assert.equal(currentNavigation("/docs/" + path, "/docs/"), "");
+  }
 });
 
 test("other pages mark no item", () => {
-  for (const path of [
-    "/docs/",
-    "/docs/about/",
-    "/docs/ja/",
-    "/docs/guidelines/",
-    "/elsewhere/guide/",
-  ]) {
+  for (const path of ["/docs/guidelines/", "/elsewhere/guide/"]) {
     assert.equal(currentNavigation(path, "/docs/"), null, path);
   }
   assert.deepEqual(
     NAVIGATION.map(({ label }) => label),
-    ["Packages", "Documentation", "Collections", "Contribute"],
+    ["Library", "Documentation", "Examples", "Packages"],
   );
 });
 

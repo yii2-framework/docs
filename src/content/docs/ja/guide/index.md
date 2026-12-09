@@ -158,7 +158,7 @@ All Rights Reserved.
 - [GridView](https://www.yiiframework.com/doc-2.0/yii-grid-gridview.html)
 - [ListView](https://www.yiiframework.com/doc-2.0/yii-widgets-listview.html)
 - [DetailView](https://www.yiiframework.com/doc-2.0/yii-widgets-detailview.html)
-- [ActiveForm](https://www.yiiframework.com/doc/guide/2.0/ja/input-forms#activerecord-based-forms-activeform)
+- [ActiveForm](input-forms.md#activerecord-based-forms-activeform)
 - [Pjax](https://www.yiiframework.com/doc-2.0/yii-widgets-pjax.html)
 - [Menu](https://www.yiiframework.com/doc-2.0/yii-widgets-menu.html)
 - [LinkPager](https://www.yiiframework.com/doc-2.0/yii-widgets-linkpager.html)

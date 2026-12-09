@@ -1,0 +1,7 @@
+---
+import Default from "@astrojs/starlight/components/PageSidebar.astro";
+import MobileTableOfContents from "@astrojs/starlight/components/MobileTableOfContents.astro";
+
+const route = Astro.locals.starlightRoute;
+---
+{route.hasSidebar ? route.toc && <MobileTableOfContents /> : <Default />}

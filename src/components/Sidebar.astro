@@ -1,29 +1,38 @@
 ---
-// Keep Starlight's native details/summary controls, styles, and mobile footer.
-import Default from '@astrojs/starlight/components/Sidebar.astro';
+import MobileMenuFooter from "@astrojs/starlight/components/MobileMenuFooter.astro";
+import SidebarSublist from "@astrojs/starlight/components/SidebarSublist.astro";
+import TableOfContents from "@astrojs/starlight/components/TableOfContents.astro";
+import { readerContext } from "../lib/reader";
+import { DOCS_VERSION, isFrameworkDocumentation } from "../site-meta.mjs";
+
+const route = Astro.locals.starlightRoute;
+const { scopeHref, scopeTitle, group } = await readerContext(route, Astro.url.pathname);
+const links = group?.entries.filter(item => item.type === "link") ?? [];
+const framework = isFrameworkDocumentation(route.id, route.locale);
 ---
 
-<Default />
-
-<script is:inline data-astro-rerun aria-hidden="true">
-  // Reset restored state, then reveal the active page. The index has no sidebar entry.
-  // Subsequent mouse, touch, and keyboard toggles stay native.
-  (() => {
-    const sidebar = document.currentScript?.closest('nav');
-    sidebar?.querySelectorAll('details').forEach((group) => {
-      group.open = false;
-    });
-    let active = sidebar?.querySelector('a[aria-current="page"]');
-    // API type pages are omitted from the menu: reveal their nearest namespace instead.
-    if (!active) {
-      active = Array.from(sidebar?.querySelectorAll('a[href]') ?? [])
-        .filter((link) => link.origin === window.location.origin && window.location.pathname.startsWith(link.pathname))
-        .sort((a, b) => b.pathname.length - a.pathname.length)[0];
-    }
-    let group = active?.closest('details');
-    while (group) {
-      group.open = true;
-      group = group.parentElement?.closest('details');
-    }
-  })();
-</script>
+<div class="reader-rail">
+  <a class="reader-cover" href={scopeHref}>
+    <span class="reader-cover-inner">
+      <span class="reader-edition">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 6.5C9 4.6 5.9 4.2 2.5 5.1v13.2c3.4-.9 6.5-.5 9.5 1.4 3-1.9 6.1-2.3 9.5-1.4V5.1c-3.4-.9-6.5-.5-9.5 1.4Zm0 0v13.2"/>
+        </svg>
+        {framework ? `Yii ${DOCS_VERSION}` : route.siteTitle}
+      </span>
+      <strong>{scopeTitle}</strong>
+    </span>
+  </a>
+  {group && links.length > 0 && (
+    <section class="reader-chapters" aria-labelledby="reader-chapter-title">
+      <h2 id="reader-chapter-title">{group.label}</h2>
+      <SidebarSublist sublist={links} />
+    </section>
+  )}
+  {route.toc && <div class="reader-section-list"><TableOfContents /></div>}
+  <details class="reader-all" open={!links.length && !route.toc}>
+    <summary>{Astro.locals.t("menuButton.accessibleLabel")}</summary>
+    <SidebarSublist sublist={route.sidebar} />
+  </details>
+</div>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

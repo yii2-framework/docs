@@ -1,0 +1,222 @@
+/* The Starlight splash supplies the shared masthead and footer. The cover owns its title and column width. */
+main:has(.folio-home) > .content-panel:first-child {
+    display: none;
+}
+main:has(.folio-home) > .content-panel:has(.folio-home) {
+    border: 0;
+    padding: clamp(1.5rem, 3.6vw, 3.4rem) clamp(1.1rem, 4.8vw, 4.25rem) 3rem;
+}
+main:has(.folio-home) .sl-container:has(.folio-home) {
+    margin-inline: auto;
+    max-width: 71.5rem;
+}
+.folio-home {
+    color: var(--folio-ink);
+    font: 400 1rem/1.55 var(--folio-sans);
+    text-align: start;
+}
+.folio-home :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.folio-home :where(h1, h2, .cover-title, .demo-description h3) {
+    font-family: var(--folio-serif);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -.04em;
+}
+.folio-home a { text-underline-offset: .19em; }
+.folio-home .home-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.folio-home .symbol {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.65;
+}
+.folio-home .field-guide {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    overflow: hidden;
+    background: var(--folio-sheet);
+    border: 1px solid var(--folio-line);
+    border-radius: 1rem;
+    box-shadow: 0 .8rem 2.5rem -1.8rem #3c50655c;
+}
+.folio-home .field-copy { align-self: center; padding: clamp(1.65rem, 3.6vw, 3.65rem); }
+.folio-home .byline {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-block-end: 1rem;
+    color: var(--folio-muted);
+    font-size: .85rem;
+    font-weight: 640;
+}
+.folio-home .byline span { width: 1.5rem; height: 2px; background: #bd5e32; }
+.folio-home h1 {
+    margin-inline-start: -.045em;
+    color: var(--folio-ink);
+    font-size: clamp(3.65rem, 6.05vw, 5.65rem);
+    line-height: .99;
+    letter-spacing: -.055em;
+}
+.folio-home .deck {
+    max-width: 28rem;
+    margin-block-start: 1.25rem;
+    color: var(--folio-muted);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.6;
+}
+.folio-home .home-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.65rem; }
+.folio-home .home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .56rem;
+    min-height: 2.8rem;
+    padding: .63rem 1.05rem;
+    border: 1px solid transparent;
+    border-radius: .42rem;
+    font-size: .93rem;
+    font-weight: 630;
+    line-height: 1.3;
+    text-decoration: none;
+}
+.folio-home .primary { color: white; background: #284bb4; }
+.folio-home .primary:hover { background: #1e388e; }
+.folio-home .secondary { color: var(--folio-ink); background: var(--folio-sheet); border-color: var(--folio-line); }
+.folio-home .secondary:hover { border-color: var(--folio-blue); }
+.folio-home .guide-cover {
+    display: flex;
+    min-height: 22rem;
+    padding: .75rem;
+    background: var(--folio-plate);
+    color: #f4f6ff;
+    text-decoration: none;
+}
+.folio-home .guide-cover:focus-visible { outline-offset: -.5rem; outline-color: #ffbf7a; }
+.folio-home .cover-frame {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: clamp(.85rem, 1.65vw, 1.55rem);
+    border: 1px solid #8295c975;
+    border-radius: .45rem;
+}
+.folio-home .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .55rem;
+    color: #e5eafa;
+    font-size: .83rem;
+}
+.folio-home .cover-meta span:first-child { display: flex; align-items: center; gap: .5rem; font-weight: 550; }
+.folio-home .cover-meta span:last-child {
+    padding: .13rem .55rem;
+    border: 1px solid #9aabdc82;
+    border-radius: 1rem;
+    font: 400 .76rem/1.55 var(--folio-mono);
+    letter-spacing: .025em;
+}
+.folio-home .cover-art { position: relative; min-height: 11rem; flex: 1; }
+.folio-home .cover-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.folio-home .cover-title { padding-block-start: .65rem; border-block-start: 1px solid #a8b8e16b; color: #f4f6ff; font-size: clamp(1.16rem, 1.7vw, 1.55rem); }
+.folio-home .guide-cover:hover .cover-title { text-decoration: underline; text-underline-offset: .2em; }
+.folio-home section + section { margin-block-start: clamp(1.85rem, 3.4vw, 3rem); }
+.folio-home .shelf-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin-block-end: 1.05rem; }
+.folio-home h2 { color: var(--folio-ink); font-size: clamp(1.75rem, 2.5vw, 2.3rem); }
+.folio-home .shelf-heading a, .folio-home .demo-link, .folio-home .chapter-link a { color: var(--folio-blue); font-size: .9rem; font-weight: 630; }
+.folio-home .feature-demo { display: grid; grid-template-columns: .82fr 1.18fr; overflow: hidden; border: 1px solid var(--folio-line); border-radius: .72rem; background: color-mix(in srgb, var(--folio-sheet) 89%, #5d88c6); }
+.folio-home .demo-description { align-self: center; padding: clamp(1.2rem, 2.35vw, 2rem); }
+.folio-home .demo-package { color: var(--folio-muted); font-size: .84rem; font-weight: 630; }
+.folio-home .demo-description h3 { margin-block: .28rem .4rem; color: var(--folio-ink); font-size: clamp(1.4rem, 2vw, 1.78rem); }
+.folio-home .demo-description h3 + p { color: var(--folio-muted); }
+.folio-home .demo-link { display: inline-flex; align-items: center; gap: .5rem; margin-block-start: .75rem; }
+.folio-home .demo-preview { display: grid; min-width: 0; align-items: center; padding: .6rem 1rem; background: var(--folio-sheet); border-inline-start: 1px solid var(--folio-line); }
+.folio-home .demo-preview iframe { display: block; width: 100%; height: 9rem; border: 0; }
+.folio-home .library-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.folio-home .library-book {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.28rem 1.15rem;
+    border: 1px solid var(--folio-line);
+    border-radius: .65rem;
+    background: var(--folio-sheet);
+    color: var(--folio-ink);
+    text-decoration: none;
+}
+.folio-home .library-book:hover, .folio-home .sample-row:hover { border-color: #8197c8; background: color-mix(in srgb, var(--folio-sheet) 96%, #709ded); }
+.folio-home .library-book h3, .folio-home .sample-name strong { color: var(--folio-ink); font-size: 1.06rem; font-weight: 680; letter-spacing: -.024em; }
+.folio-home .library-book p, .folio-home .sample-description, .folio-home .chapter-link { color: var(--folio-muted); font-size: .91rem; line-height: 1.48; }
+.folio-home .chapter-link { margin-block-start: 1rem; }
+.folio-home .book-spine {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 3.7rem;
+    flex: none;
+    border: 1px solid var(--rim);
+    border-radius: 3px 7px 7px 3px;
+    color: var(--color);
+    background: var(--tint);
+    box-shadow: inset 3px 0 0 var(--tint), inset 4px 0 0 var(--rim);
+}
+.folio-home .book-spine svg { width: 1.62rem; height: 1.62rem; margin-inline-start: .2rem; stroke-width: 1.4; }
+.folio-home .iris { --tint: #e8edfc; --rim: #b4c2eb; --color: #3658aa; }
+.folio-home .moss { --tint: #e2efeb; --rim: #aacbc0; --color: #286956; }
+.folio-home .bronze { --tint: #f8ebdc; --rim: #ddc0a2; --color: #8c562c; }
+.folio-home .package-samples { list-style: none; border-block-start: 1px solid var(--folio-line); }
+.folio-home .sample-row {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(13rem, 1.38fr) minmax(7rem, .55fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.05rem 1.1rem;
+    border-block-end: 1px solid var(--folio-line);
+    background: var(--folio-sheet);
+    text-decoration: none;
+}
+.folio-home .sample-name { display: grid; gap: .12rem; }
+.folio-home .sample-row code { color: var(--folio-muted); font: 400 .81rem/1.55 var(--folio-mono); overflow-wrap: anywhere; }
+@media (701px <= width <= 940px) {
+    .folio-home .library-book { align-items: flex-start; flex-direction: column; padding: 1rem; }
+    .folio-home .field-copy { padding: 1.65rem; }
+    .folio-home .guide-cover { min-height: 20rem; }
+}
+@media (width <= 700px) {
+    main:has(.folio-home) > .content-panel:has(.folio-home) { padding-block: 1.25rem 2.6rem; }
+    .folio-home .field-guide, .folio-home .feature-demo, .folio-home .library-shelf { grid-template-columns: minmax(0, 1fr); }
+    .folio-home .field-copy { padding: 1.6rem 1.35rem; }
+    .folio-home h1 { max-width: 13ch; font-size: clamp(2.95rem, 9vw, 3.85rem); }
+    .folio-home h1 br { display: none; }
+    .folio-home .byline { margin-block-end: .58rem; }
+    .folio-home .deck { margin-block-start: .72rem; font-size: 1rem; }
+    .folio-home .home-actions { margin-block-start: 1.08rem; }
+    .folio-home .guide-cover { min-height: 0; padding: .46rem; }
+    .folio-home .cover-frame { display: grid; grid-template: auto auto / 1fr 44%; align-content: center; gap: .45rem 0; min-height: 7.9rem; padding: 1.05rem; }
+    .folio-home .cover-meta { flex-wrap: wrap; justify-content: flex-start; gap: .32rem .6rem; font-size: .8rem; }
+    .folio-home .cover-meta span:first-child .symbol { display: none; }
+    .folio-home .cover-meta span:last-child { font-size: .71rem; }
+    .folio-home .cover-title { grid-area: 2 / 1; padding: 0; border: 0; font-size: 1.2rem; }
+    .folio-home .cover-art { grid-area: 1 / 2 / 3; min-height: 3.4rem; margin: -.85rem -.6rem -.85rem 0; }
+    .folio-home .shelf-heading { align-items: center; margin-block-end: .75rem; }
+    .folio-home .shelf-heading a { font-size: .85rem; }
+    .folio-home .demo-description { padding: 1.05rem 1.1rem; }
+    .folio-home .demo-preview { padding: .15rem; border-inline-start: 0; border-block-start: 1px solid var(--folio-line); }
+    .folio-home .library-shelf { gap: .58rem; }
+    .folio-home .library-book { padding: .85rem 1rem; }
+    .folio-home .book-spine { width: 2.66rem; height: 3.12rem; }
+    .folio-home .sample-row { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; padding: .8rem; }
+    .folio-home .sample-description { grid-row: 2; grid-column: 1 / -1; }
+    .folio-home .sample-requirement { grid-row: 1; grid-column: 2; }
+}
+@media (width <= 370px) {
+    .folio-home .field-copy { padding: 1.25rem 1.05rem; }
+    .folio-home h1 { font-size: 2.8rem; }
+    .folio-home .home-button { padding-inline: .75rem; }
+    .folio-home .cover-frame { grid-template-columns: 1fr 40%; }
+    .folio-home .shelf-heading h2 { font-size: 1.6rem; }
+}

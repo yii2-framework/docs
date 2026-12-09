@@ -13,6 +13,17 @@ type SidebarEntry =
   | { type: "link"; label: string; href: string; isCurrent: boolean }
   | { type: "group"; label: string; entries: SidebarEntry[] };
 
+/** The package catalog is a single Astro route shared by all Starlight languages. */
+function useSharedCatalog(entries: SidebarEntry[], localized: string, catalog: string) {
+  for (const entry of entries) {
+    if (entry.type === "group") {
+      useSharedCatalog(entry.entries, localized, catalog);
+    } else if (entry.href === localized) {
+      entry.href = catalog;
+    }
+  }
+}
+
 /** Returns the chain of sidebar entries that leads to the current page, outermost first. */
 function currentPath(entries: SidebarEntry[]): SidebarEntry[] | null {
   for (const entry of entries) {
@@ -85,6 +96,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const modified = route.lastUpdated
     ? route.lastUpdated.toISOString().slice(0, 10)
     : date;
+
+  if (route.locale) {
+    const catalog = new URL("packages/", homeUrl).pathname;
+    const localized = new URL(`${route.locale}/packages/`, homeUrl).pathname;
+    useSharedCatalog(route.sidebar, localized, catalog);
+    for (const entry of [route.pagination.prev, route.pagination.next]) {
+      if (entry?.href === localized) entry.href = catalog;
+    }
+  }
 
   const trail = currentPath(route.sidebar as SidebarEntry[]) ?? [];
   const crumbs = [

@@ -1,0 +1,9 @@
+---
+import PageTitleWithActions from "starlight-llm-actions/overrides/PageTitle.astro";
+
+const { id } = Astro.locals.starlightRoute.entry;
+// The field-guide cover and the package directory render their own accessible page heading.
+const hasCustomTitle = id === "" || id === "index" || id === "packages" || id.startsWith("packages/");
+---
+
+{!hasCustomTitle && <PageTitleWithActions />}

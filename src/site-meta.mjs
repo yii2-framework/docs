@@ -1,3 +1,6 @@
+/** Canonical origin of the published documentation. */
+export const publishedOrigin = "https://yii2-framework.github.io";
+
 /** Framework version documented by this site. */
 export const DOCS_VERSION = "22.0";
 
