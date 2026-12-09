@@ -1,61 +1,45 @@
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { visit } from 'unist-util-visit';
 import { pageUrl, resolveMarkdownLink } from './markdown-links.mjs';
 
+import { importedGuideSlugs, publishedHref } from './published-links.mjs';
+
 const CONTENT_DIR = fileURLToPath(new URL('../src/content/docs/', import.meta.url));
 
-/**
- * Resolves a relative Markdown link against the source file and returns the base-absolute page URL
- * (`/docs/guide/x/#a`), or `null` when the link is not a relative Markdown link.
- *
- * @param {string} href The link as written in the source.
- * @param {string} sourceRelative POSIX path of the source file relative to the content directory.
- * @param {string} base The Astro `base`, e.g. `/docs/`.
- * @returns {string | null}
- */
-export function resolveMarkdownHref(href, sourceRelative, base) {
+/** Resolve a browser link without changing its language, query or fragment. */
+export function resolveMarkdownHref(href, sourceRelative, base, published, imported = new Map()) {
+  const hosted = publishedHref(href, base, published, imported);
+  if (hosted !== null) return hosted;
   const target = resolveMarkdownLink(href, sourceRelative);
-
-  return target === null ? null : `${pageUrl(target.slug, base)}${target.hash}`;
+  return target === null ? null : pageUrl(target.slug, base) + target.suffix;
 }
 
+let imports;
+
 /**
- * Rewrites relative `.md` links to base-absolute page URLs resolved against the source file's location.
+ * Rewrite Markdown and raw anchor links before rehype-raw parses the document.
  *
- * Pages are served as directories (`guide/a.md` at `/docs/guide/a/`), so a relative `b/` emitted for `b.md` would
- * resolve under the current page. Links in raw HTML (`<a href="x.md">`) are rewritten too, because this plugin runs
- * before `rehype-raw` parses them.
- *
- * @param {{ base?: string }} [options] `base` is the Astro `base` option (default `/`).
+ * @param {{ base?: string, publishedUrl?: string }} [options]
  */
 export function rehypeFixLinks(options = {}) {
-  const base = `${(options.base ?? '/').replace(/\/+$/, '')}/`;
+  const base = options.base ?? '/';
+  const published = options.publishedUrl ? new URL(options.publishedUrl) : undefined;
+  imports ??= importedGuideSlugs(CONTENT_DIR);
 
   return (tree, file) => {
-    if (!file.path) {
-      return;
-    }
-
-    const sourceRelative = path.relative(CONTENT_DIR, file.path).split(path.sep).join('/');
-
-    if (sourceRelative.startsWith('../') || path.isAbsolute(sourceRelative)) {
-      return;
-    }
+    if (!file.path) return;
+    const source = path.relative(CONTENT_DIR, file.path).split(path.sep).join('/');
+    if (source.startsWith('../') || path.isAbsolute(source)) return;
+    const resolve = (href) => resolveMarkdownHref(href, source, base, published, imports) ?? href;
 
     visit(tree, (node) => {
       if (node.type === 'element' && node.tagName === 'a' && typeof node.properties?.href === 'string') {
-        const resolved = resolveMarkdownHref(node.properties.href, sourceRelative, base);
-
-        if (resolved !== null) {
-          node.properties.href = resolved;
-        }
-      } else if (node.type === 'raw' && node.value.includes('href=')) {
-        node.value = node.value.replace(/(\shref=")([^"]*)(")/g, (all, open, href, close) => {
-          const resolved = resolveMarkdownHref(href, sourceRelative, base);
-
-          return resolved === null ? all : `${open}${resolved}${close}`;
-        });
+        node.properties.href = resolve(node.properties.href);
+      } else if (node.type === 'raw' && /<a\s/i.test(node.value)) {
+        node.value = node.value.replace(/<a\s(?:[^>"']|"[^"]*"|'[^']*')*>/gi, (tag) =>
+          tag.replace(/(\shref\s*=\s*)(["'])(.*?)\2/i, (_, prefix, quote, href) =>
+            prefix + quote + resolve(href) + quote));
       }
     });
   };

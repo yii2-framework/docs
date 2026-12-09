@@ -112,3 +112,4 @@
 - docs: integrate Soft Delete guides, API reference and package skill.
 - docs: integrate CSV Export guides, API reference and package skill.
 - docs: integrate LDAP guides and API reference into the documentation site.
+- feat(portal): redesign the Astro prototype with local documentation, a package catalog grouped by task, and interactive demos that open in a modal.

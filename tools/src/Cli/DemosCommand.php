@@ -421,7 +421,7 @@ final class DemosCommand
     }
 
     /**
-     * Copies `tools/demos/frame.js` and `frame.css` (loaded by every demo page) to the published assets.
+     * Copies the shared frame scripts, styles and stored-file example artwork to the published assets.
      *
      * @throws RuntimeException When a file cannot be copied.
      */
@@ -431,7 +431,7 @@ final class DemosCommand
             throw new RuntimeException("Cannot create $dir.");
         }
 
-        foreach (['frame.js', 'frame.css'] as $file) {
+        foreach (['frame.js', 'frame.css', 'yii3_full_for_light.svg'] as $file) {
             if (!copy("{$this->root}/tools/demos/$file", "$dir/$file")) {
                 throw new RuntimeException("Cannot copy tools/demos/$file.");
             }

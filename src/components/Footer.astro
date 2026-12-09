@@ -5,9 +5,10 @@ const token = (
   import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN ??
   "3d393900d250422a8900b73549a7273f"
 ).trim();
-const origin = Astro.site?.origin;
+// Preview builds can use their own canonical origin. Only the published host sends analytics.
+const origin = "https://yii2-framework.github.io";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const enabled = import.meta.env.PROD && Boolean(token) && Boolean(origin);
+const enabled = import.meta.env.PROD && Boolean(token) && Astro.site?.origin === origin;
 ---
 
 <DefaultFooter />

@@ -477,7 +477,7 @@ function decodeEntities(text) {
  *
  * @returns {{ lines: string[], htmlTitle: string | null }}
  */
-function convertHtmlBlocks(lines) {
+function convertHtmlBlocks(lines, preservePictures = false) {
   let htmlTitle = null;
   const replace = (tag, convert) => {
     for (const [start, end] of htmlBlocks(lines, tag).reverse()) {
@@ -528,6 +528,8 @@ function convertHtmlBlocks(lines) {
       index === 0 ? [part] : ["", part],
     );
   });
+
+  if (preservePictures) return { lines, htmlTitle };
 
   replace("picture", (html) => {
     const wide =
@@ -887,7 +889,7 @@ export function convertPage(source, options) {
   let lines = source.replace(/\r\n?/g, "\n").split("\n");
 
   lines = dropComments(lines);
-  const html = convertHtmlBlocks(lines);
+  const html = convertHtmlBlocks(lines, options.preservePictures);
   lines = convertAlerts(html.lines);
   lines = convertBadges(lines);
   const extracted = extractTitle(lines);

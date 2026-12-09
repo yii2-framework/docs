@@ -1,0 +1,55 @@
+[
+    {
+        "id": "php-forge/inertia",
+        "order": [
+            "installation",
+            "configuration",
+            "examples",
+            "debugging",
+            "testing",
+            "changelog"
+        ]
+    },
+    {
+        "id": "php-forge/support",
+        "order": ["testing", "development", "changelog"]
+    },
+    {
+        "id": "php-forge/vite",
+        "order": [
+            "installation",
+            "configuration",
+            "manifest",
+            "examples",
+            "security",
+            "debugging",
+            "testing",
+            "changelog"
+        ]
+    },
+    {
+        "id": "yiisoft/bootstrap5",
+        "landing": "docs/guide/en/README.md",
+        "order": [
+            "package-overview",
+            "accordion",
+            "alert",
+            "breadcrumbs",
+            "button",
+            "button-group",
+            "button-toolbar",
+            "carousel",
+            "collapse",
+            "dropdown",
+            "modal",
+            "nav",
+            "navbar",
+            "offcanvas",
+            "progress",
+            "progress-stack",
+            "toast",
+            "internals",
+            "changelog"
+        ]
+    }
+]

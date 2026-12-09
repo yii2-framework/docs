@@ -96,7 +96,34 @@
     scheduled ||= window.requestAnimationFrame(measure);
   };
 
+  // Some documentation snippets configure an overlay without rendering an opener. Give those snippets a
+  // control in the preview so a reader can open the actual widget and repeat its interaction.
+  function addOverlayControl(main) {
+    const overlay = main?.querySelector(':scope > .menu, :scope > .toast, :scope > dialog.dialog');
+    if (!overlay) return;
+    const kind = overlay.matches('.menu') ? 'menu' : overlay.matches('.toast') ? 'toast' : 'dialog';
+    if (main.querySelector('[data-bs-toggle="' + kind + '"]')) return;
+    const bundle = document.querySelector('script[type="module"][src$="/bootstrap.bundle.min.js"]');
+    if (!bundle) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn-solid theme-primary';
+    button.textContent = { menu: 'Open menu', toast: 'Show toast', dialog: 'Open dialog' }[kind];
+    if (kind === 'toast') {
+      button.addEventListener('click', async () => {
+        const { Toast } = await import(bundle.src);
+        Toast.getOrCreateInstance(overlay).show();
+      });
+    } else {
+      button.dataset.bsToggle = kind;
+      button.dataset.bsTarget = '#' + CSS.escape(overlay.id);
+      if (kind === 'menu') button.setAttribute('aria-expanded', 'false');
+    }
+    overlay.before(button);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    addOverlayControl(document.getElementById('demo'));
     const resize = new ResizeObserver(schedule);
 
     resize.observe(document.body);

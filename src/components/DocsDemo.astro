@@ -1,10 +1,13 @@
 ---
+import DemoViewer from './DemoViewer.astro';
 // Defines the <docs-demo> element written by plugins/remark-demos.mjs on the extension examples pages: tabs for the
 // Preview (an <iframe> of the static demo page), PHP and HTML panels, with the keyboard pattern of the WAI-ARIA tabs
 // (arrow keys, Home, End). The demo page sizes its own <iframe> (public/demos/assets/frame/frame.js).
 ---
+<DemoViewer />
 
 <script>
+  import { openDemo } from '../lib/demo-viewer';
   class DocsDemo extends HTMLElement {
     connectedCallback(): void {
       if (this.dataset.ready !== undefined) {
@@ -32,6 +35,32 @@
         }
       };
 
+      const frame = this.querySelector<HTMLIFrameElement>('.docs-demo-preview iframe');
+      const parts = frame && new URL(frame.src).pathname.match(/\/demos\/([^/]+)\/([^/]+)\.html$/);
+      if (frame && parts) {
+        const key = parts[1] + '/' + parts[2];
+        const title = frame.title.replace(/ demo$/, '');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'docs-demo-expand';
+        button.textContent = 'Open in viewer';
+        button.dataset.demoKey = key;
+        button.setAttribute('aria-label', 'Open ' + title + ' in viewer');
+        button.setAttribute('aria-haspopup', 'dialog');
+        frame.after(button);
+        button.onclick = () => {
+          const code = this.querySelector<HTMLElement>('.docs-demo-php pre code');
+          const lines = code?.querySelectorAll('.ec-line .code');
+          const php = lines?.length
+            ? [...lines].map(line => (line.textContent ?? '').replace(/\n$/, '')).join('\n')
+            : code?.textContent ?? '';
+          openDemo({
+            key, title, url: frame.src, php,
+            owner: ({ bootstrap6: 'Bootstrap 6', filepond: 'FilePond' } as Record<string, string>)[parts[1]] ?? parts[1],
+          }, button);
+        };
+      }
+
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => select(tab, false));
         tab.addEventListener('keydown', (event) => {
@@ -53,6 +82,11 @@
       });
     }
   }
+
+  document.addEventListener('folio:resolve-demo', event => {
+    const key = (event as CustomEvent<string>).detail;
+    document.querySelector<HTMLButtonElement>('docs-demo button[data-demo-key="' + CSS.escape(key) + '"]')?.click();
+  });
 
   if (!customElements.get('docs-demo')) {
     customElements.define('docs-demo', DocsDemo);

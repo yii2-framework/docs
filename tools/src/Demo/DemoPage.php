@@ -17,6 +17,7 @@ use function ob_start;
 use function preg_replace_callback;
 use function rawurlencode;
 use function sprintf;
+use function str_replace;
 use function str_starts_with;
 
 use const ENT_QUOTES;
@@ -89,7 +90,15 @@ final class DemoPage
         echo "</body>\n</html>\n";
         $view->endPage();
 
-        return ['html' => (string) ob_get_clean(), 'assets' => $assets];
+        // The FilePond stored-file example uses this logo as its poster. Keep its original artwork available offline.
+        $logo = 'https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg';
+        $html = str_replace(
+            [$logo, str_replace('/', '\/', $logo)],
+            $this->frameUrl . '/yii3_full_for_light.svg',
+            (string) ob_get_clean(),
+        );
+
+        return ['html' => $html, 'assets' => $assets];
     }
 
     /**

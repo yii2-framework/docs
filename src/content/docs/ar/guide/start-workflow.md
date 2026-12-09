@@ -1,5 +1,5 @@
 ---
-title: '<div dir="rtl">تشغيل التطبيقات</div>'
+title: 'تشغيل التطبيقات'
 description: "بعد تثبيت ال Yii، سيكون لديك تطبيق Yii جاهز للعمل عليه ويمكن الوصول إليه عبر الرابط التالي: https://hostname/basic/web/index.php أو..."
 ---
 

@@ -147,7 +147,7 @@ export function hubMarkdown(section, options = {}) {
   const topics = options.topics ?? catalogTopics;
   const known = new Set(topics.map((topic) => topic.id));
   const extensions = entries.filter(
-    ([, hosted]) => hosted.type === "extension",
+    ([, hosted]) => hosted.type === "extension" || hosted.type === "package-guide",
   );
   const placed = extensions.map(([id, hosted]) => {
     const record = records.find((pkg) => pkg.id === id);

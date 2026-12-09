@@ -43,5 +43,9 @@ indent_size = 2
 indent_style = unset
 indent_size = unset
 
+[public/package-licenses/**/*.txt]
+indent_style = unset
+indent_size = unset
+
 [*.sh]
 switch_case_indent = true

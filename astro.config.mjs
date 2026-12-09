@@ -42,7 +42,7 @@ import {
 import { REFERENCE_ID } from "./plugins/reference-id.mjs";
 import starlightLlmActions from "starlight-llm-actions";
 import starlightLlmsTxt from "starlight-llms-txt";
-import { buildDate, DOCS_VERSION, PROJECT_NAME } from "./src/site-meta.mjs";
+import { buildDate, DOCS_VERSION, PROJECT_NAME, publishedOrigin } from "./src/site-meta.mjs";
 
 import {
   packages as catalogPackages,
@@ -51,7 +51,7 @@ import {
 } from "./src/lib/catalog.mjs";
 import { displayOrder, hostingFor, loadHosting } from "./src/lib/hosting.mjs";
 
-const site = "https://yii2-framework.github.io";
+const site = process.env.FOLIO_PREVIEW_ORIGIN || publishedOrigin;
 const base = "/docs";
 
 const locales = {
@@ -480,6 +480,14 @@ const portalSidebarGroup = {
   items: [{ label: "Packages", link: "/packages/" }, ...portalGroup.items],
 };
 
+// Package guides imported from their reviewed source revisions use the same reader and search.
+const additionalGuideGroups = [...loadHosting().values()]
+  .filter((guide) => guide.type === "package-guide")
+  .map((guide) => ({
+    label: guide.title,
+    items: guide.pages.map((page) => ({ label: page.title, slug: page.url.slice(1, -1) })),
+  }));
+
 const sidebar = [
   portalSidebarGroup,
   {
@@ -488,6 +496,7 @@ const sidebar = [
   },
   cookbookGroup,
   ...extensions,
+  ...(additionalGuideGroups.length ? [{ label: "Package guides", items: additionalGuideGroups }] : []),
   ...developmentTools,
   aiGroup,
   {
@@ -530,6 +539,7 @@ const groups = sidebarGroups(
     ...guideGroups,
     cookbookGroup,
     ...extensions,
+    ...additionalGuideGroups,
     ...developmentTools,
     ...reference,
     aiGroup,
@@ -647,6 +657,10 @@ const llmActionsOptions = {
 
 // https://astro.build/config
 export default defineConfig({
+  // The full guide and API exceed 140 MiB. Keep each virtual content module small enough for Vite to parse.
+  experimental: {
+    collectionStorage: { type: "chunked", chunkSize: 1024 * 1024 },
+  },
   site,
   base,
   vite: {
@@ -688,7 +702,7 @@ export default defineConfig({
       // rehypeReferenceWbr: break opportunities in the table code of API reference pages (HTML only).
       rehypePlugins: [
         rehypeHeadingIdsV5,
-        [rehypeFixLinks, { base }],
+        [rehypeFixLinks, { base, publishedUrl: publishedOrigin + base + "/" }],
         rehypeReferenceWbr,
       ],
     }),
@@ -704,6 +718,9 @@ export default defineConfig({
       ],
       components: {
         Header: "./src/components/portal/Header.astro",
+        PageTitle: "./src/components/portal/PageTitle.astro",
+        Banner: "./src/components/ReaderBanner.astro",
+        PageSidebar: "./src/components/ReaderPageSidebar.astro",
         Footer: "./src/components/Footer.astro",
         Sidebar: "./src/components/Sidebar.astro",
         LanguageSelect: "./src/components/LanguageSelect.astro",

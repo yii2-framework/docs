@@ -172,7 +172,7 @@ class CountryController extends Controller
 
 上記のコードを `controllers/CountryController.php` というファイルに保存します。
 
-最初に `index` アクションは `Country::find()` を呼び出します。この [find()](<https://www.yiiframework.com/doc/api/2.0/yii-db-activerecord#find()-detail>) メソッドが `country` テーブルからデータを取得するメソッドを提供する [ActiveQuery](https://www.yiiframework.com/doc/api/2.0/yii-db-activequery) クエリ・オブジェクトオブジェクトを生成します。
+最初に `index` アクションは `Country::find()` を呼び出します。この [[yii\db\ActiveRecord::find()|find()]] メソッドが `country` テーブルからデータを取得するメソッドを提供する [[yii\db\ActiveQuery|ActiveQuery]] クエリ・オブジェクトオブジェクトを生成します。
 
 一回のリクエストで返される国の数を制限するために、クエリ・オブジェクトは [[yii\data\Pagination]] オブジェクトの助けを借りてページ付けされます。
 `Pagination` オブジェクトは二つの目的に奉仕します。
@@ -182,7 +182,7 @@ class CountryController extends Controller
 - 次の項で説明されるように、一連のページ・ボタンからなるページャを
   ビューに表示するために使われます。
 
-次に、[all()](<https://www.yiiframework.com/doc/api/2.0/yii-db-activequery#all()-detail>) メソッドがクエリ結果に基づいて全ての `country` レコードを返します。
+次に、[[yii\db\ActiveQuery::all()|all()]] メソッドがクエリ結果に基づいて全ての `country` レコードを返します。
 
 コードの最後で、`index` アクションは `index` と言う名前のビューをレンダリングします。
 このときに、返された国データとそのページネーション情報がビューに渡されます。

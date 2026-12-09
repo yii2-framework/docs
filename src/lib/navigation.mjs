@@ -24,7 +24,11 @@ export const SITE_LOCALES = Object.freeze([
 
 /** Main navigation items (`path` is relative to the base) and the page prefixes each one covers. */
 export const NAVIGATION = Object.freeze([
-  { label: "Packages", path: "packages/", prefixes: ["packages/"] },
+  {
+    label: "Library",
+    path: "",
+    prefixes: ["about/", "projects/", "contribute/"],
+  },
   {
     label: "Documentation",
     path: "documentation/",
@@ -33,6 +37,7 @@ export const NAVIGATION = Object.freeze([
       "guide/",
       "api/",
       "extensions/",
+      "package-guides/",
       "development-tools/",
       "cookbook/",
       "project/",
@@ -40,8 +45,8 @@ export const NAVIGATION = Object.freeze([
       "ecosystems/",
     ],
   },
-  { label: "Collections", path: "projects/", prefixes: ["projects/"] },
-  { label: "Contribute", path: "contribute/", prefixes: ["contribute/"] },
+  { label: "Examples", path: "examples/", prefixes: ["examples/"] },
+  { label: "Packages", path: "packages/", prefixes: ["packages/"] },
 ]);
 
 /**
@@ -64,6 +69,8 @@ export function currentNavigation(pathname, base = "/") {
   if (locale !== undefined) {
     page = page.slice(locale.length + 1);
   }
+
+  if (page === "") return "";
 
   const target = page.endsWith("/") ? page : `${page}/`;
 

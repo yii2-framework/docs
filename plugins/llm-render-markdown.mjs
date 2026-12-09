@@ -1,6 +1,9 @@
 import { getCollection } from "astro:content";
 import { packageEntryMarkdown } from "../src/lib/catalog.mjs";
-import { guideLandingPackage } from "../src/lib/hosting.mjs";
+import { join } from "node:path";
+import { publishedOrigin } from "../src/site-meta.mjs";
+import { importedGuideSlugs, publishedHref } from "./published-links.mjs";
+import { guideLandingPackage, PROJECT_ROOT } from "../src/lib/hosting.mjs";
 import { replaceHubPlaceholders } from "../src/lib/hub.mjs";
 import {
   markdownUrl,
@@ -12,6 +15,7 @@ import { cleanReferenceMarkdown } from "./reference-markdown.mjs";
 import { rewriteApiLinksInLine } from "./yii-links.mjs";
 
 const CONTENT_PREFIX = "src/content/docs/";
+let guideLinks;
 // Markdown routes need the emitted assets too: source-relative image paths do not exist beside index.md.
 const assets = import.meta.glob(
   "/src/content/docs/**/*.{avif,gif,jpeg,jpg,png,svg,webp}",
@@ -87,7 +91,14 @@ export function rewriteMarkdown(
   hasEntry = () => true,
   assetUrls = {},
 ) {
+  // Production exports preserve absolute source URLs. A loopback preview must keep its hosted guides and resources local.
+  const published = process.env.FOLIO_PREVIEW_ORIGIN ? new URL(base || "/", publishedOrigin) : null;
+  if (published) guideLinks ??= importedGuideSlugs(join(PROJECT_ROOT, CONTENT_PREFIX));
   const rewrite = (href) => {
+    if (published) {
+      const hosted = publishedHref(href, base, published, guideLinks, markdownUrl);
+      if (hosted !== null) return hosted;
+    }
     const target = resolveMarkdownLink(href, sourceRelative);
 
     if (target === null) {
@@ -106,7 +117,7 @@ export function rewriteMarkdown(
       }
     }
 
-    return `${markdownUrl(slug, base)}${target.hash}`;
+    return `${markdownUrl(slug, base)}${target.suffix}`;
   };
   const lines = body.split("\n");
   const output = [];

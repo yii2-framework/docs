@@ -5,6 +5,7 @@ import { displayOrder, hostingFor, loadHosting } from "../../lib/hosting.mjs";
 import "../../styles/portal.css";
 import "../../styles/catalog.css";
 import "../../styles/directory.css";
+import "../../styles/folio-packages.css";
 
 export function getStaticPaths() {
   return packages.map((pkg) => ({ params: { id: pkg.id }, props: { pkg } }));
@@ -52,25 +53,26 @@ const rows = hosted
     head: [{ tag: "link", attrs: { rel: "alternate", type: "text/markdown", href: markdownUrl } }],
   }}
 >
-  <article class="portal-container portal-package">
-    <nav class="catalog-breadcrumb" aria-label="Breadcrumb"><a href={packagesUrl}>Packages</a><span aria-hidden="true">/</span><a href={topicUrl}>{topic.title}</a></nav>
-    <div class="package-introduction">
-      <p class="catalog-package-id">{pkg.id}</p>
-      <p class="package-summary">{pkg.summary}</p>
-      <div class="directory-tags">
-        <span class="directory-tags-label" aria-hidden="true">Tags</span>
-        <ul aria-label="Tags">
-          {pkg.tags.map((tag) => <li><a href={`${packagesUrl}?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
-        </ul>
+  <article class="portal-container portal-package fp-package">
+    <nav class="fp-breadcrumb" aria-label="Breadcrumb"><a href={withBase("/",base)}>Library</a><span aria-hidden="true">›</span><a href={packagesUrl} data-return-catalog>Package catalog</a><span aria-hidden="true">›</span><span>{pkg.name}</span></nav>
+    <header class="fp-intro">
+      <p class="fp-kicker">{familyLabels[pkg.family]} · {topic.title}</p>
+      <h1 id="_top" tabindex="-1">{pkg.name}</h1>
+      <p>{pkg.summary}</p>
+      <code>{pkg.id}</code>
+      <div class="fp-primary">
+        {hosted && <a href={withBase(target.url,base)}>Read documentation</a>}
+        {target.kind === "external" && <a href={target.url} rel="external">{target.label} ↗</a>}
+        {hosting?.referenceUrl && <a href={withBase(hosting.referenceUrl,base)}>API reference</a>}
+        <a href={pkg.repository} rel="external">Repository on GitHub ↗</a>
       </div>
-      {pills.length > 0 && <ul class="catalog-tags" aria-label="Ecosystems">{pills.map((ecosystem) => <li>{ecosystemLabels[ecosystem]}</li>)}</ul>}
-      <div class="portal-actions">
-        {hosted && <a class="portal-button" href={withBase(target.url, base)}>{target.label}</a>}
-        {target.kind === "external" && <a class="portal-button" href={target.url} rel="noopener">{target.label} (leaves this site)</a>}
-        <a class="portal-button portal-button-secondary" href={pkg.repository}>Repository</a>
+      <details class="package-links-extra">
+        <summary>Tags and resources</summary>
+        <div class="directory-tags"><span class="directory-tags-label">Tags</span><ul>{pkg.tags.map(tag => <li><a href={packagesUrl+"?tag="+encodeURIComponent(tag)}>{tag}</a></li>)}</ul></div>
+        {pills.length>0 && <ul class="catalog-tags" aria-label="Ecosystems">{pills.map(ecosystem => <li>{ecosystemLabels[ecosystem]}</li>)}</ul>}
         <a class="package-markdown" href={markdownUrl}>Read as Markdown</a>
-      </div>
-    </div>
+      </details>
+    </header>
 
     <div class="package-layout">
       <div class="package-details">
@@ -193,4 +195,16 @@ const rows = hosted
 
     <p class="directory-contribute">Spotted a mistake? <a href={withBase("/contribute/", base)}>Propose a correction</a>.</p>
   </article>
+  <script>
+    const crumb = document.querySelector<HTMLAnchorElement>('[data-return-catalog]');
+    if (crumb) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('folio-package-return') || 'null');
+        if (saved?.target === location.href && saved.url) {
+          const target = new URL(saved.url);
+          if (target.origin === location.origin && target.pathname === new URL(crumb.href).pathname) crumb.href = target.href;
+        }
+      } catch {}
+    }
+  </script>
 </StarlightPage>
