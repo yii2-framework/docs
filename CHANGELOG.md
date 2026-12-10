@@ -15,7 +15,7 @@
 - feat: astro Starlight documentation site.
 - fix: add `package-lock.json` to repository for CI deploy.
 - chore: align local and CI checks for eslint, codespell, editorconfig, and markdown formatting.
-- docs!: migrate autoload guidance to Composer-only flow and replace PHP `7.4` baseline references with PHP `8.2` (https://github.com/yii2-framework/core/pull/5).
+- docs!: migrate autoload guidance to Composer-only flow and replace PHP `7.4` baseline references with PHP `8.2` (<https://github.com/yii2-framework/core/pull/5>).
 - build: upgrade to Astro `7.3.8` and Starlight `0.42.6`; keep the Astro 5 heading anchors with `rehype-heading-ids-v5`.
 - fix: resolve relative Markdown links against the source file so content links no longer 404.
 - docs: add `description` frontmatter to every page (`npm run descriptions`).

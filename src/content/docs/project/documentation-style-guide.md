@@ -12,7 +12,8 @@ _This needs to be expanded._
 - Try to use an active voice.
 - Use short, declarative sentences.
 - Demonstrate ideas using code as much as possible.
-- Never use "we". It's the Yii development team or the Yii core team. Better yet to put things in terms of the framework or the guide.
+- Never use "we". It's the Yii development team or the Yii core team. Better yet to put things in terms of the framework
+  or the guide.
 - Use the Oxford comma (e.g., "this, that, and the other" not "this, that and the other").
 
 ## Formatting
@@ -26,7 +27,7 @@ _This needs to be expanded._
 
 ## Blocks
 
-Blocks use the Markdown `> Type: `. There are four block types:
+Start a block with `> Type:` followed by a space. There are four block types:
 
 - `Warning`, for bad security things and other problems
 - `Note`, to emphasize key concepts, things to avoid
@@ -35,10 +36,9 @@ Blocks use the Markdown `> Type: `. There are four block types:
 
 The sentence after the colon should begin with a capital letter.
 
-When translating documentation, these Block indicators should not be translated.
-Keeps them intact as they are and only translate the block content.
-For translating the `Type` word, each guide translation should have a `blocktypes.json` file
-containing the translations. The following shows an example for German:
+When translating documentation, these Block indicators should not be translated. Keeps them intact as they are and only
+translate the block content. For translating the `Type` word, each guide translation should have a `blocktypes.json`
+file containing the translations. The following shows an example for German:
 
 ```json
 {
@@ -56,8 +56,10 @@ containing the translations. The following shows an example for German:
 - References to Code objects:
   - Refer to classes using the full namespace: `yii\base\Model`
   - Refer to class properties using the static syntax even if they are not static: `yii\base\Model::$validators`
-  - Refer to class methods using the static syntax even if they are not static and include parenthesis to make it clear, that it is a method: `yii\base\Model::validate()`
-  - references to code objects should be written in `[[]]` to generate links to the API documentation. E.g. `[[yii\base\Model]]`, `[[yii\base\Model::$validators]]`, or `[[yii\base\Model::validate()]]`.
+  - Refer to class methods using the static syntax even if they are not static and include parenthesis to make it clear,
+    that it is a method: `yii\base\Model::validate()`
+  - references to code objects should be written in `[[]]` to generate links to the API documentation. E.g.
+    `[[yii\base\Model]]`, `[[yii\base\Model::$validators]]`, or `[[yii\base\Model::validate()]]`.
 
 ## Capitalizations
 
@@ -70,15 +72,16 @@ The following are some scripts that help find broken links and other issues in t
 
 Find broken links (some false-positives may occur):
 
-    grep -rniP "\[\[[^\],']+?\][^\]]"  docs/guide*
-    grep -rniP "[^\[]\[[^\]\[,']+?\]\]"  docs/guide*
+```bash
+grep -rniP "\[\[[^\],']+?\][^\]]"  docs/guide*
+grep -rniP "[^\[]\[[^\]\[,']+?\]\]"  docs/guide*
+```
 
 ## Attribution of Translators
 
-The names of the translators will be listed among the guide authors in the
-rendered versions of the guide.
-Therefore in each guide directory for a different language than english a `translators.json` file
-should be created that contains an array of names of the people who have participated in the translation.
+The names of the translators will be listed among the guide authors in the rendered versions of the guide. Therefore in
+each guide directory for a different language than english a `translators.json` file should be created that contains an
+array of names of the people who have participated in the translation.
 
 ```json
 ["Jane Doe", "John Doe"]

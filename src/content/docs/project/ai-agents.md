@@ -10,20 +10,20 @@ framework or maintaining this documentation site.
 ## Quick start
 
 1. Create the Yii 22.0 application and open its root directory in the coding agent.
-2. Install `yii2-framework` for setup, or select a focused framework subsystem skill for an existing application.
-   Add a package-owned skill when its workflow applies.
+2. Install `yii2-framework` for setup, or select a focused framework subsystem skill for an existing application. Add a
+   package-owned skill when its workflow applies.
 3. Confirm that the client discovers the installed skill, then activate it explicitly for the first task.
 4. Start with a small change. Give the agent a known Markdown page when possible; use `llms.txt` only to discover
    documentation when the relevant page is not known.
-5. Review the changed files and run the application's own tests, static analysis, and migration checks before
-   accepting the result.
+5. Review the changed files and run the application's own tests, static analysis, and migration checks before accepting
+   the result.
 
-Follow [Installing Yii](../guide/start-installation.md), then open the new application's directory in your coding
-agent. Keep its existing project instructions and code standards. The skill supplies Yii-specific guidance; it does
-not replace your application's requirements or permissions.
+Follow [Installing Yii](../guide/start-installation.md), then open the new application's directory in your coding agent.
+Keep its existing project instructions and code standards. The skill supplies Yii-specific guidance; it does not replace
+your application's requirements or permissions.
 
-The framework skill follows the `yiisoft/yii2-app-basic` template's `22` branch: PHP 8.3+, Composer autoloading,
-`src/` for application classes, `resources/views/` for views, and `public/` as the Web root.
+The framework skill follows the `yiisoft/yii2-app-basic` template's `22` branch: PHP 8.3+, Composer autoloading, `src/`
+for application classes, `resources/views/` for views, and `public/` as the Web root.
 
 ## Install the relevant skill
 
@@ -31,8 +31,8 @@ Install from the application's root, not inside Composer `vendor/`. Choose the w
 
 ### Yii framework skills
 
-Each skill has its own page in the corresponding Yii2 navigation section. These pages render the maintained
-`SKILL.md` instructions; select the workflow you need, then follow the installation steps below.
+Each skill has its own page in the corresponding Yii2 navigation section. These pages render the maintained `SKILL.md`
+instructions; select the workflow you need, then follow the installation steps below.
 
 | Skill                                                                     | Workflow                   |
 | ------------------------------------------------------------------------- | -------------------------- |
@@ -57,8 +57,8 @@ Each skill has its own page in the corresponding Yii2 navigation section. These 
 | [`yii2-views-assets`](../guide/skills/yii2-views-assets.md)               | Views and assets           |
 | [`yii2-web-routing-actions`](../guide/skills/yii2-web-routing-actions.md) | Routing and actions        |
 
-All framework skills are owned by `yii2-extensions/skill`. Each subsystem bundle carries its shared conventions.
-Use the local checkout procedure for changes not yet published.
+All framework skills are owned by `yii2-extensions/skill`. Each subsystem bundle carries its shared conventions. Use the
+local checkout procedure for changes not yet published.
 
 ### Package and tool skills
 
@@ -80,14 +80,14 @@ Use the local checkout procedure for changes not yet published.
 | `yii2-localeurls-configuration` | `yii2-extensions/localeurls`           | [Language URLs](../extensions/localeurls/agents.md)                  |
 | `yii2-docker-environment`       | `yii2-extensions/docker-images`        | [Docker environment](../development-tools/docker/agents.md)          |
 
-The Basic Project Template uses Bootstrap 5, so select the Bootstrap 6 skill only when that extension is
-installed. Installing any skill does not install or switch PHP packages.
+The Basic Project Template uses Bootstrap 5, so select the Bootstrap 6 skill only when that extension is installed.
+Installing any skill does not install or switch PHP packages.
 
 ### Composer installation
 
-Bootstrap [`llm/skills`](https://packagist.org/packages/llm/skills) 1.15.0 once in the application (PHP 8.2+).
-Package metadata declares where skills live; it does not install or enable the plugin. Create `skills.json` first,
-or use the [optional initializer](#optional-initializer) below:
+Bootstrap [`llm/skills`](https://packagist.org/packages/llm/skills) 1.15.0 once in the application (PHP 8.2+). Package
+metadata declares where skills live; it does not install or enable the plugin. Create `skills.json` first, or use the
+[optional initializer](#optional-initializer) below:
 
 ```json
 {
@@ -113,17 +113,17 @@ composer require --dev llm/skills:1.15.0 "yii2-extensions/skill:^0.1"
 composer skills:show
 ```
 
-Commit the application's `composer.lock` to reproduce its resolved package revisions with `composer install`.
-Use `composer update` to select releases within the declared constraints. With `auto-sync` set to `true`, both
-commands synchronize trusted bundles automatically. Add only the exact
-extension package names you approve to `trusted`; the PSR Bridge entry above is an example. `trusted-replace` removes
-implicit trust in direct dependencies and built-in vendors. Codex, OpenCode and Copilot read `.agents/skills`;
-Claude Code uses the alias. No individual npx installation is required.
+Commit the application's `composer.lock` to reproduce its resolved package revisions with `composer install`. Use
+`composer update` to select releases within the declared constraints. With `auto-sync` set to `true`, both commands
+synchronize trusted bundles automatically. Add only the exact extension package names you approve to `trusted`; the PSR
+Bridge entry above is an example. `trusted-replace` removes implicit trust in direct dependencies and built-in vendors.
+Codex, OpenCode and Copilot read `.agents/skills`; Claude Code uses the alias. No individual npx installation is
+required.
 
-Keep one donor per skill name. When adopting the common package, remove a previous framework Git/directory source
-from `skills.json` to avoid duplicate donors. Edit bundles in their owning repositories; generated skill directories
-and aliases belong outside Git. `composer skills:show` lists donor skills and synchronization status, not every
-skill available on the internet or proof that an agent loaded them.
+Keep one donor per skill name. When adopting the common package, remove a previous framework Git/directory source from
+`skills.json` to avoid duplicate donors. Edit bundles in their owning repositories; generated skill directories and
+aliases belong outside Git. `composer skills:show` lists donor skills and synchronization status, not every skill
+available on the internet or proof that an agent loaded them.
 
 The automatic hook reports synchronization failures without failing Composer. Run `composer skills:update` explicitly
 when CI must fail on a sync error. Set `auto-sync` to `false` to disable the hook; do not rely on `--no-scripts` for
@@ -143,13 +143,13 @@ composer skills:init --no-interaction --no-sync \
 ```
 
 Before synchronizing, set `vendor-sources` to `false` and `dependencies.composer.trusted-replace` to `true` in
-`skills.json`. The initializer has no flags for these two settings; both are needed to retain the explicit trust
-policy above. It refuses to overwrite an existing file by default.
+`skills.json`. The initializer has no flags for these two settings; both are needed to retain the explicit trust policy
+above. It refuses to overwrite an existing file by default.
 
-Review `composer skills:show` and `composer skills:update --dry-run`, then run `composer skills:update`.
-`--no-sync` skips the initial sync; `--no-auto-sync` leaves later installs and updates without automatic sync.
-With this setting, run `composer skills:update` after dependency installation or updates. To enable automatic
-synchronization, set `auto-sync` to `true` after reviewing the trust settings above.
+Review `composer skills:show` and `composer skills:update --dry-run`, then run `composer skills:update`. `--no-sync`
+skips the initial sync; `--no-auto-sync` leaves later installs and updates without automatic sync. With this setting,
+run `composer skills:update` after dependency installation or updates. To enable automatic synchronization, set
+`auto-sync` to `true` after reviewing the trust settings above.
 
 #### Git and local bundles
 
@@ -161,10 +161,10 @@ composer skills:add yii2-extensions/docker-images --ref=main --skill=yii2-docker
 composer skills:add /absolute/path/to/nested-sets-behavior --skill=yii2-nested-sets
 ```
 
-These explicit sources are trusted by declaration. With `auto-sync` set to `true`, they synchronize on later
-Composer operations; with `false`, run `composer skills:update` after dependency installation or updates. They are
-separate from installed PHP packages and are not versioned by `composer.lock`; pin a checked tag or commit instead of `main`
-when reproducibility is needed. Do not use `self.version` between repositories with unrelated versions.
+These explicit sources are trusted by declaration. With `auto-sync` set to `true`, they synchronize on later Composer
+operations; with `false`, run `composer skills:update` after dependency installation or updates. They are separate from
+installed PHP packages and are not versioned by `composer.lock`; pin a checked tag or commit instead of `main` when
+reproducibility is needed. Do not use `self.version` between repositories with unrelated versions.
 
 ### Optional npx installation
 
@@ -175,24 +175,24 @@ npx skills@1.7.2 add yii2-extensions/skill --list
 npx skills@1.7.2 add yii2-extensions/skill --skill yii2-framework --agent codex
 ```
 
-For a package, replace the repository and skill with the matching row above. The installer reads the source's
-default branch; unpublished local changes require its absolute checkout path instead of the public repository.
-Keep project scope. Use `--agent claude-code` or `--agent opencode` for those clients. Recheck options before using
-another installer version.
+For a package, replace the repository and skill with the matching row above. The installer reads the source's default
+branch; unpublished local changes require its absolute checkout path instead of the public repository. Keep project
+scope. Use `--agent claude-code` or `--agent opencode` for those clients. Recheck options before using another installer
+version.
 
 ### Manual installation
 
-Copy the owning repository's complete `skills/<name>/` directory, including referenced resources, into the client
-path below. Retain the `<name>/SKILL.md` structure and one copy per client. The portable
-[Agent Skills format](https://agentskills.io/home) is separate from client hooks, permissions and activation rules.
-The site distributes unchanged package bundles under `/docs/skills/<name>/`; its
+Copy the owning repository's complete `skills/<name>/` directory, including referenced resources, into the client path
+below. Retain the `<name>/SKILL.md` structure and one copy per client. The portable
+[Agent Skills format](https://agentskills.io/home) is separate from client hooks, permissions and activation rules. The
+site distributes unchanged package bundles under `/docs/skills/<name>/`; its
 [generated index](https://yii2-framework.github.io/docs/skills/index.json) records source refs and resource hashes.
 [Contributor source ownership](configuration.md) explains regeneration.
 
 ## Configure and verify the client
 
-Installation, discovery, activation and the task result are separate checks. A copied skill proves installation;
-a client catalog proves discovery. Neither establishes correct execution.
+Installation, discovery, activation and the task result are separate checks. A copied skill proves installation; a
+client catalog proves discovery. Neither establishes correct execution.
 
 | Client                                                                                           | Project path                                            | Explicit activation                   | Native evidence to retain                                                                       |
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -203,11 +203,11 @@ a client catalog proves discovery. Neither establishes correct execution.
 | [Amp](https://ampcode.com/docs/customize/skills)                                                 | `.agents/skills/<name>/SKILL.md`                        | Ask it to load the skill              | `amp skills list`, loading trace and task results.                                              |
 
 The npx installer chooses `.agents/skills/` for Codex, OpenCode, Copilot and Amp, and `.claude/skills/` for Claude Code.
-When using the Codex extension inside VS Code, follow the Codex row. Use separate workspaces for explicit activation
-and automatic selection, and include a negative task where the skill should remain unused.
+When using the Codex extension inside VS Code, follow the Codex row. Use separate workspaces for explicit activation and
+automatic selection, and include a negative task where the skill should remain unused.
 
-Start with a small task, inspect the changed files, and run the application's existing checks. A listed Composer
-script is not proof that its configuration or tests exist; see
+Start with a small task, inspect the changed files, and run the application's existing checks. A listed Composer script
+is not proof that its configuration or tests exist; see
 [development checks](../guide/start-installation.md#development-checks).
 
 ## Read only the documentation you need
@@ -220,19 +220,19 @@ Choose the narrowest resource that covers the task:
 | An unknown topic               | Search [`llms.txt`](https://yii2-framework.github.io/docs/llms.txt), then fetch the matching pages. |
 | Several related pages          | Use a bundle linked by `llms.txt` when the task genuinely crosses that topic or namespace.          |
 
-`llms.txt` is a proposed public convention for documentation discovery, not a protocol that every agent or client
-loads automatically. Give the URL to the agent or ask it to fetch the index when discovery is needed. Do not attach
-or reload the complete index when the task already identifies its pages.
+`llms.txt` is a proposed public convention for documentation discovery, not a protocol that every agent or client loads
+automatically. Give the URL to the agent or ask it to fetch the index when discovery is needed. Do not attach or reload
+the complete index when the task already identifies its pages.
 
-The `_llms-txt/<name>.txt` route, its bundle names, and the way large groups are split are conventions of this site,
-not requirements of the `llms.txt` proposal. Always take a bundle URL from the current index instead of constructing
-or permanently storing it. For example, the current build may list `getting-started.txt`,
-`extensions-<package>.txt`, or API namespace bundles such as `api-yii2-di.txt`. Later chunks are named after their
-first page, namespace, or type and may change as the documentation grows.
+The `_llms-txt/<name>.txt` route, its bundle names, and the way large groups are split are conventions of this site, not
+requirements of the `llms.txt` proposal. Always take a bundle URL from the current index instead of constructing or
+permanently storing it. For example, the current build may list `getting-started.txt`, `extensions-<package>.txt`, or
+API namespace bundles such as `api-yii2-di.txt`. Later chunks are named after their first page, namespace, or type and
+may change as the documentation grows.
 
-Published multi-page bundles are limited to about 120 kB, estimated as roughly 30k tokens at four bytes per token.
-The size shown in `llms.txt` is a planning estimate, not a measurement from a particular model's tokenizer. A bundle
-is therefore a budgeted convenience, not a guarantee that it fits every model or task. The index and bundles contain
+Published multi-page bundles are limited to about 120 kB, estimated as roughly 30k tokens at four bytes per token. The
+size shown in `llms.txt` is a planning estimate, not a measurement from a particular model's tokenizer. A bundle is
+therefore a budgeted convenience, not a guarantee that it fits every model or task. The index and bundles contain
 English pages only.
 
 ### Bulk exports for indexing tools
@@ -261,9 +261,9 @@ curl -fsS https://yii2-framework.github.io/docs/reference/yii2.json \
   | jq '.types["yii\\base\\Widget"].methods.widget'
 ```
 
-Check the [catalog schema](https://yii2-framework.github.io/docs/reference/reference.schema.json) for other fields.
-A complete catalog can be large, and even an individual class can have many inherited members. Prefer a single
-method or property when that answers the question; use the guide when behavior or examples are needed.
+Check the [catalog schema](https://yii2-framework.github.io/docs/reference/reference.schema.json) for other fields. A
+complete catalog can be large, and even an individual class can have many inherited members. Prefer a single method or
+property when that answers the question; use the guide when behavior or examples are needed.
 
 ## Markdown version of each page
 
@@ -272,8 +272,9 @@ Append `index.md` to a page URL:
 - HTML: `https://yii2-framework.github.io/docs/guide/structure-widgets/`;
 - Markdown: `https://yii2-framework.github.io/docs/guide/structure-widgets/index.md`.
 
-Markdown contains the title, description, and page body. Relative page links point to Markdown versions; absolute
-URLs from the source stay unchanged. The HTML page announces its Markdown URL with `<link rel="alternate" type="text/markdown">`.
+Markdown contains the title, description, and page body. Relative page links point to Markdown versions; absolute URLs
+from the source stay unchanged. The HTML page announces its Markdown URL with
+`<link rel="alternate" type="text/markdown">`.
 
 Translated content also has Markdown URLs, for example `/docs/ja/guide/start-hello/index.md`. For a page shown through
 English fallback in another locale, use its declared alternate URL; do not assume the locale-prefixed Markdown file
@@ -281,8 +282,8 @@ exists.
 
 ## Page actions
 
-The page menu can copy Markdown, open the Markdown URL, or open an assistant with that URL in its prompt. Passing
-a URL does not prove the assistant fetched it; check its retrieved context when accuracy matters.
+The page menu can copy Markdown, open the Markdown URL, or open an assistant with that URL in its prompt. Passing a URL
+does not prove the assistant fetched it; check its retrieved context when accuracy matters.
 
 ## Metadata
 
@@ -293,27 +294,25 @@ states the version and build date. Markdown page bodies do not currently include
 ## Agent instructions and skills
 
 The repository's `AGENTS.md` explains how agents consume the site. Framework skills are maintained in
-`yii2-extensions/skill`; extension and tool repositories own their bundles. The site imports these sources and
-generates the published bundles and guide pages; it keeps only framework skill navigation locally.
-Maintaining the site uses the separate [contributor documentation](index.md).
+`yii2-extensions/skill`; extension and tool repositories own their bundles. The site imports these sources and generates
+the published bundles and guide pages; it keeps only framework skill navigation locally. Maintaining the site uses the
+separate [contributor documentation](index.md).
 
 ## Extension guides
 
-The Extensions navigation and `llms.txt` list packages present in this build. Guides, reference pages, and examples
-are synced from their package sources. Match the selected documentation to the
-package state being inspected; a
-site version label or skill bundle checksum alone does not establish that its
-API matches an installed dependency.
+The Extensions navigation and `llms.txt` list packages present in this build. Guides, reference pages, and examples are
+synced from their package sources. Match the selected documentation to the package state being inspected; a site version
+label or skill bundle checksum alone does not establish that its API matches an installed dependency.
 
 For packages with demos, including Bootstrap 6 and FilePond, example snippets are rendered by a Yii 22.0 application
-into static pages at `/docs/demos/<package>/<slug>.html`. HTML examples offer Preview, PHP, and HTML tabs. Markdown
-and bundles retain the code without embedding demo UI. A build using local sources can differ from the public site.
+into static pages at `/docs/demos/<package>/<slug>.html`. HTML examples offer Preview, PHP, and HTML tabs. Markdown and
+bundles retain the code without embedding demo UI. A build using local sources can differ from the public site.
 
 ## Related resources
 
-[Bootstrap and AI](https://getbootstrap.com/docs/6.0/getting-started/ai/) documents Bootstrap's own agent resources.
-Use the Yii extension skill for its PHP widgets, item objects, and enums; the upstream Bootstrap documentation
-covers the underlying CSS and JavaScript.
+[Bootstrap and AI](https://getbootstrap.com/docs/6.0/getting-started/ai/) documents Bootstrap's own agent resources. Use
+the Yii extension skill for its PHP widgets, item objects, and enums; the upstream Bootstrap documentation covers the
+underlying CSS and JavaScript.
 
 ## Limits
 

@@ -10,15 +10,22 @@ permissions:
 
 jobs:
   quality:
-    uses: yii2-framework/actions/.github/workflows/quality.yml@1a1132f393d2572abaf9cc1fe75c5c86fce8c211 # v2.0.8
+    uses: yii2-framework/actions/.github/workflows/quality.yml@613aac3ef696089ef37d75efe53132de2436daf9 # v2.0.9
     permissions:
       contents: read
     with:
-      actionlint-config: .github/linters/actionlint.yml
-      codespell-config: .github/linters/.codespellrc
-      editorconfig-checker-config: .github/linters/.editorconfig-checker.json
-      markdownlint-config: .github/linters/.markdown-lint.yml
-      prettier-config: .prettierrc.json
-      prettier-ignore-path: .prettierignore
-      yamllint-config: .github/linters/.yamllint.yml
-      yamllint-targets: .github
+      # Lint site-authored Markdown without restyling imported guides or fixtures.
+      markdownlint-globs: |-
+        *.md
+        skills/**/*.md
+        src/content/docs/*.md
+        src/content/docs/{project,cookbook,ecosystems}/**/*.md
+        tools/UPSTREAM.md
+      prettier-patterns: |-
+        *.md
+        skills/**/*.md
+        src/content/docs/*.md
+        src/content/docs/{project,cookbook,ecosystems}/**/*.md
+        tools/UPSTREAM.md
+        .github/**/*.{yml,yaml}
+      codespell-skip: ./.git,*/guide/*,*/internals/*
