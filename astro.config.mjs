@@ -1,7 +1,10 @@
 // @ts-check
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
+import { fallbackSitemapOptions } from "./plugins/fallback-redirect.mjs";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkAutoTitle } from "./plugins/remark-auto-title.mjs";
 import { remarkYiiLinks } from "./plugins/remark-yii-links.mjs";
@@ -664,6 +667,14 @@ export default defineConfig({
   site,
   base,
   vite: {
+    resolve: {
+      alias: {
+        // Use the same route table as Starlight, including the API reference exclusions below.
+        "virtual:yii-docs/starlight-routes": fileURLToPath(
+          new URL("./utils/routing/index.js", import.meta.resolve("@astrojs/starlight")),
+        ),
+      },
+    },
     define: {
       __PORTAL_CATALOG_SOURCE__: JSON.stringify(
         new URL("./src/data/catalog/", import.meta.url).href,
@@ -732,6 +743,16 @@ export default defineConfig({
       sidebar,
       routeMiddleware: "./src/route-middleware.ts",
       plugins: [
+        {
+          name: "yii-docs:canonical-sitemap",
+          hooks: {
+            "config:setup"({ addIntegration, astroConfig }) {
+              addIntegration(
+                sitemap(fallbackSitemapOptions(astroConfig, locales)),
+              );
+            },
+          },
+        },
         starlightLlmsTxt(llmsTxtOptions),
         starlightLlmActions(llmActionsOptions),
       ],

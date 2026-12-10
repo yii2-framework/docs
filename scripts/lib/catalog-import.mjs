@@ -686,7 +686,7 @@ function printValue(value, indent, column, suffix) {
 }
 
 /**
- * JSON text of a record as Prettier 3.8.4 formats the catalog files (`.prettierrc.json`: 4 spaces, 80 columns):
+ * JSON text of a record as Prettier 3.8.4 formats the catalog files (4 spaces, 80 columns):
  * objects expanded, arrays of scalars on one line when they fit, otherwise one item per line; final newline.
  *
  * @param {Record<string, unknown>} record

@@ -71,11 +71,6 @@ function docsTitles(): Promise<Map<string, string>> {
   return entryTitles;
 }
 
-/** Returns the ids of all `docs` entries. */
-async function docsIds(): Promise<Set<string>> {
-  return new Set((await docsTitles()).keys());
-}
-
 /** Serializes JSON for an inline `<script>`: `<` is escaped so the content cannot close the element. */
 function scriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -170,8 +165,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       : id;
   const englishId = unprefixed === "" ? "index" : unprefixed;
 
+  const documents = await docsTitles();
+
   // Pages that exist only in a translation have no image.
-  if (route.entry.id !== "404" && (await docsIds()).has(englishId)) {
+  if (route.entry.id !== "404" && documents.has(englishId)) {
     const image = new URL(`og/${englishId}.png`, homeUrl).href;
 
     route.head.push(
@@ -188,17 +185,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     );
   }
 
-  // The API reference is English only: its type pages have no locale copies, so drop the hreflang alternates.
-  if (isReferenceRoute(route.id, route.locale)) {
-    route.head = route.head.filter(
-      (entry) =>
-        !(
-          entry.tag === "link" &&
-          entry.attrs?.rel === "alternate" &&
-          typeof entry.attrs?.hreflang === "string"
-        ),
-    );
-  }
+  // Only real translations are language alternates. The language picker can still use fallback URLs.
+  const reference = isReferenceRoute(route.id, route.locale);
+  const collectionPage = documents.has(route.entry.id || "index");
+  route.head = route.head.filter(({ tag, attrs }) => {
+    if (tag !== "link" || attrs?.rel !== "alternate" || typeof attrs.hreflang !== "string") return true;
+    if (reference) return false;
+    if (!collectionPage || typeof attrs.href !== "string" || !attrs.href.startsWith(homeUrl)) return true;
+
+    const id = decodeURI(attrs.href.slice(homeUrl.length)).replace(/\/$/, "");
+    return documents.has(id || "index");
+  });
 
   route.head.push(
     ...(framework

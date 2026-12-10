@@ -14,5 +14,5 @@ Use these entry points when maintaining the site:
 | Add container guides                        | Register the non-Composer repository in `tools.json`; use the Development tools section.                                     |
 | Change a sidebar label                      | Edit `astro.config.mjs` or package page order, preserve existing page URLs and validate links.                               |
 
-[Source ownership](configuration.md) identifies editable files. [Validation](testing.md) lists the complete checks.
-For application code examples, start with the [Yii guide](../guide/index.md) or the package's Examples page.
+[Source ownership](configuration.md) identifies editable files. [Validation](testing.md) lists the complete checks. For
+application code examples, start with the [Yii guide](../guide/index.md) or the package's Examples page.
