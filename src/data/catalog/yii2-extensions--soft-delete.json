@@ -12,7 +12,7 @@
         {
             "ecosystem": "yii2",
             "constraint": "~2.0.55 || ^22.0@dev",
-            "evidence": "https://github.com/yii2-extensions/soft-delete/blob/c26c9bc98b937ca883233f3766a1affcdbd2d00b/composer.json"
+            "evidence": "https://github.com/yii2-extensions/soft-delete/blob/e037c06475c75f16c23f92011bb6120486833656/composer.json"
         }
     ],
     "docsUrl": "/extensions/soft-delete/",
@@ -23,12 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/yii2-extensions/soft-delete/blob/c26c9bc98b937ca883233f3766a1affcdbd2d00b/composer.json",
+    "relationshipEvidence": "https://github.com/yii2-extensions/soft-delete/blob/e037c06475c75f16c23f92011bb6120486833656/composer.json",
     "provenance": {
-        "ref": "feat/initial-development",
-        "commit": "c26c9bc98b937ca883233f3766a1affcdbd2d00b",
-        "reviewedAt": "2026-11-27",
-        "url": "https://github.com/yii2-extensions/soft-delete/blob/c26c9bc98b937ca883233f3766a1affcdbd2d00b/composer.json",
-        "kind": "source"
+        "ref": "0.1.1",
+        "commit": "e037c06475c75f16c23f92011bb6120486833656",
+        "reviewedAt": "2026-12-07",
+        "url": "https://github.com/yii2-extensions/soft-delete/blob/e037c06475c75f16c23f92011bb6120486833656/composer.json",
+        "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 2,
+        "downloadsTotal": 2,
+        "favers": 1,
+        "fetchedAt": "2026-12-07"
     }
 }

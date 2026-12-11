@@ -12,7 +12,7 @@
         {
             "ecosystem": "php",
             "constraint": ">=8.3",
-            "evidence": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json"
+            "evidence": "https://github.com/php-forge/debug-core/blob/cee60dada5027a52a60e41c6bfb83768c2082e8f/composer.json"
         }
     ],
     "docsUrl": "/extensions/debug-core/",
@@ -23,12 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json",
+    "relationshipEvidence": "https://github.com/php-forge/debug-core/blob/cee60dada5027a52a60e41c6bfb83768c2082e8f/composer.json",
     "provenance": {
-        "ref": "main",
-        "commit": "f946bb94adf8282a796296e8a2adb1113af933a4",
-        "reviewedAt": "2026-11-16",
-        "url": "https://github.com/php-forge/debug-core/blob/f946bb94adf8282a796296e8a2adb1113af933a4/composer.json",
-        "kind": "source"
+        "ref": "0.1.3",
+        "commit": "cee60dada5027a52a60e41c6bfb83768c2082e8f",
+        "reviewedAt": "2026-12-07",
+        "url": "https://github.com/php-forge/debug-core/blob/cee60dada5027a52a60e41c6bfb83768c2082e8f/composer.json",
+        "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 1685,
+        "downloadsTotal": 10045,
+        "favers": 1,
+        "fetchedAt": "2026-12-07"
     }
 }
