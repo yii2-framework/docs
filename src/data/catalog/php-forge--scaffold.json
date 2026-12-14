@@ -12,7 +12,7 @@
         {
             "ecosystem": "php",
             "constraint": ">=8.3",
-            "evidence": "https://github.com/php-forge/scaffold/blob/57c60240f9bd90d0e6248bcb4a1ac0a5230866d2/composer.json"
+            "evidence": "https://github.com/php-forge/scaffold/blob/d8669bb2c96dbf05a4ee3d38b0f3a45690e598a0/composer.json"
         }
     ],
     "docsUrl": "/extensions/scaffold/",
@@ -23,12 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/php-forge/scaffold/blob/57c60240f9bd90d0e6248bcb4a1ac0a5230866d2/composer.json",
+    "relationshipEvidence": "https://github.com/php-forge/scaffold/blob/d8669bb2c96dbf05a4ee3d38b0f3a45690e598a0/composer.json",
     "provenance": {
-        "ref": "main",
-        "commit": "57c60240f9bd90d0e6248bcb4a1ac0a5230866d2",
-        "reviewedAt": "2026-10-27",
-        "url": "https://github.com/php-forge/scaffold/blob/57c60240f9bd90d0e6248bcb4a1ac0a5230866d2/composer.json",
-        "kind": "source"
+        "ref": "0.6.0",
+        "commit": "d8669bb2c96dbf05a4ee3d38b0f3a45690e598a0",
+        "reviewedAt": "2026-12-14",
+        "url": "https://github.com/php-forge/scaffold/blob/d8669bb2c96dbf05a4ee3d38b0f3a45690e598a0/composer.json",
+        "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 1183,
+        "downloadsTotal": 1277,
+        "favers": 4,
+        "fetchedAt": "2026-12-14"
     }
 }
