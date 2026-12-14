@@ -3,11 +3,8 @@ title: "The Definitive Guide to Yii 22.0"
 description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
 ---
 
-This tutorial is released under the [Terms of Yii Documentation](https://www.yiiframework.com/doc/terms/).
-
-All Rights Reserved.
-
-2014 (c) Yii Software LLC.
+Start with [Installing Yii](start-installation.md). If your app is already installed, continue with
+[Running Applications](start-workflow.md) and then [Saying Hello](start-hello.md).
 
 ## Introduction
 
@@ -174,3 +171,9 @@ All Rights Reserved.
 - [Html](helper-html.md)
 - [Json](helper-json.md)
 - [Url](helper-url.md)
+
+This tutorial is released under the [Terms of Yii Documentation](https://www.yiiframework.com/doc/terms/).
+
+All Rights Reserved.
+
+2014 (c) Yii Software LLC.

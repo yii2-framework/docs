@@ -1,7 +1,10 @@
 ---
-title: "Executando Aplicações"
-description: "Após instalar o Yii, você tem uma aplicação Yii funcional que pode ser acessada pela URL https://hostname/basico/web/index.php ou..."
+title: "Executando Aplicações (Yii 2.0)"
+description: "Como executar uma aplicação com a estrutura de diretórios do modelo de projeto do Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Ler este capítulo para o Yii 22.0 (em inglês)](../../guide/start-workflow.md)**
 
 Após instalar o Yii, você tem uma aplicação Yii funcional que pode ser acessada
 pela URL `https://hostname/basico/web/index.php` ou `https://hostname/index.php`,

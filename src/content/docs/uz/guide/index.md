@@ -1,7 +1,10 @@
 ---
 title: "Yii 2.0 bo'yicha to'liq qo'llanma"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Yii 2.0 qo‘llanmasining mundarijasi."
+frameworkVersion: "2.0"
 ---
+
+> **[Yii 22.0 bo‘yicha joriy qo‘llanmani ochish (ingliz tilida)](../../guide/index.md)**
 
 Ushbu qo'llanma [Yii qo'llanmalarining holati](https://www.yiiframework.com/doc/terms/) bilan mos holda yo'lga qo'yildi.
 

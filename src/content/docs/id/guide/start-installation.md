@@ -1,7 +1,10 @@
 ---
-title: "Instalasi Yii"
-description: "Anda dapat menginstal Yii dalam dua cara, menggunakan Composer paket manager atau dengan mengunduh file arsip."
+title: "Menginstal Yii 2.0"
+description: "Halaman ini menyimpan petunjuk instalasi Yii 2.0 sebagai arsip."
+frameworkVersion: "2.0"
 ---
+
+> **[Petunjuk instalasi Yii 22.0 terkini (bahasa Inggris)](../../guide/start-installation.md)**
 
 Anda dapat menginstal Yii dalam dua cara, menggunakan [Composer](https://getcomposer.org/) paket manager atau dengan mengunduh file arsip.
 Yang pertama adalah cara yang lebih disukai, karena memungkinkan Anda untuk menginstal [ekstensi](structure-extensions.md) baru atau memperbarui Yii dengan hanya menjalankan _command line_.

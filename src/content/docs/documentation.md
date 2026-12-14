@@ -1,11 +1,16 @@
 ---
 title: "Documentation"
-description: "Guides, API reference, extension docs and agent skills by task."
+description: "Build a Yii application, look up a framework class, or find the guide for a package or tool."
 ---
 
-Everything you can read on this site, organized by what you are building. Start with the Yii 22.0 guide, add the guide
-for each extension you install, and give your coding agent the matching Markdown pages and skill. To compare packages
-before choosing one, use the [package directory](/docs/packages/).
+## Yii 22.0 framework
+
+- [Read the Yii 22.0 guide](guide/index.md)
+- [Browse the API reference](api/index.md)
+- [Continue after installation](guide/start-workflow.md)
+
+These resources cover the Yii 22.0 development line. Choose a guide translation with the language selector or read
+[what's new in Yii 22.0](guide/intro-whats-new.md). For Yii3, see the [Yii3 resources](ecosystems/yii3.md).
 
 ## Start with your task
 
@@ -20,12 +25,6 @@ before choosing one, use the [package directory](/docs/packages/).
 | Deploy and operate an application             | [Cookbook](cookbook/index.md)                                                                               |
 | Develop in containers                         | [Docker environments](development-tools/docker/index.md)                                                    |
 | Use a coding agent                            | [Build Yii applications with AI agents](project/ai-agents.md)                                               |
-
-## Yii 22.0 framework
-
-The guide and API reference cover the Yii 22.0 development line. Translations of the guide are available through the
-language selector. [What's new in Yii 22.0](guide/intro-whats-new.md) | [Guide](guide/index.md) |
-[API reference](api/index.md). For Yii3, follow the [Yii3 resources](ecosystems/yii3.md).
 
 ## Extension guides
 

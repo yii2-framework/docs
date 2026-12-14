@@ -1,7 +1,10 @@
 ---
-title: 'قل مرحبا - Saying Hello'
-description: 'في هذا الموضوع سنتعرف على كيفية إنشاء صفحة "Hello" جديدة في التطبيق الذي قمت بتثبيته، ولتحقيق ذلك، يجب عليك القيام بإنشاء action و view لهذه الصفحة.'
+title: 'قل مرحبا - Saying Hello (Yii 2.0)'
+description: "إنشاء إجراء وعرض في قالب Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[اقرأ هذا الفصل من دليل Yii 22.0 باللغة الإنجليزية](../../guide/start-hello.md)**
 
 <p dir="rtl">
     في هذا الموضوع سنتعرف على كيفية إنشاء صفحة "Hello" جديدة في التطبيق الذي قمت بتثبيته، ولتحقيق ذلك، يجب عليك القيام بإنشاء <a href="../guide/structure-controllers.md#creating-actions">action</a> و <a href="../guide/structure-views.md">view</a> لهذه الصفحة:

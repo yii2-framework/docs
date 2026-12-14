@@ -1,7 +1,10 @@
 ---
-title: 'Yiini o''rnatish'
-description: "Siz Yii'ni ikki usulda o'rnatishingiz mumkin: Composer - dan foydalanishingiz mumkin yoki arxivdan yuklab olib ishlatishingiz mumkin."
+title: "Yii 2.0 ni o‘rnatish"
+description: "Bu sahifada Yii 2.0 ni o‘rnatish bo‘yicha eski ko‘rsatmalar saqlangan."
+frameworkVersion: "2.0"
 ---
+
+> **[Yii 22.0 ni o‘rnatish bo‘yicha joriy qo‘llanma (ingliz tilida)](../../guide/start-installation.md)**
 
 <span id="installing-from-composer"></span>
 

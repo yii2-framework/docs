@@ -1,7 +1,10 @@
 ---
-title: "アプリケーションを走らせる"
-description: "Yii のインストールが終ると、実際に動く Yii のアプリケーションにアクセスすることが出来ます。 その URL は、https://hostname/basic/web/index.php あるいは https://hostname/index.php など、設定によって異なります。"
+title: "アプリケーションを走らせる（Yii 2.0）"
+description: "Yii 2.0 テンプレートのディレクトリ構成とアプリケーションの実行方法を説明します。"
+frameworkVersion: "2.0"
 ---
+
+> **[Yii 22.0 版のこの章を読む（英語）](../../guide/start-workflow.md)**
 
 Yii のインストールが終ると、実際に動く Yii のアプリケーションにアクセスすることが出来ます。
 その URL は、`https://hostname/basic/web/index.php` あるいは `https://hostname/index.php` など、設定によって異なります。

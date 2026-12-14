@@ -1,7 +1,10 @@
 ---
-title: "«Salomlashamiz»"
-description: 'Ushbu bo''limda biz "Salom" so''zlari bilan yangi sahifani qanday yaratishni ko''rib chiqamiz.'
+title: "«Salomlashamiz» (Yii 2.0)"
+description: "Yii 2.0 shablonida amal va ko‘rinish yaratish."
+frameworkVersion: "2.0"
 ---
+
+> **[Ushbu bobni Yii 22.0 uchun o‘qish (ingliz tilida)](../../guide/start-hello.md)**
 
 Ushbu bo'limda biz "Salom" so'zlari bilan yangi sahifani qanday yaratishni ko'rib chiqamiz. Siz masalani hal qilish jarayonida
 [nazoratchi amalini](structure-controllers.md) va [ko`rinishi](structure-views.md):ni yaratasiz

@@ -1,7 +1,10 @@
 ---
 title: "Yii 2.0 权威指南"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Yii 2.0 指南目录。"
+frameworkVersion: "2.0"
 ---
+
+> **[查看 Yii 22.0 的现行指南（英文）](../../guide/index.md)**
 
 本教程的发布遵循 [Yii 文档使用许可](https://www.yiiframework.com/doc/terms/)。
 

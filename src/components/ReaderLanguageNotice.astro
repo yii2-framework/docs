@@ -1,0 +1,27 @@
+<aside class="reading-language-notice" data-language-notice data-pagefind-ignore hidden lang="en" aria-label="Reading language" tabindex="-1">
+  <p data-language-message></p>
+  <ul data-language-links></ul>
+</aside>
+
+<style>
+  .reading-language-notice:not([hidden]) {
+    margin: 1rem auto;
+    width: min(calc(100% - 2rem), 64rem);
+    padding: .85rem 1.1rem;
+    border: 1px solid var(--folio-line);
+    border-inline-start: 3px solid var(--folio-blue);
+    border-radius: .45rem;
+    background: var(--folio-sheet);
+    color: var(--folio-ink);
+    font: 400 1rem/1.5 var(--folio-sans);
+  }
+  .reading-language-notice p, .reading-language-notice ul { margin: 0; }
+  .reading-language-notice ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1.2rem;
+    padding: .25rem 0 0;
+    list-style: none;
+  }
+  .reading-language-notice a { color: var(--folio-blue); }
+</style>

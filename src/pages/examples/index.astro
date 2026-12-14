@@ -56,7 +56,7 @@ const markdownUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'examples/in
             <div><small>{first.owner}</small><h3>{first.group}</h3></div>
             <div class="variant-actions">{variants.map(demo =>
               <span data-entry data-match={[demo.title, demo.key, demo.group, demo.variant, demo.keywords, demo.owner].join(' ').toLowerCase()}>
-                <a href={demo.href} data-demo-url={demo.href} data-demo-key={demo.key}
+                <a href={demo.href} data-demo-url={demo.href} data-guide-url={import.meta.env.BASE_URL.replace(/\/?$/, '/') + demo.guide} data-demo-key={demo.key}
                   data-title={demo.variant ? demo.group + ' · ' + demo.variant : demo.title} data-owner={demo.owner}
                   aria-label={'Try ' + demo.group + (demo.variant ? ', ' + demo.variant : '')} aria-haspopup="dialog">
                   {demo.variant || 'Try example'}
@@ -66,7 +66,8 @@ const markdownUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'examples/in
             )}</div>
           </li>;
         })}</ul>
-        <p class="gallery-empty" hidden>No matching examples. Try another term or browse all tasks.</p>
+        <p class="gallery-empty" hidden>No examples match these filters.</p>
+        <button type="button" class="gallery-back" data-search-all-tasks hidden>Search all tasks</button>
         <button type="button" class="gallery-more" hidden>Show more components</button>
       </section>
       <p class="gallery-status" role="status" aria-live="polite"></p>

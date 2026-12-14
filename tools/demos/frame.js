@@ -38,7 +38,7 @@
   }
 
   window.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a[href]')) {
+    if (event.target instanceof Element && event.target.closest('#demo a[href]')) {
       event.preventDefault();
     }
   });
@@ -123,7 +123,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    addOverlayControl(document.getElementById('demo'));
+    const main = document.getElementById('demo');
+    addOverlayControl(main);
+    // The embedding viewer links to the explanation itself. Direct visits get the same route beside the widget.
+    if (main && window.self === window.top) {
+      const path = location.pathname.match(/^(.*\/)demos\/([^/]+)\/([^/]+)\.html$/);
+      if (path) {
+        const guide = document.createElement('a');
+        guide.href = path[1] + 'extensions/' + path[2] + '/examples/#example-' + path[3];
+        guide.textContent = 'Read this example in the guide';
+        main.after(guide);
+      }
+    }
     const resize = new ResizeObserver(schedule);
 
     resize.observe(document.body);

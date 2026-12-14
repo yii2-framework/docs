@@ -3,6 +3,7 @@ export interface DemoPreview {
   title: string;
   owner: string;
   url: string;
+  guideUrl: string;
   php: string;
 }
 
@@ -63,6 +64,7 @@ export function initializeDemoViewer(dialog: HTMLDialogElement) {
     active = { demo, trigger, x: window.scrollX, y: window.scrollY };
     dialog.querySelector('[data-owner]')!.textContent = demo.owner;
     dialog.querySelector('#viewer-title')!.textContent = demo.title;
+    dialog.querySelector<HTMLAnchorElement>('.viewer-guide')!.href = demo.guideUrl;
     code.textContent = demo.php;
     copy.textContent = 'Copy PHP';
     tabs[1].hidden = !demo.php;

@@ -8,93 +8,144 @@ export function initializeGallery(root: HTMLElement) {
   const cards = [...overview.querySelectorAll<HTMLButtonElement>('[data-topic]')];
   const groups = [...results.querySelectorAll<HTMLElement>('[data-group]')];
   const more = results.querySelector<HTMLButtonElement>('.gallery-more')!;
+  const widen = results.querySelector<HTMLButtonElement>('[data-search-all-tasks]')!;
   const heading = results.querySelector('h2')!;
   const qty = results.querySelector('[data-count]')!;
   const note = root.querySelector<HTMLElement>('.gallery-status')!;
+  const anchors = [...root.querySelectorAll<HTMLAnchorElement>('a[data-demo-key]')];
   const links = new Map([...results.querySelectorAll<HTMLAnchorElement>('a[data-demo-key]')]
     .map(link => [link.dataset.demoKey!, link]));
-  // With scripting enabled, copying a link or opening a new tab also opens the same viewer.
-  // The server-rendered href remains a usable standalone example without JavaScript.
-  for (const anchor of root.querySelectorAll<HTMLAnchorElement>('a[data-demo-key]')) {
-    const url = new URL(location.pathname, location.origin);
-    url.searchParams.set('demo', anchor.dataset.demoKey!);
-    anchor.href = url.href;
-  }
-  const params = new URLSearchParams(location.search);
-  query.value = params.get('q') ?? '';
-  owner.value = params.get('package') ?? '';
-  let topic = cards.find(c => c.dataset.topic === params.get('topic'))?.dataset.topic ?? '';
-  let limit = 6;
+  const pageSize = 6;
+  let topic = '';
+  let limit = pageSize;
 
-  function render() {
-    const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  function readLocation() {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get('q') ?? '';
+    owner.value = params.get('package') ?? '';
+    topic = cards.find(card => card.dataset.topic === params.get('topic'))?.dataset.topic ?? '';
+    limit = history.state?.galleryLimit ?? pageSize;
+  }
+
+  function viewUrl() {
+    const url = new URL(location.href);
+    for (const [key, value] of [['topic', topic], ['q', query.value], ['package', owner.value]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    return url;
+  }
+
+  const searchWords = () => query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+
+  function render(reveal?: HTMLElement) {
+    const words = searchWords();
     const selected = cards.find(card => card.dataset.topic === topic);
-    const tileView = !selected && !words.length && !owner.value;
-    overview.hidden = !tileView;
-    results.hidden = tileView;
-    if (tileView) return;
-    let found = 0, groupCount = 0;
+    const url = viewUrl();
+    for (const anchor of anchors) {
+      url.searchParams.set('demo', anchor.dataset.demoKey!);
+      anchor.href = url.href;
+    }
+    overview.hidden = Boolean(selected || words.length || owner.value);
+    results.hidden = !overview.hidden;
+    if (results.hidden) return;
+
+    let found = 0;
+    let acrossTasks = 0;
+    const matching: HTMLElement[] = [];
     for (const group of groups) {
-      const inScope = (!topic || group.dataset.topicKey === topic) &&
-        (!owner.value || group.dataset.package === owner.value);
+      const inPackage = !owner.value || group.dataset.package === owner.value;
+      const inTopic = !topic || group.dataset.topicKey === topic;
       let matches = 0;
       for (const entry of group.querySelectorAll<HTMLElement>('[data-entry]')) {
-        entry.hidden = !inScope || !words.every(word => entry.dataset.match!.includes(word));
+        const hit = inPackage && words.every(word => entry.dataset.match!.includes(word));
+        if (hit) acrossTasks++;
+        entry.hidden = !hit || !inTopic;
         if (!entry.hidden) matches++;
       }
-      group.hidden = !matches || groupCount >= limit;
-      if (matches) groupCount++;
+      group.hidden = true;
+      if (matches) matching.push(group);
       found += matches;
     }
+    if (reveal) {
+      const page = Math.ceil((matching.indexOf(reveal) + 1) / pageSize);
+      limit = Math.max(limit, page * pageSize);
+    }
+    for (const group of matching.slice(0, limit)) group.hidden = false;
     heading.textContent = selected?.querySelector('strong')?.textContent || 'Matching examples';
     results.querySelector('[data-description]')!.textContent = selected?.querySelector('strong + span')?.textContent || '';
     qty.textContent = found + (found === 1 ? ' example' : ' examples');
-    note.textContent = qty.textContent + ' in ' + groupCount + (groupCount === 1 ? ' component.' : ' components.');
+    note.textContent = qty.textContent + ' in ' + matching.length + (matching.length === 1 ? ' component.' : ' components.');
     results.querySelector<HTMLElement>('.gallery-empty')!.hidden = found > 0;
-    more.hidden = groupCount <= limit;
-    if (!more.hidden) more.textContent = 'Show ' + Math.min(groupCount - limit, 6) + ' more components';
+    widen.hidden = found > 0 || !topic || acrossTasks === 0;
+    if (!widen.hidden) widen.textContent = 'Search all tasks (' + acrossTasks + (acrossTasks === 1 ? ' example)' : ' examples)');
+    more.hidden = matching.length <= limit;
+    if (!more.hidden) more.textContent = 'Show ' + Math.min(matching.length - limit, pageSize) + ' more components';
   }
 
-  function update() {
-    const url = new URL(location.href);
-    for (const [key,value] of [['topic',topic],['q',query.value],['package',owner.value]]) {
-      if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
-    }
-    history.replaceState(history.state,'',url);
+  function changeView(replace = false) {
+    limit = pageSize;
+    const url = viewUrl();
+    if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState']({ galleryLimit: limit }, '', url);
     render();
   }
 
-  query.addEventListener('input', () => { limit = 6; update(); });
-  owner.addEventListener('change', () => { limit = 6; update(); });
+  query.addEventListener('input', () => changeView(true));
+  owner.addEventListener('change', () => changeView());
   cards.forEach(card => card.onclick = () => {
-    topic = card.dataset.topic!; limit = 6;
-    update(); heading.focus();
+    topic = card.dataset.topic!;
+    changeView();
+    heading.focus();
   });
   results.querySelector<HTMLButtonElement>('.gallery-back')!.onclick = () => {
-    topic = ''; query.value = ''; owner.value = ''; limit = 6;
-    update(); overview.querySelector('h2')!.focus();
+    topic = ''; query.value = ''; owner.value = '';
+    changeView();
+    overview.querySelector('h2')!.focus();
+  };
+  widen.onclick = () => {
+    topic = '';
+    changeView();
+    heading.focus();
   };
   more.onclick = () => {
     const shown = groups.filter(group => !group.hidden).length;
-    limit += 6; render();
+    limit += pageSize;
+    history.replaceState({ ...history.state, galleryLimit: limit }, '');
+    render();
     groups.filter(group => !group.hidden)[shown]?.querySelector<HTMLElement>('[data-entry]:not([hidden]) a')?.focus();
   };
 
   function launch(key: string, opener?: HTMLElement) {
     const source = links.get(key);
     if (!source) return;
-    const trigger = opener ?? (source.getClientRects().length ? source : query);
+    if (!opener) {
+      // A shared link has no opener or saved scroll. Reveal its result before the viewer records the return point.
+      readLocation();
+      const group = source.closest<HTMLElement>('[data-group]')!;
+      const entry = source.closest<HTMLElement>('[data-entry]')!;
+      if (topic && topic !== group.dataset.topicKey) topic = '';
+      if (owner.value && owner.value !== group.dataset.package) owner.value = '';
+      if (!searchWords().every(word => entry.dataset.match!.includes(word))) query.value = '';
+      if (!topic && !owner.value && !query.value.trim()) topic = group.dataset.topicKey!;
+      render(group);
+      history.replaceState({ ...history.state, galleryLimit: limit }, '', viewUrl());
+      source.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
     openDemo({
       key, title: source.dataset.title!, owner: source.dataset.owner!, url: source.dataset.demoUrl!,
+      guideUrl: source.dataset.guideUrl!,
       php: source.parentElement!.querySelector('template')!.content.textContent ?? '',
-    }, trigger);
+    }, opener ?? source);
   }
   root.addEventListener('click', ev => {
     const item = (ev.target as Element).closest<HTMLAnchorElement>('a[data-demo-key]');
     if (item && !ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
-      ev.preventDefault(); launch(item.dataset.demoKey!, item);
+      ev.preventDefault();
+      launch(item.dataset.demoKey!, item);
     }
   });
   document.addEventListener('folio:resolve-demo', ev => launch((ev as CustomEvent<string>).detail));
-  render();
+  const restore = () => { readLocation(); render(); };
+  window.addEventListener('popstate', restore);
+  restore();
 }

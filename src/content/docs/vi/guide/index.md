@@ -1,7 +1,10 @@
 ---
 title: "The Definitive Guide to Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Mục lục hướng dẫn Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Mở hướng dẫn hiện hành cho Yii 22.0 (tiếng Anh)](../../guide/index.md)**
 
 Các hướng dẫn được phát hành theo [Các điều khoản về tài liệu Yii](https://www.yiiframework.com/doc/terms/).
 

@@ -16,6 +16,7 @@ import {
   maintainerLink,
   markdownText,
   normalizeTags,
+  packageDemoLink,
   packageMarkdown,
   packages,
   relationshipLabels,
@@ -508,6 +509,22 @@ const hosting = Object.freeze({
       url: "/extensions/filepond/installation/",
     },
   ],
+});
+
+test("a package links to its filtered gallery only when its demos were rendered", () => {
+  assert.equal(packageDemoLink(null), null);
+  assert.equal(packageDemoLink({ demos: true, demoCount: 0 }), null);
+  const one = { ...hosting, name: "filepond", demoCount: 1 };
+  assert.deepEqual(packageDemoLink(one, "/docs/"), {
+    label: "Browse 1 live example",
+    url: "/docs/examples/?package=filepond",
+  });
+  const record = packageMarkdown(copy(), "/docs/", { ...one, demoCount: 13 });
+  assert.ok(
+    record.includes(
+      "[Browse 13 live examples](</docs/examples/?package=filepond>)",
+    ),
+  );
 });
 
 test("relationship labels describe every supported relationship in reader wording", () => {

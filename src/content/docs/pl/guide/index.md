@@ -1,7 +1,10 @@
 ---
 title: "Przewodnik po Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Spis treści przewodnika po Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Aktualny przewodnik po Yii 22.0 (po angielsku)](../../guide/index.md)**
 
 Ten poradnik udostępniony jest na [Warunkach dokumentacji Yii](https://www.yiiframework.com/doc/terms/).
 

@@ -1,7 +1,10 @@
 ---
-title: 'تثبيت ال Yii'
-description: "يمكنك تثبيت ال Yii بطريقتين ، الأولى باستخدام مدير الحزم Composer أو عن طريق تنزيل Archive File."
+title: "تثبيت Yii 2.0"
+description: "تحتفظ هذه الصفحة بتعليمات تثبيت Yii 2.0 للأرشيف."
+frameworkVersion: "2.0"
 ---
+
+> **[دليل تثبيت Yii 22.0 الحالي باللغة الإنجليزية](../../guide/start-installation.md)**
 
 <p dir="rtl">يمكنك تثبيت ال Yii بطريقتين ، الأولى باستخدام مدير الحزم <a href="https://getcomposer.org">Composer</a> أو عن طريق تنزيل Archive File. الطريقة الأولى هي الطريقة المفضلة للعمل، ، لأنها تتيح لك تثبيت [<a href="../guide/structure-extensions.md">extensions</a> - ملحقات أو اضافات] جديدة، أو تحديث إطار العمل Yii ببساطة عن طريق تشغيل أمر واحد فقط.
 </p>

@@ -1,0 +1,34 @@
+{
+    "id": "ui-awesome/svg-sanitizer",
+    "name": "SVG Sanitizer",
+    "summary": "Rebuilds untrusted static SVG icons as bounded markup for inline rendering.",
+    "family": "ui-awesome",
+    "topic": "html-views",
+    "tags": ["svg", "icons", "rendering", "sanitization"],
+    "ecosystems": ["php"],
+    "kind": "library",
+    "php": "^8.3",
+    "compatibility": [
+        {
+            "ecosystem": "php",
+            "constraint": "^8.3",
+            "evidence": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json"
+        }
+    ],
+    "docsUrl": "/extensions/svg-sanitizer/",
+    "repository": "https://github.com/ui-awesome/svg-sanitizer",
+    "license": "BSD-3-Clause",
+    "maintainer": {
+        "name": "Wilmer Arambula",
+        "url": "https://github.com/terabytesoftw"
+    },
+    "relationship": "maintained",
+    "relationshipEvidence": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json",
+    "provenance": {
+        "ref": "0.1.0",
+        "commit": "1255f8a198eea354784673ad1d5bfcc62cd2c9f4",
+        "reviewedAt": "2026-12-10",
+        "url": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json",
+        "kind": "release"
+    }
+}

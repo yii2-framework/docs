@@ -1,7 +1,10 @@
 ---
-title: "Instalando o Yii"
-description: "Você pode instalar o Yii de duas maneiras: usando o gerenciador de pacotes Composer ou baixando um arquivo compactado."
+title: "Instalando o Yii 2.0"
+description: "Esta página preserva as instruções de instalação do Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Instalar o Yii 22.0 com o guia atual (em inglês)](../../guide/start-installation.md)**
 
 Você pode instalar o Yii de duas maneiras: usando o gerenciador de pacotes [Composer](https://getcomposer.org/)
 ou baixando um arquivo compactado. O primeiro modo é o preferido, já que permite

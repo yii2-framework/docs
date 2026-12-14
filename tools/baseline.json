@@ -170,6 +170,11 @@
             "errors": 0,
             "warnings": 0,
             "unresolvedLinks": 0
+        },
+        "svg-sanitizer": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
         }
     }
 }

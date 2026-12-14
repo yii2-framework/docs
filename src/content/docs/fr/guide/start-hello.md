@@ -1,7 +1,10 @@
 ---
-title: "Hello World"
-description: 'Cette section decrit la méthode pour créer une nouvelle page "Hello" dans votre application.'
+title: "Hello World (Yii 2.0)"
+description: "Créer une action et une vue dans le modèle de projet Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Lire ce chapitre pour Yii 22.0 (en anglais)](../../guide/start-hello.md)**
 
 Cette section decrit la méthode pour créer une nouvelle page "Hello" dans votre application.
 Pour ce faire, vous allez créer une [action](structure-controllers.md#creating-actions) et une [vue](structure-views.md):

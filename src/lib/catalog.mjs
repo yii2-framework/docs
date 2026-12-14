@@ -620,6 +620,16 @@ const hostedBullet = (pkg, hosting) => {
     : "- Documentation: in the project's repository";
 };
 
+/** The interactive gallery is available only for demos rendered in this build. */
+export function packageDemoLink(hosting, base = "") {
+  if (!hosting?.demoCount) return null;
+  const count = hosting.demoCount;
+  return {
+    label: `Browse ${count} live ${count === 1 ? "example" : "examples"}`,
+    url: `${withBase("/examples/", base)}?package=${encodeURIComponent(hosting.name)}`,
+  };
+}
+
 const pageMarkdownUrl = (url, base) => withBase(`${url}index.md`, base);
 
 /** `- Install: \`composer require <id>\`` on release records; nothing for source snapshots. */
@@ -646,6 +656,7 @@ const statsBullet = (pkg) =>
 export function packageMarkdown(pkg, base = "", hosting = null) {
   validateCatalog([pkg]);
   const hosted = hosting?.guide === true;
+  const gallery = packageDemoLink(hosting, base);
   const onSite =
     hosting === null
       ? []
@@ -701,6 +712,7 @@ export function packageMarkdown(pkg, base = "", hosting = null) {
     ...(hosting === null ? [] : [hostedBullet(pkg, hosting)]),
     "",
     ...onSite,
+    ...(gallery ? [link(gallery.label, gallery.url), ""] : []),
     "## Compatibility",
     "",
     ...pkg.compatibility.map(

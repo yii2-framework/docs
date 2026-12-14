@@ -1,7 +1,10 @@
 ---
 title: "Panduan Definitif Untuk Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Daftar isi panduan Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Buka panduan Yii 22.0 terkini (bahasa Inggris)](../../guide/index.md)**
 
 Tutorial ini dirilis di bawah [Persyaratan Dokumentasi Yii](https://www.yiiframework.com/doc/terms/).
 

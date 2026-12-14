@@ -1,6 +1,6 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { documentationTarget, ecosystemLabels, evidenceLabel, familyLabels, getTopic, installCommand, maintainerLink, packages, relationshipLabels, statsNote, statsSummary, withBase } from "../../lib/catalog.mjs";
+import { documentationTarget, ecosystemLabels, evidenceLabel, familyLabels, getTopic, installCommand, maintainerLink, packageDemoLink, packages, relationshipLabels, statsNote, statsSummary, withBase } from "../../lib/catalog.mjs";
 import { displayOrder, hostingFor, loadHosting } from "../../lib/hosting.mjs";
 import "../../styles/portal.css";
 import "../../styles/catalog.css";
@@ -17,6 +17,7 @@ const markdownUrl = withBase(`/packages/${pkg.id}/index.md`, base);
 const allHosting = loadHosting();
 const hosting = hostingFor(pkg, allHosting);
 const target = documentationTarget(pkg, hosting);
+const gallery = packageDemoLink(hosting, base);
 const hosted = target.kind === "hosted";
 // Ecosystem pills name the frameworks; the requirements below show PHP.
 const pills = pkg.ecosystems.filter((ecosystem) => ecosystem !== "php");
@@ -30,7 +31,7 @@ const related = displayOrder(packages.filter((other) => other.topic === pkg.topi
 const rows = hosted
   ? [
       ...hosting.pages.map((page) => ({
-        label: hosting.demos && page.slug === "examples" ? `${page.title} (live demos)` : page.title,
+        label: gallery && page.slug === "examples" ? "Read the examples guide" : page.title,
         url: withBase(page.url, base),
         markdown: pageMarkdown(page.url),
       })),
@@ -63,6 +64,7 @@ const rows = hosted
       <div class="fp-primary">
         {hosted && <a href={withBase(target.url,base)}>Read documentation</a>}
         {target.kind === "external" && <a href={target.url} rel="external">{target.label} ↗</a>}
+        {gallery && <a href={gallery.url}>{gallery.label}</a>}
         {hosting?.referenceUrl && <a href={withBase(hosting.referenceUrl,base)}>API reference</a>}
         <a href={pkg.repository} rel="external">Repository on GitHub ↗</a>
       </div>

@@ -1,7 +1,10 @@
 ---
-title: "Ilovani ishga tushirish"
-description: "https://hostname/basic/web/index.php o'rnatganingizdan so'ng, asosiy dastur https://hostname/basic/web/index.php URL manzilida yoki..."
+title: "Ilovani ishga tushirish (Yii 2.0)"
+description: "Yii 2.0 shablonidagi kataloglar tuzilishi va ilovani ishga tushirish."
+frameworkVersion: "2.0"
 ---
+
+> **[Ushbu bobni Yii 22.0 uchun o‘qish (ingliz tilida)](../../guide/start-workflow.md)**
 
 `https://hostname/basic/web/index.php` o'rnatganingizdan so'ng, asosiy dastur `https://hostname/basic/web/index.php` URL manzilida yoki `https://hostname/index.php` orqali Veb-server sozlamalariga qarab mavjud bo'ladi. Ushbu bo'lim - kodni tashkil qilishning umumiy ta'rifi, o'rnatilgan funksionallik va murojaatlar bilan ishlash.
 

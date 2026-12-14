@@ -1,7 +1,10 @@
 ---
-title: "Cài đặt Yii"
-description: "Bạn có thể cài đặt Yii theo hai cách, dùng trình quản lý gói Composer hoặc tải toàn bộ mã nguồn Yii về."
+title: "Cài đặt Yii 2.0"
+description: "Trang này lưu lại hướng dẫn cài đặt Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Hướng dẫn cài đặt Yii 22.0 hiện hành (tiếng Anh)](../../guide/start-installation.md)**
 
 Bạn có thể cài đặt Yii theo hai cách, dùng trình quản lý gói [Composer](https://getcomposer.org/) hoặc tải toàn bộ mã nguồn Yii về.
 Cách thứ nhất thường được khuyến khích dùng hơn, vì nó cho phép bạn cài đặt thêm các [Gói mở rộng (extensions)](structure-extensions.md) hoặc cập nhật Yii đơn giản chỉ mới một dòng lệnh.

@@ -68,6 +68,7 @@ main:has(.folio-home) .sl-container:has(.folio-home) {
     font-size: clamp(1rem, 1.3vw, 1.15rem);
     line-height: 1.6;
 }
+.folio-home .deck a { color: var(--folio-blue); text-decoration: underline; text-underline-offset: .16em; }
 .folio-home .home-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.65rem; }
 .folio-home .home-button {
     display: inline-flex;

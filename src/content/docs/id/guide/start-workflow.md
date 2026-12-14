@@ -1,7 +1,10 @@
 ---
-title: "Menjalankan Aplikasi"
-description: "Setelah menginstal Yii, Anda memiliki aplikasi Yii yang dapat diakses melalui URL https://hostname/basic/web/index.php atau https://hostname/index.php..."
+title: "Menjalankan Aplikasi (Yii 2.0)"
+description: "Menjalankan aplikasi dengan struktur direktori templat Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Baca bab ini untuk Yii 22.0 (bahasa Inggris)](../../guide/start-workflow.md)**
 
 Setelah menginstal Yii, Anda memiliki aplikasi Yii yang dapat diakses melalui
 URL `https://hostname/basic/web/index.php` atau `https://hostname/index.php`, tergantung

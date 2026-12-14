@@ -1,7 +1,10 @@
 ---
-title: "运行应用"
-description: "安装 Yii 后，就有了一个可运行的 Yii 应用， 根据配置的不同，可以通过 https://hostname/basic/web/index.php 或 https://hostname/index.php 访问。 本章节将介绍应用的内建功能，如何组织代码， 以及一般情况下应用如何处理请求。"
+title: "运行应用（Yii 2.0）"
+description: "按 Yii 2.0 项目模板的目录结构运行应用。"
+frameworkVersion: "2.0"
 ---
+
+> **[阅读本章的 Yii 22.0 版本（英文）](../../guide/start-workflow.md)**
 
 安装 Yii 后，就有了一个可运行的 Yii 应用，
 根据配置的不同，可以通过 `https://hostname/basic/web/index.php` 或 `https://hostname/index.php` 访问。

@@ -220,6 +220,55 @@
     padding-inline-start: 0;
 }
 
+.api-member-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-block-end: 0.75rem;
+}
+
+.api-member-filter label {
+    font-weight: 650;
+}
+
+.api-member-filter input {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--site-border-strong);
+    border-radius: var(--site-radius-control);
+    background: var(--folio-sheet);
+    color: var(--folio-ink);
+    font: inherit;
+}
+
+.api-member-filter [role="status"],
+.api-example-wrap {
+    color: var(--folio-muted);
+    font-size: var(--sl-text-sm);
+}
+
+.api-example-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    cursor: pointer;
+}
+
+.api-example-wrap input {
+    margin: 0;
+    accent-color: var(--folio-blue);
+}
+
+.api-reference .api-example-wrap + .expressive-code {
+    margin-block-start: 0;
+}
+
 @media (width <= 50rem) {
     /* Narrow screens: tables scroll horizontally (Starlight's default) and facts stack. */
     .api-reference table {
@@ -234,5 +283,75 @@
 
     .api-reference .api-facts > :nth-child(even) {
         margin-bottom: 0.5rem;
+    }
+
+    /* Only member summaries stack. Namespace lists and metadata retain their own table layout. */
+    .reader-document.api-reference .api-summary table,
+    .api-reference .api-summary tbody {
+        display: block;
+        overflow: visible;
+    }
+
+    .api-reference .api-summary thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .api-reference .api-summary tbody tr:not([hidden]) {
+        display: grid;
+        gap: 0.25rem;
+        padding-block: 0.75rem;
+        border-block-end: 1px solid var(--folio-line);
+    }
+
+    .reader-document.api-reference .api-summary tbody td:nth-child(n) {
+        display: block;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .api-reference .api-summary td:first-child :is(a, code) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .api-reference .api-summary td:first-child {
+        font-weight: 650;
+    }
+
+    .api-reference
+        .api-summary
+        table:not(:has([id^="case-"]))
+        td:last-child::before {
+        content: "Defined by " / "";
+    }
+
+    .api-reference
+        .api-summary
+        td:nth-child(2):nth-last-child(3):not(:empty)::before {
+        content: "Type: " / "";
+    }
+
+    .api-reference
+        .api-summary
+        table:has([id^="const-"], [id^="case-"])
+        td:nth-child(2):not(:empty)::before {
+        content: "Value: " / "";
+    }
+
+    .api-member-filter {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .api-member-filter input {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
     }
 }

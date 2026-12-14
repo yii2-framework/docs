@@ -1,7 +1,10 @@
 ---
 title: "Полное руководство по Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Содержание руководства по Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Открыть актуальное руководство по Yii 22.0 (на английском)](../../guide/index.md)**
 
 Данное руководство выпущено в соответствии с [положениями о документации Yii](https://www.yiiframework.com/doc/terms/).
 

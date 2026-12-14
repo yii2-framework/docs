@@ -1,7 +1,10 @@
 ---
-title: "Bắt đầu ứng dụng với lời chào Hello"
-description: 'Phần này sẽ mô tả làm thế nào để tạo ra một trang Web mới trong ứng dụng của bạn cùng với lời chào "Hello". Để đạt được mục tiêu này.'
+title: "Bắt đầu ứng dụng với lời chào Hello (Yii 2.0)"
+description: "Tạo action và view trong mẫu dự án Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Đọc chương này cho Yii 22.0 (tiếng Anh)](../../guide/start-hello.md)**
 
 Phần này sẽ mô tả làm thế nào để tạo ra một trang Web mới trong ứng dụng của bạn cùng với lời chào "Hello".
 Để đạt được mục tiêu này. bạn sẽ cần tạo mới một [action](structure-controllers.md#creating-actions) và

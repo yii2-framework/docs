@@ -1,7 +1,10 @@
 ---
-title: "Diciendo Hola"
-description: 'Esta sección describe cómo crear la típica página "Hola Mundo" (Hello World en inglés) en tu aplicación.'
+title: "Diciendo Hola (Yii 2.0)"
+description: "Cómo crear una acción y una vista con la plantilla de Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Leer este capítulo para Yii 22.0 (en inglés)](../../guide/start-hello.md)**
 
 Esta sección describe cómo crear la típica página "Hola Mundo" (Hello World en inglés) en tu aplicación.
 Para lograr este objetivo, vas a crear una [acción](structure-controllers.md#creating-actions) y
