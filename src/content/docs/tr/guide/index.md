@@ -1,7 +1,10 @@
 ---
 title: "Yii 2.0 için Açıklayıcı Rehber"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Yii 2.0 rehberinin içindekiler bölümü."
+frameworkVersion: "2.0"
 ---
+
+> **[Güncel Yii 22.0 rehberini aç (İngilizce)](../../guide/index.md)**
 
 Bu döküman, [Yii Dökümantasyon Koşulları](https://www.yiiframework.com/doc/terms/) altında yayınlandı.
 

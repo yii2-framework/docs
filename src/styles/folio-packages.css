@@ -179,6 +179,29 @@ main:has(.fp-package) .content-panel > .sl-container {
     padding: 0.8rem;
     box-shadow: 0 0.55rem 1.5rem #17214b18;
 }
+.fp-matches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+    padding-block-end: 0.55rem;
+    margin-block-end: 0.6rem !important;
+    border-block-end: 1px solid var(--fp-line);
+    font-size: 0.88rem;
+}
+.fp-matches button {
+    min-height: 2.6rem;
+    padding: 0.35rem 0.2rem;
+    color: var(--fp-blue);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    cursor: pointer;
+}
 .fp-extra-fields label {
     display: grid;
     gap: 0.15rem;

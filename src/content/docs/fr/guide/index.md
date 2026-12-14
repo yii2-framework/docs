@@ -1,7 +1,10 @@
 ---
 title: "Guide définitif pour Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Sommaire du guide de Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Consulter le guide actuel de Yii 22.0 (en anglais)](../../guide/index.md)**
 
 Ce guide est soumis aux [Conditions de la Documentation de Yii](https://www.yiiframework.com/doc/terms/).
 

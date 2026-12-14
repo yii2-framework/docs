@@ -1,7 +1,10 @@
 ---
-title: "Corriendo Aplicaciones"
-description: "Después de haber instalado Yii, tienes una aplicación totalmente funcional a la que se puede acceder a través de la URL https://hostname/basic/web/index.php..."
+title: "Corriendo Aplicaciones (Yii 2.0)"
+description: "Cómo ejecutar una aplicación con la estructura de directorios de la plantilla de Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Leer este capítulo para Yii 22.0 (en inglés)](../../guide/start-workflow.md)**
 
 Después de haber instalado Yii, tienes una aplicación totalmente funcional a la que se puede acceder a través de
 la URL `https://hostname/basic/web/index.php` o `https://hostname/index.php`, dependiendo de tu configuración.

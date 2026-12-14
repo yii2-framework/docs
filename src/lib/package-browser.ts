@@ -17,6 +17,9 @@ if (root) {
     "[data-result-heading]",
   )!;
   const extra = form.querySelector<HTMLDetailsElement>("details")!;
+  const matches = form.querySelector<HTMLElement>("[data-filter-matches]")!;
+  const filterCount = matches.querySelector<HTMLElement>("[data-filter-count]")!;
+  const show = matches.querySelector<HTMLButtonElement>("[data-show-results]")!;
   const reset = form.querySelector<HTMLButtonElement>("[type=reset]")!;
   const controls = Object.fromEntries(
     filterKeys.map((key) => [
@@ -41,6 +44,9 @@ if (root) {
     };
   });
   const packageCount = (n: number) => n + (n === 1 ? " package" : " packages");
+  const firstResult = () => results.querySelector<HTMLAnchorElement>(
+    "[data-result-group]:not([hidden]) li:not([hidden]) .fp-row",
+  );
 
   function render(restoreControls = true) {
     const url = new URL(location.href);
@@ -117,6 +123,11 @@ if (root) {
       packageCount(count) + " in " + familyText;
     topics.hidden = showResults;
     results.hidden = !showResults;
+    matches.hidden = !showResults;
+    filterCount.textContent = packageCount(count);
+    show.hidden = count === 0;
+    const onlyName = count === 1 && firstResult()?.querySelector(".fp-identity strong")?.textContent;
+    show.textContent = onlyName ? "Show " + onlyName : "View results";
     root!.querySelector<HTMLElement>("[data-empty]")!.hidden = count !== 0;
     reset.hidden = !filterKeys.some((key) => filters[key]);
   }
@@ -141,6 +152,12 @@ if (root) {
     changeView(filtersUrl(location.href, filters));
   };
   form.onsubmit = (event) => event.preventDefault();
+  show.onclick = () => {
+    extra.open = false;
+    const target = firstResult() || resultHeading;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center" });
+  };
   form.onreset = (event) => {
     event.preventDefault();
     const url = filtersUrl(location.href, {});

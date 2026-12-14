@@ -1,7 +1,10 @@
 ---
-title: "Katakan Hello"
-description: 'Bagian ini menjelaskan cara membuat halaman "Hello" baru dalam aplikasi Anda.'
+title: "Katakan Hello (Yii 2.0)"
+description: "Membuat aksi dan tampilan pada templat Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Baca bab ini untuk Yii 22.0 (bahasa Inggris)](../../guide/start-hello.md)**
 
 Bagian ini menjelaskan cara membuat halaman "Hello" baru dalam aplikasi Anda.
 Untuk mencapai tujuan ini, Anda akan membuat [action](structure-controllers.md#creating-actions) dan

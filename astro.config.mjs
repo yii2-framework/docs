@@ -1,4 +1,5 @@
 // @ts-check
+import { searchControls } from "./plugins/search-controls.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
@@ -695,7 +696,7 @@ export default defineConfig({
       },
     },
     // No locale fallback copies of the (English only) API reference type pages.
-    plugins: [referenceRoutes()],
+    plugins: [referenceRoutes(), searchControls()],
   },
   markdown: {
     // Astro 7 defaults to the Satteri processor; the remark/rehype plugins below require the unified pipeline.

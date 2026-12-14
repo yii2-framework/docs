@@ -1,7 +1,10 @@
 ---
-title: "Chạy ứng dụng"
-description: "Sau khi cài đặt Yii, ứng dụng Yii của bạn đã được chạy, tùy thuộc vào cấu hình bạn có thể truy cập qua URL https://hostname/basic/web/index.php hoặc..."
+title: "Chạy ứng dụng (Yii 2.0)"
+description: "Chạy ứng dụng với cấu trúc thư mục của mẫu dự án Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Đọc chương này cho Yii 22.0 (tiếng Anh)](../../guide/start-workflow.md)**
 
 Sau khi cài đặt Yii, ứng dụng Yii của bạn đã được chạy, tùy thuộc vào cấu hình bạn có thể truy cập qua URL `https://hostname/basic/web/index.php`
 hoặc `https://hostname/index.php`. Bài hướng dẫn này sẽ mô tả chức năng của ứng dụng và cách tổ chức code trong ứng dụng,

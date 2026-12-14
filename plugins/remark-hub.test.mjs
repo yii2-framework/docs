@@ -38,6 +38,8 @@ test("placeholders become the generated headings, lists and links", async () => 
     /<li>\n<p><strong><a href="extensions\/demo\/index.md">Demo<\/a><\/strong>: Demo.<\/p>\n<p><a href="extensions\/demo\/installation.md">Install<\/a> \| <a href="\/docs\/packages\/vendor\/demo\/">Package entry<\/a><\/p>\n<\/li>/,
   );
   assert.ok(code.includes('<a href="development-tools/box/index.md">Box</a>'));
+  assert.ok(code.includes("<summary>Browse 1 package guide</summary>"));
+  assert.ok(code.includes("<summary>Browse 1 tool guide</summary>"));
   assert.deepEqual(
     metadata.headings.map(({ depth, text }) => [depth, text]),
     [

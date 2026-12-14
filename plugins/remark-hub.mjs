@@ -64,7 +64,25 @@ export function remarkHub(options = {}) {
         return [node];
       }
 
-      return processor.parse(generate(section)).children.map(mark);
+      return processor.parse(generate(section)).children.map((child) => {
+        const marked = mark(child);
+        if (child.type !== "list") return marked;
+
+        const count = child.children.length;
+        const kind = section === "tools" ? "tool guide" : "package guide";
+        return {
+          type: "hubDisclosure",
+          data: { hName: "details", hProperties: { className: ["hub-disclosure"] } },
+          children: [
+            {
+              type: "paragraph",
+              data: { hName: "summary" },
+              children: [{ type: "text", value: `Browse ${count} ${kind}${count === 1 ? "" : "s"}` }],
+            },
+            marked,
+          ],
+        };
+      });
     });
   };
 

@@ -1,7 +1,10 @@
 ---
-title: "安装 Yii"
-description: "你可以通过两种方式安装 Yii：使用 Composer 或下载一个归档文件。 推荐使用前者，这样只需执行一条简单的命令就可以安装新的扩展或更新 Yii 了。"
+title: "安装 Yii 2.0"
+description: "本页保留了 Yii 2.0 的安装说明。"
+frameworkVersion: "2.0"
 ---
+
+> **[查看 Yii 22.0 的现行安装指南（英文）](../../guide/start-installation.md)**
 
 你可以通过两种方式安装 Yii：使用 [Composer](https://getcomposer.org/) 或下载一个归档文件。
 推荐使用前者，这样只需执行一条简单的命令就可以安装新的[扩展](structure-extensions.md)或更新 Yii 了。

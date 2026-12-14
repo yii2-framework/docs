@@ -1,7 +1,10 @@
 ---
-title: "Виконання додатків"
-description: "Після встановлення Yii, базовий додаток буде доступний або по URL https://hostname/basic/web/index.php, або по https://hostname/index.php, в залежності від..."
+title: "Виконання додатків (Yii 2.0)"
+description: "Запуск застосунку та структура каталогів шаблону Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Читати цей розділ для Yii 22.0 (англійською)](../../guide/start-workflow.md)**
 
 Після встановлення Yii, базовий додаток буде доступний або по URL `https://hostname/basic/web/index.php`,
 або по `https://hostname/index.php`, в залежності від налаштування веб-сервера. Даний розділ - загальне введення в

@@ -1,7 +1,10 @@
 ---
-title: "Instalacja Yii"
-description: "Yii możesz zainstalować na dwa sposoby, korzystając z Composera lub pobierając plik archiwum."
+title: "Instalacja Yii 2.0"
+description: "Ta strona zawiera archiwalne instrukcje instalacji Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Aktualna instrukcja instalacji Yii 22.0 (po angielsku)](../../guide/start-installation.md)**
 
 Yii możesz zainstalować na dwa sposoby, korzystając z [Composera](https://getcomposer.org/) lub pobierając plik archiwum.  
 Preferowanym sposobem jest ten pierwszy, ponieważ pozwala na instalację i aktualizację dodatkowych

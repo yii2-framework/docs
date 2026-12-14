@@ -1,7 +1,10 @@
 ---
 title: "Повний посібник з Yii 2.0"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Зміст посібника з Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Відкрити актуальний посібник з Yii 22.0 (англійською)](../../guide/index.md)**
 
 Даний посібник випущено відповідно до [положень про документацію Yii](https://www.yiiframework.com/doc/terms/).
 

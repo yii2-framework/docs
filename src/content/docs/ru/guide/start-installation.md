@@ -1,7 +1,10 @@
 ---
-title: 'Установка Yii'
-description: "Вы можете установить Yii двумя способами: используя Composer или скачав архив."
+title: "Установка Yii 2.0"
+description: "На этой странице сохранена инструкция по установке Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Актуальная инструкция по установке Yii 22.0 (на английском)](../../guide/start-installation.md)**
 
 <span id="installing-from-composer"></span>
 

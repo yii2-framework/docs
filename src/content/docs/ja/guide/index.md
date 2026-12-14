@@ -1,7 +1,10 @@
 ---
 title: "Yii 2.0 決定版ガイド"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "Yii 2.0 ガイドの目次です。"
+frameworkVersion: "2.0"
 ---
+
+> **[Yii 22.0 の現行ガイドを読む（英語）](../../guide/index.md)**
 
 このチュートリアルは [Yii ドキュメント許諾条件](https://www.yiiframework.com/doc/terms/) の下にリリースされています。
 

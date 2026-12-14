@@ -29,6 +29,10 @@ const entryUrl = (id) => withBase('/packages/' + id + '/',base);
     <label><span class="sr-only">Collection</span><select id="family" name="family" aria-label="Collection"><option value="">All collections</option>
       {Object.entries(familyLabels).map(([key,label]) => <option value={key}>{label}</option>)}</select></label>
     <details class="fp-extra"><summary>More filters</summary><div class="fp-extra-fields">
+      <div class="fp-matches" data-filter-matches hidden>
+        <strong data-filter-count></strong>
+        <button type="button" aria-controls="pkg-list" data-show-results>View results</button>
+      </div>
       <label>Ecosystem<select name="ecosystem" aria-label="Ecosystem"><option value="">All ecosystems</option>{Object.entries(ecosystemLabels).map(([k,v]) => <option value={k}>{v}</option>)}</select></label>
       <label>Documentation<select name="docs" aria-label="Documentation"><option value="">Any documentation</option>{Object.entries(docsKinds).map(([k,v]) => <option value={k}>{v}</option>)}</select></label>
       <label>Relationship<select name="relationship" aria-label="Relationship"><option value="">Any relationship</option>{Object.entries(relationshipLabels).map(([k,v]) => <option value={k}>{v}</option>)}</select></label>

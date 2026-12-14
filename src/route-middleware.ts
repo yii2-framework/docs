@@ -87,7 +87,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const pageUrl = new URL(context.url.pathname, site).href;
   const date = buildDate();
   const framework = isFrameworkDocumentation(route.id, route.locale);
-  const { title, description } = route.entry.data;
+  const { title, description, frameworkVersion = DOCS_VERSION } = route.entry.data;
   const modified = route.lastUpdated
     ? route.lastUpdated.toISOString().slice(0, 10)
     : date;
@@ -99,6 +99,22 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     for (const entry of [route.pagination.prev, route.pagination.next]) {
       if (entry?.href === localized) entry.href = catalog;
     }
+  }
+
+  // Keep the optional setup skill in the sidebar without interrupting the course in either direction.
+  for (const direction of ["next", "prev"] as const) {
+    const link = route.pagination[direction];
+    if (!link?.href.endsWith("/guide/skills/yii2-framework/")) continue;
+
+    const chapter = direction === "next" ? "guide/start-workflow" : "guide/start-installation";
+    const titles = await docsTitles();
+    const localized = route.locale && `${route.locale}/${chapter}`;
+    const id = localized && titles.has(localized) ? localized : chapter;
+    route.pagination[direction] = {
+      ...link,
+      href: new URL(id + "/", homeUrl).pathname,
+      label: titles.get(id) ?? chapter,
+    };
   }
 
   const trail = currentPath(route.sidebar as SidebarEntry[]) ?? [];
@@ -142,7 +158,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       ...(description ? { description } : {}),
       inLanguage: route.entryMeta.lang,
       url: pageUrl,
-      ...(framework ? { version: DOCS_VERSION } : {}),
+      ...(framework ? { version: frameworkVersion } : {}),
       dateModified: modified,
       isPartOf: { "@type": "WebSite", name: PROJECT_NAME, url: homeUrl },
     },
@@ -167,8 +183,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 
   const documents = await docsTitles();
 
-  // Pages that exist only in a translation have no image.
-  if (route.entry.id !== "404" && documents.has(englishId)) {
+  // A translation can share the English social card only when it describes the same edition.
+  if (route.entry.id !== "404" && documents.has(englishId) && frameworkVersion === DOCS_VERSION) {
     const image = new URL(`og/${englishId}.png`, homeUrl).href;
 
     route.head.push(
@@ -202,7 +218,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       ? [
           {
             tag: "meta" as const,
-            attrs: { name: "docs:version", content: DOCS_VERSION },
+            attrs: { name: "docs:version", content: frameworkVersion },
           },
         ]
       : []),

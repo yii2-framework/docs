@@ -1,7 +1,10 @@
 ---
-title: 'Dizendo "Olá!"'
-description: 'Esta seção descreve como criar uma nova página de "Olá!" em sua aplicação.'
+title: 'Dizendo "Olá!" (Yii 2.0)'
+description: "Como criar uma ação e uma visão no modelo de projeto do Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Ler este capítulo para o Yii 22.0 (em inglês)](../../guide/start-hello.md)**
 
 Esta seção descreve como criar uma nova página de "Olá!" em sua aplicação.
 Para atingir este objetivo, você criará uma [action](structure-controllers.md#creating-actions)

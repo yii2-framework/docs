@@ -18,7 +18,7 @@ const framework = isFrameworkDocumentation(route.id, route.locale);
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M12 6.5C9 4.6 5.9 4.2 2.5 5.1v13.2c3.4-.9 6.5-.5 9.5 1.4 3-1.9 6.1-2.3 9.5-1.4V5.1c-3.4-.9-6.5-.5-9.5 1.4Zm0 0v13.2"/>
         </svg>
-        {framework ? `Yii ${DOCS_VERSION}` : route.siteTitle}
+        {framework ? `Yii ${route.entry.data.frameworkVersion ?? DOCS_VERSION}` : route.siteTitle}
       </span>
       <strong>{scopeTitle}</strong>
     </span>

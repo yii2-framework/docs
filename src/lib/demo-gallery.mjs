@@ -44,7 +44,7 @@ export function loadDemoGallery(root = PROJECT_ROOT) {
       const php = snippets.get(demo.hash);
       if (php === undefined) throw new Error('Missing matching PHP source for rendered demo ' + key);
       entries.push({
-        key, package: pkg.name, owner: pkg.title, title: demo.title, href: demo.page, php,
+        key, guide: `extensions/${pkg.name}/examples/#example-${demo.slug}`, package: pkg.name, owner: pkg.title, title: demo.title, href: demo.page, php,
         group: editorial.group ?? demo.title, topic: editorial.topic ?? 'integration',
         variant: editorial.variant ?? (demo.number > 1 ? 'Example ' + demo.number : ''),
         keywords: editorial.keywords ?? '',

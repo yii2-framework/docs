@@ -1,7 +1,10 @@
 ---
-title: "Uruchamianie aplikacji"
-description: "Po zainstalowaniu Yii posiadasz działającą aplikację Yii dostępną pod adresem https://hostname/basic/web/index.php lub https://hostname/index.php, zależnie..."
+title: "Uruchamianie aplikacji (Yii 2.0)"
+description: "Uruchamianie aplikacji i układ katalogów szablonu Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Przeczytaj ten rozdział dla Yii 22.0 (po angielsku)](../../guide/start-workflow.md)**
 
 Po zainstalowaniu Yii posiadasz działającą aplikację Yii dostępną pod adresem `https://hostname/basic/web/index.php` lub `https://hostname/index.php`, zależnie od Twojej konfiguracji.
 Ta sekcja wprowadzi Cię do wbudowanych funkcjonalności aplikacji, pokaże jak zorganizowany jest jej kod oraz jak aplikacja obsługuje żądania.

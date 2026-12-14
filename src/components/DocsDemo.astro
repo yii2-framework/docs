@@ -55,7 +55,7 @@ import DemoViewer from './DemoViewer.astro';
             ? [...lines].map(line => (line.textContent ?? '').replace(/\n$/, '')).join('\n')
             : code?.textContent ?? '';
           openDemo({
-            key, title, url: frame.src, php,
+            key, title, url: frame.src, php, guideUrl: location.pathname + '#example-' + parts[2],
             owner: ({ bootstrap6: 'Bootstrap 6', filepond: 'FilePond' } as Record<string, string>)[parts[1]] ?? parts[1],
           }, button);
         };

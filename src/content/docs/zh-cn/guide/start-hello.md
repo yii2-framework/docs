@@ -1,7 +1,10 @@
 ---
-title: "说声 Hello"
-description: "本章描述了如何在你的应用中创建一个新的 “Hello” 页面。"
+title: "说声 Hello（Yii 2.0）"
+description: "在 Yii 2.0 项目模板中创建操作和视图。"
+frameworkVersion: "2.0"
 ---
+
+> **[阅读本章的 Yii 22.0 版本（英文）](../../guide/start-hello.md)**
 
 本章描述了如何在你的应用中创建一个新的 “Hello” 页面。为了实现这一目标，
 将会创建一个[操作](structure-controllers.md#creating-actions)

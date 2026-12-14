@@ -1,7 +1,10 @@
 ---
-title: "Fonctionnement des applications"
-description: "Après avoir installé Yii, vous obtenez une application Yii fonctionnelle accessible via l'URL https://hostname/basic/web/index.php ou..."
+title: "Fonctionnement des applications (Yii 2.0)"
+description: "Exécuter une application avec l’arborescence du modèle de projet Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Lire ce chapitre pour Yii 22.0 (en anglais)](../../guide/start-workflow.md)**
 
 Après avoir installé Yii, vous obtenez une application Yii fonctionnelle accessible via l'URL `https://hostname/basic/web/index.php` ou `https://hostname/index.php`, en fonction
 de votre configuration. Cette section vous initiera aux fonctionnalités intégrées à l'application,

@@ -1,0 +1,147 @@
+---
+import Search from "@astrojs/starlight/components/Search.astro";
+import config from "virtual:starlight/user-config";
+const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCase();
+---
+<Search />
+<template id="search-language-template">
+  <label class="search-language">
+    <span>Search pages in</span>
+    <select>
+      {Object.values(config.locales ?? {}).map(locale => locale && (
+        <option value={locale.lang.toLowerCase()} selected={locale.lang.toLowerCase() === current}>{locale.label}</option>
+      ))}
+    </select>
+  </label>
+</template>
+
+<script>
+  import { exactSymbols, parseSymbol, symbolBucket } from "../lib/symbol-search.mjs";
+
+  const search = document.querySelector<HTMLElement>("site-search #starlight__search");
+  if (search) {
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    const buckets = new Map<string, Promise<object>>();
+    const results = document.createElement("section");
+    results.className = "symbol-results";
+    results.setAttribute("aria-label", "API reference");
+    results.setAttribute("aria-live", "polite");
+    results.hidden = true;
+    let timer: number | undefined;
+    let version = 0;
+
+    function reset() {
+      window.clearTimeout(timer);
+      version++;
+      results.hidden = true;
+      results.replaceChildren();
+    }
+
+    function loadBucket(key: string) {
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        bucket = fetch(base + "symbol-search/" + key + ".json").then(response => {
+          if (!response.ok) throw Error("API search index unavailable");
+          return response.json();
+        }).catch(error => {
+          buckets.delete(key);
+          throw error;
+        });
+        buckets.set(key, bucket);
+      }
+      return bucket;
+    }
+
+    search.addEventListener("input", event => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
+      reset();
+      const query = parseSymbol(input.value);
+      if (!query) return;
+      const request = version;
+      timer = window.setTimeout(async () => {
+        try {
+          const bucket = await loadBucket(symbolBucket(query.type));
+          if (version !== request) return;
+          const matches = exactSymbols(bucket, query, base);
+          if (!matches.length) return;
+          const heading = document.createElement("strong");
+          heading.textContent = "API reference · English";
+          const list = document.createElement("ul");
+          for (const { label, href } of matches) {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.textContent = label;
+            link.href = href;
+            item.append(link);
+            list.append(item);
+          }
+          // Keep Pagefind's input, Clear button, results, pagination and translations.
+          input.form?.querySelector(".pagefind-ui__drawer")?.before(results);
+          results.replaceChildren(heading, list);
+          results.hidden = false;
+        } catch {
+          // Text search remains available if the separate symbol index could not be loaded.
+        }
+      }, 160);
+    });
+
+    search.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest(".pagefind-ui__search-clear")) reset();
+    });
+
+    search.addEventListener("keydown", event => {
+      if (event.isComposing) return;
+      const input = search.querySelector("input");
+      if (event.key === "Escape" && event.target === input) {
+        reset();
+        return;
+      }
+      if (results.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const links = Array.from(results.querySelectorAll("a"));
+      const index = links.findIndex(link => link === event.target);
+      if (event.target === input && event.key === "Enter" && links.length === 1) {
+        event.preventDefault();
+        links[0].click();
+      } else if (event.key === "ArrowDown" && (event.target === input || index >= 0)) {
+        const next = links[index + 1] ?? search.querySelector<HTMLAnchorElement>(".pagefind-ui__results a");
+        if (next) { event.preventDefault(); next.focus(); }
+      } else if (event.key === "ArrowUp" && index >= 0) {
+        event.preventDefault();
+        (links[index - 1] ?? input)?.focus();
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .search-language { display: flex; align-items: center; gap: 0.6rem; margin-block-start: 0.6rem; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .search-language select { min-height: 2.5rem; max-width: 60%; padding: 0.25rem 0.45rem; border: 1px solid var(--sl-color-gray-4); border-radius: 0.3rem; color: var(--sl-color-white); background: var(--sl-color-black); font: inherit; }
+  .symbol-results {
+    margin-block-start: 1rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+  }
+  .symbol-results ul {
+    display: grid;
+    gap: 1px;
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+  .symbol-results a {
+    display: block;
+    padding: 0.65rem 0.8rem;
+    border-inline-start: 3px solid var(--sl-color-text-accent);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-text-accent);
+    font-family: var(--sl-font-mono);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .symbol-results a:is(:hover, :focus-visible) {
+    background: var(--sl-color-accent-low);
+    outline: 1px solid var(--sl-color-text-accent);
+  }
+</style>

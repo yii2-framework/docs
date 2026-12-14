@@ -53,6 +53,7 @@ describe('remarkDemos', () => {
   test('replaces a rendered php + html pair with tabs, an iframe and the original blocks', async () => {
     const html = await render(page, '/site/src/content/docs/extensions/pkg/examples.md');
 
+    assert.match(html, /<h2 id="alert"><span id="example-alert-1"[^>]*><\/span>Alert<\/h2>/);
     assert.match(html, /<docs-demo class="docs-demo not-content" data-demo="alert-1">/);
     assert.match(html, /<div class="docs-demo-tabs" role="tablist" aria-label="Alert example">/);
     assert.ok(html.includes('<button type="button" role="tab" id="demo-alert-1-tab-preview" '
@@ -73,6 +74,7 @@ describe('remarkDemos', () => {
     const html = await render(['```php', ALERT, '```', '', 'Text.'].join('\n'),
       '/site/src/content/docs/extensions/pkg/examples.md');
 
+    assert.match(html, /<docs-demo [^>]*id="example-alert-1"/);
     assert.match(html, /docs-demo-php/);
     assert.doesNotMatch(html, /docs-demo-html|HTML<\/button>/);
   });

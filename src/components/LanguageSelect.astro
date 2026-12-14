@@ -1,10 +1,26 @@
 ---
-// Hides the language picker on API reference pages: the reference is English only and its type pages have no locale
-// copies (see plugins/reference-routes.mjs), so the other options would lead to 404 pages.
-import Default from '@astrojs/starlight/components/LanguageSelect.astro';
-import { isReferenceRoute } from '../../plugins/reference-id.mjs';
+import Select from "@astrojs/starlight/components/Select.astro";
+import config from "virtual:starlight/user-config";
+import ReaderLanguageNotice from "./ReaderLanguageNotice.astro";
+import { readingLanguages } from "../lib/reading-language-data";
 
-const { id, locale } = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const route = Astro.locals.starlightRoute;
+const language = route.entryMeta.locale || "en";
+const id = route.entry.id.replace(/^index$/, "");
+const slug = language !== "en" && id.startsWith(language + "/") ? id.slice(language.length + 1) : id;
+const translations = await readingLanguages();
+const options = Object.entries(config.locales ?? {}).map(([key, lang]) => {
+  const code = key === "root" ? "en" : key;
+  return { value: code, label: lang!.label, selected: code === language };
+});
 ---
 
-{!isReferenceRoute(id, locale) && !/\/(?:packages|examples)(?:\/|$)/.test(Astro.url.pathname) && <Default />}
+<folio-reading-language data-current={language} data-slug={slug} data-base={base} data-edition={route.entry.data.frameworkVersion}
+  data-english={language === "en" || !!translations.get("en")?.has(slug) ? "true" : "false"}>
+  <Select label={Astro.locals.t("languageSelect.accessibleLabel")} icon="translate" width="7em" options={options} />
+  <ReaderLanguageNotice />
+</folio-reading-language>
+<script>
+  import "../lib/reading-language-client";
+</script>

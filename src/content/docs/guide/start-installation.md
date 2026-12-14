@@ -14,7 +14,7 @@ Yii 22.0 and this template are development versions. Keep the explicit version c
 
 Install these prerequisites before creating the application:
 
-- PHP 8.3 or newer, with `mbstring` and `pdo_sqlite` for the template's database;
+- PHP 8.3 or newer, with the DOM, mbstring, PDO and PDO SQLite extensions;
 - [Composer 2](https://getcomposer.org/download/), available as `composer`;
 - Node.js and npm, used by the template's Foxy integration to install CSS and JavaScript dependencies.
 
@@ -44,8 +44,11 @@ Composer installs the dependencies and its template scripts generate a random `c
 > Note: The built-in server is for local development. For deployment, configure a Web server with `public/` as
 > its document root, as described below.
 
-Next, learn the [application structure](start-workflow.md). To work with a coding agent, follow
-[the application skill setup](../project/ai-agents.md#install-the-relevant-skill) from the new application's directory.
+Continue with [Running Applications](start-workflow.md) to explore the application you just installed.
+
+If you use a coding agent, the optional [Application setup skill](skills/yii2-framework.md) describes how to work
+with this template. Follow the [skill installation instructions](../project/ai-agents.md#install-the-relevant-skill)
+from your application's directory.
 
 ## Installing from an Archive File <span id="installing-from-archive-file"></span>
 

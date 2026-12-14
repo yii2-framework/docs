@@ -133,7 +133,15 @@ export function remarkDemos(options = {}) {
       const next = tree.children[index + 1];
       const html = next?.type === 'code' && next.lang === 'html' ? next : null;
 
-      children.push(demoNode(demo, node, html));
+      const block = demoNode(demo, node, html);
+      const introduction = children.at(-1);
+      const anchor = `example-${demo.slug}`;
+      if (introduction?.type === 'paragraph' || introduction?.type === 'heading') {
+        introduction.children.unshift(element('span', { id: anchor, className: ['docs-demo-anchor'], ariaHidden: 'true' }));
+      } else {
+        block.data.hProperties.id = anchor;
+      }
+      children.push(block);
       index += html ? 1 : 0;
     }
 
@@ -150,7 +158,7 @@ export function invalidateContentCacheOnDemoChange() {
   const files = existsSync(CATALOG_DIR)
     ? readdirSync(CATALOG_DIR).filter((name) => name.endsWith('.json')).sort()
     : [];
-  const hash = createHash('sha256');
+  const hash = createHash('sha256').update('example-anchors-v1');
 
   for (const name of files) {
     const catalog = JSON.parse(readFileSync(path.join(CATALOG_DIR, name), 'utf8'));

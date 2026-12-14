@@ -80,6 +80,12 @@ function describe(root, entry, type, skills) {
   const reference =
     type === "extension" &&
     existsSync(path.join(directory, "reference/index.md"));
+  // The generator counts successfully rendered examples. The manifest flag alone also covers builds without demos.
+  const demoCount =
+    type === "extension" && entry.demos === true
+      ? (readJson(path.join(root, ".cache/demos", entry.name + ".json"), null)
+          ?.counts.rendered ?? 0)
+      : 0;
   const skill =
     Object.entries(skills).find(
       ([, value]) => value?.package === entry.name,
@@ -117,6 +123,7 @@ function describe(root, entry, type, skills) {
     reference,
     referenceUrl: reference ? `${url}reference/` : null,
     demos: entry.demos === true,
+    demoCount,
     skill,
     agentSkill: skill !== null || typeof entry.skillsDir === "string",
     skillUrl: skill === null ? null : `/skills/${skill}/SKILL.md`,
@@ -147,7 +154,7 @@ function readOnly(entries) {
  * Loads what the site hosts for each package, keyed by Composer id (`packagist` of `packages.json`; the framework
  * entry is left out) and the checked-in package guides of `package-guides.json`. Tools of `tools.json` have no
  * Composer id and are keyed `tool:<name>`. Each value is
- * `{ name, title, description, type, status, guide, url, pages, reference, referenceUrl, demos, skill, agentSkill, skillUrl }`:
+ * `{ name, title, description, type, status, guide, url, pages, reference, referenceUrl, demos, demoCount, skill, agentSkill, skillUrl }`:
  * `guide` when the synced `index.md` exists, `pages` the landing page (`Overview`) and each page of the manifest
  * `order` that exists, with its frontmatter title and content path (`file`); `description` the landing page's; `skill` from `public/skills/index.json` (`null` when the index
  * is missing, for example in `astro dev` without a sync; `agentSkill` then falls back to the manifest `skillsDir`).

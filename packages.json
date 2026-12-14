@@ -620,5 +620,18 @@
         "packagist": "ui-awesome/html-svg",
         "order": ["agents", "testing"],
         "skillsDir": "skills"
+    },
+    {
+        "name": "svg-sanitizer",
+        "title": "SVG Sanitizer",
+        "repo": "https://github.com/ui-awesome/svg-sanitizer",
+        "ref": "0.1.0",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "uiawesome\\svgsanitizer",
+        "localPath": "../../ui-awesome/svg-sanitizer",
+        "packagist": "ui-awesome/svg-sanitizer",
+        "order": ["installation", "examples", "testing"]
     }
 ]

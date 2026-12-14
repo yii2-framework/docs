@@ -1,12 +1,14 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import Home from './portal/Home.astro';
-import { packages, requirementParts, withBase } from '../lib/catalog.mjs';
+import { packageDemoLink, packages, requirementParts, withBase } from '../lib/catalog.mjs';
 import { displayOrder, guideLandingPackage, hostedPackages, hostingFor, loadHosting } from '../lib/hosting.mjs';
 import DocsDemo from './DocsDemo.astro';
 import { isReferenceRoute } from '../../plugins/reference-id.mjs';
 import '../styles/directory.css';
 import '../styles/reader.css';
+import { DOCS_VERSION } from '../site-meta.mjs';
+import apiMemberReader from '../lib/api-member-reader.js?url&no-inline';
 
 const route = Astro.locals.starlightRoute;
 const { id, locale } = route;
@@ -20,6 +22,9 @@ const featured = home
 const examples = /(^|\/)extensions\/[^/]+\/examples$/.test(id);
 const entry = locale ? null : guideLandingPackage(id, hosting);
 const base = import.meta.env.BASE_URL;
+const gallery = examples
+  ? packageDemoLink([...hosting.values()].find(pkg => pkg.type === 'extension' && pkg.name === id.split('/').at(-2)), base)
+  : null;
 const reference = isReferenceRoute(id, locale);
 const description = route.entry.data.description?.trim();
 const opening = (route.entry.body ?? '').slice(0, 1024).trim().split(/\n\s*\n/, 1)[0].replace(/\s+/g, ' ');
@@ -30,8 +35,12 @@ const showLead = !reference && description && !opening.includes(description);
   home ? (
     <Home packages={featured} />
   ) : route.hasSidebar ? (
-    <article class:list={['reader-document', { 'api-reference': reference }]} aria-labelledby="_top">
+    <article class:list={['reader-document', {
+      'api-reference': reference,
+      'archived-guide': route.entry.data.frameworkVersion && route.entry.data.frameworkVersion !== DOCS_VERSION,
+    }]} aria-labelledby="_top">
       {showLead && <p class="reader-lead">{description}</p>}
+      {gallery && <p class="reader-example-gallery"><a href={gallery.url}>{gallery.label}</a></p>}
       {entry && (
         <aside class="directory-strip" aria-label="Package entry">
           <p>
@@ -51,3 +60,4 @@ const showLead = !reference && description && !opening.includes(description);
   )
 }
 {examples && <DocsDemo />}
+{reference && <script is:inline type="module" src={apiMemberReader}></script>}

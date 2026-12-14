@@ -429,3 +429,21 @@ dialog.folio-viewer {
         max-height: 46dvh;
     }
 }
+
+.docs-demo-anchor {
+    display: inline-block;
+    inline-size: 0;
+    block-size: 1em;
+    vertical-align: baseline;
+}
+.viewer-guide,
+.reader-example-gallery a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: var(--folio-blue);
+    font: 620 0.93rem/1.4 var(--folio-sans, system-ui, sans-serif);
+    text-underline-offset: 0.18em;
+}
+.reader-example-gallery {
+    margin-block: 0.4rem 1.1rem;
+}

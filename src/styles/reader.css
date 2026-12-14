@@ -140,6 +140,14 @@ main:has(.reader-document) .starlight-llm-actions-row h1 {
     max-inline-size: 76ch;
 }
 
+.archived-guide .sl-markdown-content > blockquote:first-child {
+    padding: .85rem 1.15rem;
+    border-inline-start: .2rem solid var(--folio-blue);
+    background: var(--folio-paper);
+    color: var(--folio-ink);
+    font-style: normal;
+}
+
 .reader-document .sl-markdown-content h2:not(:where(.not-content *)) {
     font-size: clamp(1.65rem, 2.5vi, 2.18rem);
 }

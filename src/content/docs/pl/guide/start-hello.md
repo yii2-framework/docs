@@ -1,7 +1,10 @@
 ---
-title: "Witaj świecie"
-description: 'Ta sekcja opisuje jak utworzyć nową stronę "Witaj" w Twojej aplikacji.'
+title: "Witaj świecie (Yii 2.0)"
+description: "Tworzenie akcji i widoku w szablonie Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[Przeczytaj ten rozdział dla Yii 22.0 (po angielsku)](../../guide/start-hello.md)**
 
 Ta sekcja opisuje jak utworzyć nową stronę "Witaj" w Twojej aplikacji.
 Aby to osiągnąć, musisz utworzyć [akcję](structure-controllers.md#creating-actions) i [widok](structure-views.md):

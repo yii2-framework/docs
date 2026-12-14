@@ -50,7 +50,7 @@ export function linkMap() {
  *
  * @returns {string[]}
  */
-function lookupOrder(map, type) {
+export function lookupOrder(map, type) {
   const classes = [];
   const interfaces = [];
   const seen = new Set();

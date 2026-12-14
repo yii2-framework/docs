@@ -1,7 +1,10 @@
 ---
 title: "Yii 2.0 الدليل التقني الخاص ببيئة العمل"
-description: "Table of contents of the guide: getting started, application structure, requests, key concepts, databases, forms, output, security, caching, REST and testing."
+description: "فهرس دليل Yii 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **[دليل Yii 22.0 الحالي باللغة الإنجليزية](../../guide/index.md)**
 
 تم تحرير هذا الملف اعتمادا على [الشروط الخاصة بتوثيف ال Yii](https://www.yiiframework.com/doc/terms/).
 
