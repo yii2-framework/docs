@@ -16,6 +16,7 @@ const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCa
 </template>
 
 <script>
+  import { guideShortcuts } from "../lib/guide-search.mjs";
   import { exactSymbols, parseSymbol, symbolBucket } from "../lib/symbol-search.mjs";
 
   const search = document.querySelector<HTMLElement>("site-search #starlight__search");
@@ -24,7 +25,6 @@ const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCa
     const buckets = new Map<string, Promise<object>>();
     const results = document.createElement("section");
     results.className = "symbol-results";
-    results.setAttribute("aria-label", "API reference");
     results.setAttribute("aria-live", "polite");
     results.hidden = true;
     let timer: number | undefined;
@@ -52,10 +52,35 @@ const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCa
       return bucket;
     }
 
-    search.addEventListener("input", event => {
-      const input = event.target;
-      if (!(input instanceof HTMLInputElement)) return;
+    function show(input: HTMLInputElement, title: string, matches: { label: string; href: string }[], kind: "guide" | "api") {
+      if (!matches.length) return;
+      const heading = document.createElement("strong");
+      heading.textContent = title;
+      const list = document.createElement("ul");
+      for (const { label, href } of matches) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.textContent = label;
+        link.href = href;
+        item.append(link);
+        list.append(item);
+      }
+      // Keep Pagefind's input, Clear button, results, pagination and translations.
+      input.form?.querySelector(".pagefind-ui__drawer")?.before(results);
+      results.dataset.kind = kind;
+      results.setAttribute("aria-label", title);
+      results.replaceChildren(heading, list);
+      results.hidden = false;
+    }
+
+    function suggest(input: HTMLInputElement) {
       reset();
+      const language = search?.querySelector<HTMLSelectElement>(".search-language select")?.value;
+      const guides = guideShortcuts(input.value, base, language);
+      if (guides.length) {
+        show(input, "Framework guide · English", guides, "guide");
+        return;
+      }
       const query = parseSymbol(input.value);
       if (!query) return;
       const request = version;
@@ -63,27 +88,20 @@ const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCa
         try {
           const bucket = await loadBucket(symbolBucket(query.type));
           if (version !== request) return;
-          const matches = exactSymbols(bucket, query, base);
-          if (!matches.length) return;
-          const heading = document.createElement("strong");
-          heading.textContent = "API reference · English";
-          const list = document.createElement("ul");
-          for (const { label, href } of matches) {
-            const item = document.createElement("li");
-            const link = document.createElement("a");
-            link.textContent = label;
-            link.href = href;
-            item.append(link);
-            list.append(item);
-          }
-          // Keep Pagefind's input, Clear button, results, pagination and translations.
-          input.form?.querySelector(".pagefind-ui__drawer")?.before(results);
-          results.replaceChildren(heading, list);
-          results.hidden = false;
+          show(input, "API reference · English", exactSymbols(bucket, query, base), "api");
         } catch {
           // Text search remains available if the separate symbol index could not be loaded.
         }
       }, 160);
+    }
+
+    search.addEventListener("input", event => {
+      if (event.target instanceof HTMLInputElement) suggest(event.target);
+    });
+    search.addEventListener("change", event => {
+      if (!(event.target instanceof HTMLSelectElement) || !event.target.closest(".search-language")) return;
+      const input = search.querySelector("input");
+      if (input) suggest(input);
     });
 
     search.addEventListener("click", event => {
@@ -140,8 +158,7 @@ const current = (Astro.locals.starlightRoute.entryMeta.locale || "en").toLowerCa
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .symbol-results a:is(:hover, :focus-visible) {
-    background: var(--sl-color-accent-low);
-    outline: 1px solid var(--sl-color-text-accent);
-  }
+  .symbol-results[data-kind="guide"] a { font-family: inherit; font-weight: 650; }
+  .symbol-results a:is(:hover, :focus-visible) { background: var(--sl-color-accent-low); }
+  .symbol-results a:focus-visible { outline: 3px solid var(--site-focus); outline-offset: -3px; }
 </style>

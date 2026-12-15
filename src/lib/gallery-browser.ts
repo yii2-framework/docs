@@ -3,6 +3,9 @@ import { openDemo } from './demo-viewer';
 export function initializeGallery(root: HTMLElement) {
   const query = root.querySelector<HTMLInputElement>('#demo-query')!;
   const owner = root.querySelector<HTMLSelectElement>('#demo-package')!;
+  const refine = root.querySelector<HTMLElement>('.gallery-refine')!;
+  const task = refine.querySelector<HTMLSelectElement>('#demo-topic')!;
+  const labels = new Map([...task.options].map(option => [option, option.text] as const));
   const overview = root.querySelector<HTMLElement>('[data-overview]')!;
   const results = root.querySelector<HTMLElement>('[data-results]')!;
   const cards = [...overview.querySelectorAll<HTMLButtonElement>('[data-topic]')];
@@ -16,20 +19,21 @@ export function initializeGallery(root: HTMLElement) {
   const links = new Map([...results.querySelectorAll<HTMLAnchorElement>('a[data-demo-key]')]
     .map(link => [link.dataset.demoKey!, link]));
   const pageSize = 6;
-  let topic = '';
   let limit = pageSize;
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
     query.value = params.get('q') ?? '';
     owner.value = params.get('package') ?? '';
-    topic = cards.find(card => card.dataset.topic === params.get('topic'))?.dataset.topic ?? '';
+    if (owner.selectedIndex < 0) owner.value = '';
+    task.value = params.get('topic') ?? '';
+    if (task.selectedIndex < 0) task.value = '';
     limit = history.state?.galleryLimit ?? pageSize;
   }
 
   function viewUrl() {
     const url = new URL(location.href);
-    for (const [key, value] of [['topic', topic], ['q', query.value], ['package', owner.value]]) {
+    for (const [key, value] of [['topic', task.value], ['q', query.value], ['package', owner.value]]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -40,6 +44,7 @@ export function initializeGallery(root: HTMLElement) {
 
   function render(reveal?: HTMLElement) {
     const words = searchWords();
+    const topic = task.value;
     const selected = cards.find(card => card.dataset.topic === topic);
     const url = viewUrl();
     for (const anchor of anchors) {
@@ -48,18 +53,28 @@ export function initializeGallery(root: HTMLElement) {
     }
     overview.hidden = Boolean(selected || words.length || owner.value);
     results.hidden = !overview.hidden;
-    if (results.hidden) return;
+    refine.hidden = results.hidden;
+    if (results.hidden) {
+      note.textContent = '';
+      return;
+    }
 
     let found = 0;
     let acrossTasks = 0;
     const matching: HTMLElement[] = [];
+    // Count every task against the package and text, before applying the selected task.
+    const counts = new Map<string, number>();
     for (const group of groups) {
       const inPackage = !owner.value || group.dataset.package === owner.value;
-      const inTopic = !topic || group.dataset.topicKey === topic;
+      const key = group.dataset.topicKey!;
+      const inTopic = !topic || key === topic;
       let matches = 0;
       for (const entry of group.querySelectorAll<HTMLElement>('[data-entry]')) {
         const hit = inPackage && words.every(word => entry.dataset.match!.includes(word));
-        if (hit) acrossTasks++;
+        if (hit) {
+          acrossTasks++;
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
         entry.hidden = !hit || !inTopic;
         if (!entry.hidden) matches++;
       }
@@ -67,12 +82,19 @@ export function initializeGallery(root: HTMLElement) {
       if (matches) matching.push(group);
       found += matches;
     }
+    for (const [option, title] of labels) {
+      const count = option.value ? counts.get(option.value) ?? 0 : acrossTasks;
+      option.text = title + ' (' + count + ')';
+      // Keep a zero-result selection available so the reader can undo it.
+      option.hidden = option.disabled = Boolean(option.value && option.value !== topic && !count);
+    }
     if (reveal) {
       const page = Math.ceil((matching.indexOf(reveal) + 1) / pageSize);
       limit = Math.max(limit, page * pageSize);
     }
     for (const group of matching.slice(0, limit)) group.hidden = false;
-    heading.textContent = selected?.querySelector('strong')?.textContent || 'Matching examples';
+    heading.textContent = selected?.querySelector('strong')?.textContent ||
+      (owner.value && !words.length ? owner.selectedOptions[0].text : 'Matching examples');
     results.querySelector('[data-description]')!.textContent = selected?.querySelector('strong + span')?.textContent || '';
     qty.textContent = found + (found === 1 ? ' example' : ' examples');
     note.textContent = qty.textContent + ' in ' + matching.length + (matching.length === 1 ? ' component.' : ' components.');
@@ -93,17 +115,21 @@ export function initializeGallery(root: HTMLElement) {
   query.addEventListener('input', () => changeView(true));
   owner.addEventListener('change', () => changeView());
   cards.forEach(card => card.onclick = () => {
-    topic = card.dataset.topic!;
+    task.value = card.dataset.topic!;
     changeView();
     heading.focus();
   });
-  results.querySelector<HTMLButtonElement>('.gallery-back')!.onclick = () => {
-    topic = ''; query.value = ''; owner.value = '';
+  task.addEventListener('change', () => {
+    changeView();
+    if (refine.hidden) overview.querySelector('h2')!.focus();
+  });
+  refine.querySelector<HTMLButtonElement>('.gallery-back')!.onclick = () => {
+    task.value = ''; query.value = ''; owner.value = '';
     changeView();
     overview.querySelector('h2')!.focus();
   };
   widen.onclick = () => {
-    topic = '';
+    task.value = '';
     changeView();
     heading.focus();
   };
@@ -123,10 +149,10 @@ export function initializeGallery(root: HTMLElement) {
       readLocation();
       const group = source.closest<HTMLElement>('[data-group]')!;
       const entry = source.closest<HTMLElement>('[data-entry]')!;
-      if (topic && topic !== group.dataset.topicKey) topic = '';
+      if (task.value !== group.dataset.topicKey) task.value = '';
       if (owner.value && owner.value !== group.dataset.package) owner.value = '';
       if (!searchWords().every(word => entry.dataset.match!.includes(word))) query.value = '';
-      if (!topic && !owner.value && !query.value.trim()) topic = group.dataset.topicKey!;
+      if (!task.value && !owner.value && !query.value.trim()) task.value = group.dataset.topicKey!;
       render(group);
       history.replaceState({ ...history.state, galleryLimit: limit }, '', viewUrl());
       source.scrollIntoView({ block: 'center', behavior: 'instant' });

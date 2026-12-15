@@ -1,7 +1,10 @@
 ---
 title: "Aggiornare dalla versione 1.1"
 description: "Ci sono molte differenze tra la versione 1.1 e la 2.0 di Yii, dato che il framework è stato completamente riscritto."
+frameworkVersion: "2.0"
 ---
+
+> **Yii 1.1 → 2.0** · [Yii 2.0 → 22.0 (in inglese)](../../guide/intro-upgrade-from-v2.md)
 
 Ci sono molte differenze tra la versione 1.1 e la 2.0 di Yii, dato che il framework è stato completamente riscritto.
 Di conseguenza l'aggiornamento dalla versione 1.1 non è così semplice come passare da una versione minore all'altra. In questa guida

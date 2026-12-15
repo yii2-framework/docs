@@ -8,8 +8,10 @@ Start with [Installing Yii](start-installation.md). If your app is already insta
 
 ## Introduction
 
+- [What's new in Yii 22.0](intro-whats-new.md)
 - [About Yii](intro-yii.md)
-- [Upgrading from Version 1.1](intro-upgrade-from-v1.md)
+- [Upgrading from Yii 2.0](intro-upgrade-from-v2.md)
+- [Upgrading from Yii 1.1 to 2.0](intro-upgrade-from-v1.md) (archive)
 
 ## Getting Started
 
@@ -153,14 +155,14 @@ Start with [Installing Yii](start-installation.md). If your app is already insta
 
 ## Widgets
 
-- [GridView](https://www.yiiframework.com/doc-2.0/yii-grid-gridview.html)
-- [ListView](https://www.yiiframework.com/doc-2.0/yii-widgets-listview.html)
-- [DetailView](https://www.yiiframework.com/doc-2.0/yii-widgets-detailview.html)
-- [ActiveForm](https://www.yiiframework.com/doc-2.0/guide-input-forms.html#activerecord-based-forms-activeform)
-- [Pjax](https://www.yiiframework.com/doc-2.0/yii-widgets-pjax.html)
-- [Menu](https://www.yiiframework.com/doc-2.0/yii-widgets-menu.html)
-- [LinkPager](https://www.yiiframework.com/doc-2.0/yii-widgets-linkpager.html)
-- [LinkSorter](https://www.yiiframework.com/doc-2.0/yii-widgets-linksorter.html)
+- [[yii\grid\GridView|GridView]]
+- [[yii\widgets\ListView|ListView]]
+- [[yii\widgets\DetailView|DetailView]]
+- [ActiveForm](input-forms.md#activerecord-based-forms-activeform)
+- [[yii\widgets\Pjax|Pjax]]
+- [[yii\widgets\Menu|Menu]]
+- [[yii\widgets\LinkPager|LinkPager]]
+- [[yii\widgets\LinkSorter|LinkSorter]]
 - [Bootstrap Widgets](https://www.yiiframework.com/extension/yiisoft/yii2-bootstrap/doc/guide)
 - [jQuery UI Widgets](https://www.yiiframework.com/extension/yiisoft/yii2-jui/doc/guide)
 

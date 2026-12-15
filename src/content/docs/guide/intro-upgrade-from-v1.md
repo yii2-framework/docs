@@ -1,13 +1,17 @@
 ---
-title: "Upgrading from Version 1.1"
+title: "Upgrading from Yii 1.1 to 2.0"
+frameworkVersion: "2.0"
 description: "There are many differences between versions 1.1 and 2.0 of Yii as the framework was completely rewritten for 2.0."
 ---
+
+> This chapter describes the migration to Yii 2.0. Links to other chapters open the current guide.
+> For the next migration, see **[Upgrading from Yii 2.0 to 22.0](intro-upgrade-from-v2.md)**.
 
 There are many differences between versions 1.1 and 2.0 of Yii as the framework was completely rewritten for 2.0.
 As a result, upgrading from version 1.1 is not as trivial as upgrading between minor versions. In this guide you'll
 find the major differences between the two versions.
 
-If you have not used Yii 1.1 before, you can safely skip this section and turn directly to "[Getting started](start-installation.md)".
+For a new application, start with [Installing Yii 22.0](start-installation.md).
 
 Please note that Yii 2.0 introduces more new features than are covered in this summary. It is highly recommended
 that you read through the whole definitive guide to learn about them all. Chances are that
@@ -15,11 +19,9 @@ some features you previously had to develop for yourself are now part of the cor
 
 ## Installation
 
-Yii 2.0 fully embraces [Composer](https://getcomposer.org/), the de facto PHP package manager. Installation
-of the core framework, as well as extensions, are handled through Composer. Please refer to
-the [Installing Yii](start-installation.md) section to learn how to install Yii 2.0. If you want to
-create new extensions, or turn your existing 1.1 extensions into 2.0-compatible extensions, please refer to
-the [Creating Extensions](structure-extensions.md#creating-extensions) section of the guide.
+Yii 2.0 adopted [Composer](https://getcomposer.org/) to install the core framework and its extensions.
+If you maintain an extension, check the constraints of the release you support. For the current conventions,
+see [Creating Extensions](structure-extensions.md#creating-extensions).
 
 ## PHP Requirements
 

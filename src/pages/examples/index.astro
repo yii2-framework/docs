@@ -4,6 +4,8 @@ import DemoViewer from '../../components/DemoViewer.astro';
 import { loadDemoGallery, topics } from '../../lib/demo-gallery.mjs';
 
 const demos = loadDemoGallery();
+const tasks = topics.map(topic => ({ ...topic, count: demos.filter(d => d.topic === topic.id).length }))
+  .filter(topic => topic.count > 0);
 const owners = [...new Map(demos.map(d => [d.package, d.owner])).entries()];
 const groups = Map.groupBy(demos, d => d.topic + '/' + d.package + '/' + d.group);
 const shortcuts = ['bootstrap6/checkbox-and-radio-lists-1', 'bootstrap6/dialog-2', 'filepond/plain-input-1']
@@ -32,22 +34,27 @@ const markdownUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'examples/in
         <label><span>Package</span><select id="demo-package" aria-label="Filter examples by package">
           <option value="">All packages</option>{owners.map(([key, title]) => <option value={key}>{title}</option>)}
         </select></label>
+        <div class="gallery-refine" hidden>
+          <label><span>Task</span><select id="demo-topic" aria-label="Filter examples by task">
+            <option value="">All tasks</option>
+            {tasks.map(task => <option value={task.id}>{task.title}</option>)}
+          </select></label>
+          <button type="button" class="gallery-back">Clear filters</button>
+        </div>
       </div>
       <section data-overview>
         <div class="gallery-heading"><h2 tabindex="-1">Browse by task</h2><small>{demos.length} examples</small></div>
-        <div class="gallery-tasks">{topics.map(topic => {
-          const count = demos.filter(d => d.topic === topic.id).length;
-          return count > 0 && <button type="button" data-topic={topic.id} aria-label={topic.title + ', ' + count + ' examples'}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={artwork[topic.id]} /></svg>
-            <span><strong>{topic.title}</strong><span>{topic.description}</span></span><b>{count}</b>
-          </button>;
-        })}</div>
+        <div class="gallery-tasks">{tasks.map(task =>
+          <button type="button" data-topic={task.id} aria-label={task.title + ', ' + task.count + ' examples'}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={artwork[task.id]} /></svg>
+            <span><strong>{task.title}</strong><span>{task.description}</span></span><b>{task.count}</b>
+          </button>
+        )}</div>
         {shortcuts.length > 0 && <div class="gallery-quick"><h2>Try a widget</h2><div>{shortcuts.map(demo =>
           <a data-demo-key={demo.key} href={demo.href} aria-haspopup="dialog">{demo.title}</a>
         )}</div></div>}
       </section>
       <section data-results>
-        <button type="button" class="gallery-back">Browse all tasks</button>
         <div class="gallery-heading"><h2 tabindex="-1">All examples</h2><small data-count></small></div>
         <p data-description></p>
         <ul class="gallery-groups">{[...groups.values()].map(variants => {

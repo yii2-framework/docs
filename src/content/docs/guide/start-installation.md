@@ -1,31 +1,21 @@
 ---
 title: "Installing Yii"
-description: "Create a Yii 22.0 application with Composer, run it from public/, and check the installed development tools."
+description: "Run the Yii 22.0 development template locally with Composer and SQLite."
 ---
 
-Start with the [Basic Project Template, branch `22`](https://github.com/yiisoft/yii2-app-basic/tree/22). It provides
-controllers, views, authentication, a SQLite database, and a console application. This guide follows that template's
-`src/`, `resources/`, and `public/` layout.
+Run the Yii 22.0 development template locally with Composer and SQLite.
+[Jump to the commands](#create-and-run-the-app).
 
-Yii 22.0 and this template are development versions. Keep the explicit version constraint below: an unversioned
-`composer create-project` can install the older Yii 2.0 template.
+## Installing via Composer
 
-## Installing via Composer <span id="installing-via-composer"></span>
+You need PHP 8.3 or later with DOM, mbstring, PDO and PDO SQLite, plus
+[Composer 2](https://getcomposer.org/download/), Node.js and npm.
 
-Install these prerequisites before creating the application:
+### Create and run the app <span id="installing-yii"></span><span id="installing-from-composer"></span>
 
-- PHP 8.3 or newer, with the DOM, mbstring, PDO and PDO SQLite extensions;
-- [Composer 2](https://getcomposer.org/download/), available as `composer`;
-- Node.js and npm, used by the template's Foxy integration to install CSS and JavaScript dependencies.
+In your projects directory, run one line at a time. Keep `^22.0` to avoid the older Yii 2.0 template.
 
-See the [template requirements](https://github.com/yiisoft/yii2-app-basic/blob/22/README.md#requirements) and
-[Composer troubleshooting](https://getcomposer.org/doc/articles/troubleshooting.md) if dependency installation fails.
-
-### Installing Yii <span id="installing-from-composer"></span>
-
-Run these commands in the directory where you keep your projects:
-
-```bash
+```bash wrap
 composer create-project --prefer-dist --stability=dev yiisoft/yii2-app-basic:^22.0 basic
 cd basic
 mkdir -p runtime
@@ -33,9 +23,19 @@ mkdir -p runtime
 ./yii serve --docroot=public
 ```
 
-On Windows, create `runtime` if it is missing and use `php yii` in place of `./yii`. Review and confirm the migration
-prompt to create the database tables. Open `http://localhost:8080/` to use the application. Choose another port with
-`./yii serve --docroot=public --port=8888` if needed.
+Review and confirm the migrations when prompted. Leave the server running and open `http://localhost:8080/`.
+You should see the application home page. If port 8080 is busy, use `./yii serve --docroot=public --port=8888`
+and open `http://localhost:8888/`.
+
+On Windows, create `runtime` if it is missing and use `php yii` in place of `./yii`.
+
+Continue with [Running Applications](start-workflow.md) to explore the controllers in `src/`, the views in
+`resources/` and the web entry point in `public/`.
+
+The [Basic Project Template, branch `22`](https://github.com/yiisoft/yii2-app-basic/tree/22) includes authentication,
+a SQLite database and a console application. Foxy uses npm to install CSS and JavaScript dependencies. If installation
+fails, check the [template requirements](https://github.com/yiisoft/yii2-app-basic/blob/22/README.md#requirements)
+and [Composer troubleshooting](https://getcomposer.org/doc/articles/troubleshooting.md).
 
 Composer installs the dependencies and its template scripts generate a random `cookieValidationKey` in
 `config/web.php`. Keep this secret out of version control. The initial administrator credentials come from
@@ -43,8 +43,6 @@ Composer installs the dependencies and its template scripts generate a random `c
 
 > Note: The built-in server is for local development. For deployment, configure a Web server with `public/` as
 > its document root, as described below.
-
-Continue with [Running Applications](start-workflow.md) to explore the application you just installed.
 
 If you use a coding agent, the optional [Application setup skill](skills/yii2-framework.md) describes how to work
 with this template. Follow the [skill installation instructions](../project/ai-agents.md#install-the-relevant-skill)
@@ -59,7 +57,7 @@ setup steps. Archives for the Yii 2.0 template are not interchangeable with the 
 The distribution excludes some development files. See [Development checks](#development-checks) before trying to
 run the template's test and analysis scripts.
 
-## Other Installation Options <span id="other-installation-options"></span>
+## Other Installation Options
 
 For an existing application, add the framework with:
 
@@ -71,7 +69,7 @@ This installs the framework without creating entry scripts, configuration, or ap
 [Composer autoload mappings](concept-autoloading.md) and each extension's Yii 22.0 requirements when migrating an
 older application. Use only templates that explicitly support Yii 22.0.
 
-## Installing Assets <span id="installing-assets"></span>
+## Installing Assets
 
 The Basic Project Template uses [Foxy](https://github.com/php-forge/foxy) and npm to install JavaScript and CSS packages
 alongside Composer dependencies. Keep its `config.foxy` and `config.allow-plugins` configuration and make npm
@@ -83,20 +81,20 @@ plugin or Bower packages to reproduce a Yii 2.0 installation. See [Assets](struc
 
 ## Verifying the Installation <span id="verifying-installation"></span>
 
-From the application's root directory, run:
+In a second terminal, run these checks from the application's root directory:
 
 ```bash
 composer validate
 composer check-platform-reqs
-php requirements.php
 php -l public/index.php
 ./yii help
 ```
 
-Also request the home page through the development server. A successful dependency install alone does not verify
-that the database, assets, and application configuration work together.
+Reload the home page in your browser. In development, `public/index.php` runs the checks in `requirements.php`
+before starting Yii. If the page lists missing requirements, enable the required PHP extensions, restart the server
+and reload the page. Check that the navigation and styles load as well.
 
-### Development checks <span id="development-checks"></span>
+### Development checks
 
 Inspect `composer.json` and `composer run-script --list` before running project-specific quality checks. The template
 source defines `ecs`, `static`, and `tests`, but its
@@ -117,7 +115,7 @@ composer tests
 database and server environment. Report unavailable checks as not run, with the missing prerequisite; do not
 report them as passing. See [Testing](test-overview.md) and the [application skill](../project/ai-agents.md).
 
-## Configuring Web Servers <span id="configuring-web-servers"></span>
+## Configuring Web Servers
 
 Use PHP 8.3 or newer with the Web server as well as on the command line. Point the document root at `basic/public`,
 so `config/`, `src/`, `runtime/`, and `vendor/` are not exposed to HTTP requests. The application URL should be such
@@ -126,7 +124,7 @@ as `https://www.example.com/index.php`, without the filesystem path `basic/publi
 To hide `index.php`, configure [routing and URL creation](runtime-routing.md). If the application runs behind a
 reverse proxy, configure [trusted proxies and headers](runtime-requests.md#trusted-proxies).
 
-### Recommended Apache Configuration <span id="recommended-apache-configuration"></span>
+### Recommended Apache Configuration
 
 Use the following configuration in Apache's `httpd.conf` file or within a virtual host configuration. Note that you
 should replace `path/to/basic/public` with the actual path for `basic/public`.
@@ -153,7 +151,7 @@ DocumentRoot "path/to/basic/public"
 </Directory>
 ```
 
-### Recommended Nginx Configuration <span id="recommended-nginx-configuration"></span>
+### Recommended Nginx Configuration
 
 To use [Nginx](https://wiki.nginx.org/), you should install PHP as an [FPM SAPI](https://www.php.net/install.fpm).
 You may use the following Nginx configuration, replacing `path/to/basic/public` with the actual path for
@@ -210,7 +208,7 @@ in order to avoid many unnecessary system `stat()` calls.
 Also note that when running an HTTPS server, you need to add `fastcgi_param HTTPS on;` so that Yii
 can properly detect if a connection is secure.
 
-### Recommended NGINX Unit Configuration <span id="recommended-nginx-unit-configuration"></span>
+### Recommended NGINX Unit Configuration
 
 You can run Yii-based apps using [NGINX Unit](https://unit.nginx.org/) with a PHP language module.
 Here is a sample configuration.
@@ -266,7 +264,7 @@ Here is a sample configuration.
 
 You can also [set up](https://unit.nginx.org/configuration/#php) your PHP environment or supply a custom `php.ini` in the same configuration.
 
-### IIS Configuration <span id="iis-configuration"></span>
+### IIS Configuration
 
 It's recommended to host the application in a virtual host (Web site) where document root points to `path/to/app/public` folder and that Web site is configured to run PHP. In that `public` folder you have to place a file named `web.config` i.e. `path/to/app/public/web.config`. Content of the file should be the following:
 

@@ -184,7 +184,7 @@ const guideGroups = [
       { label: "About Yii", slug: "guide/intro-yii" },
       { label: "Upgrading from Yii 2.0", slug: "guide/intro-upgrade-from-v2" },
       {
-        label: "Upgrading from Version 1.1",
+        label: "Upgrading from Yii 1.1 to 2.0 (archive)",
         slug: "guide/intro-upgrade-from-v1",
       },
     ],
