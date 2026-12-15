@@ -170,6 +170,25 @@ main:has(.reader-document) .starlight-llm-actions-row h1 {
     overflow-wrap: normal;
 }
 
+/* Keep shell options together when a recipe opts in to wrapping, even beside the Copy button. */
+.reader-document .expressive-code pre.wrap[data-language="bash"] .code {
+    min-inline-size: 0;
+}
+
+.reader-document .expressive-code pre.wrap[data-language="bash"] .code span {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+@media (width < 44rem) {
+    .reader-document .expressive-code pre.wrap[data-language="bash"] .code {
+        font-size: .9rem;
+        line-height: 1.65;
+    }
+}
+
 .reader-document .sl-markdown-content :is(img, iframe, video) {
     max-inline-size: 100%;
 }
@@ -375,6 +394,12 @@ main:has(.reader-document) footer .pagination-links a:hover {
 
     .reader-document .sl-markdown-content :where(.sl-heading-wrapper, h2, h3) {
         scroll-margin-block-start: .45rem;
+    }
+}
+
+@media (width < 23rem) {
+    main:has(.reader-document) #_top {
+        font-size: clamp(2rem, 10.7vi, 2.45rem);
     }
 }
 

@@ -1,23 +1,24 @@
 ---
 title: "Looking Ahead"
-description: 'If you''ve read through the entire "Getting Started" chapter, you have now created a complete Yii application.'
+description: "Find the next chapter, look up a widget or try an example after finishing the Yii 22.0 tutorial."
 ---
 
-If you've read through the entire "Getting Started" chapter, you have now created a complete Yii application. In the process, you have learned how to implement some commonly
-needed features, such as getting data from users via an HTML form, fetching data from a database, and
-displaying data in a paginated fashion. You have also learned how to use [Gii](https://www.yiiframework.com/extension/yiisoft/yii2-gii/doc/guide) to generate
-code automatically. Using Gii for code generation turns the bulk of your Web development process into a task as simple as just filling out some forms.
+You have built a Yii application that accepts form input, reads from a database and displays paginated results.
+Choose where to go next based on what you want to build.
 
-This section will summarize the Yii resources available to help you be more productive when using the framework.
+## Keep building with Yii 22.0
 
-- Documentation
-  - [The Definitive Guide](https://www.yiiframework.com/doc-2.0/guide-README.html):
-    As the name indicates, the guide precisely defines how Yii should work and provides general guidance
-    about using Yii. It is the single most important Yii tutorial, and one that you should read
-    before writing any Yii code.
-  - [The Class Reference](https://www.yiiframework.com/doc-2.0/index.html):
-    This specifies the usage of every class provided by Yii. It should be mainly used when you are writing
-    code and want to understand the usage of a particular class, method, property. Usage of the class reference is best only after a contextual understanding of the entire framework.
+- Follow a request from the [entry script](structure-entry-scripts.md) to a [controller](structure-controllers.md)
+  in [The Definitive Guide](index.md).
+- Look up a class, method or property in the [API reference](../api/index.md). For example, see how
+  [[yii\grid\GridView|GridView]] displays rows from a data provider.
+- [Try a live example](/docs/examples/) and inspect the PHP, or [compare packages](/docs/packages/) by task.
+
+## Community resources
+
+Check which Yii version an article or extension supports before applying its recommendations.
+
+- Further reading
   - [The Wiki Articles](https://www.yiiframework.com/wiki/?tag=yii2):
     The wiki articles are written by Yii users based on their own experiences. Most of them are written
     like cookbook recipes, and show how to solve particular problems using Yii. While the quality of these

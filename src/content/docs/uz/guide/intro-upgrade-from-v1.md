@@ -1,7 +1,10 @@
 ---
 title: "1.1 dan keyingi yangilanishlar"
 description: "Yii 2.0 talqini uchun batamom boshqatdan yozilganligi bois 1.1 va 2.0 talqinlar orasida ko'p farqlar mavjud."
+frameworkVersion: "2.0"
 ---
+
+> **Yii 1.1 → 2.0** · [Yii 2.0 → 22.0 (ingliz tilida)](../../guide/intro-upgrade-from-v2.md)
 
 Yii 2.0 talqini uchun batamom boshqatdan yozilganligi bois 1.1 va 2.0 talqinlar orasida ko'p farqlar mavjud.
 Shu tufayli 1.1 dan keyingi yangilanishlar minor talqinlar (talqinlarning bir biridan 1-xonasidan keyingi xonalaridagi sonlari farq qiladiganlari) orasidagi yangilanishlar kabi sodda ko'rinishda bo'lmaydi.

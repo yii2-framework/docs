@@ -5,9 +5,10 @@ description: "Build a Yii application, look up a framework class, or find the gu
 
 ## Yii 22.0 framework
 
-- [Read the Yii 22.0 guide](guide/index.md)
-- [Browse the API reference](api/index.md)
-- [Continue after installation](guide/start-workflow.md)
+- [Install Yii 22.0](guide/start-installation.md)
+- [Run the app](guide/start-workflow.md)
+- [Framework guide](guide/index.md)
+- [API reference](api/index.md)
 
 These resources cover the Yii 22.0 development line. Choose a guide translation with the language selector or read
 [what's new in Yii 22.0](guide/intro-whats-new.md). For Yii3, see the [Yii3 resources](ecosystems/yii3.md).
@@ -16,7 +17,6 @@ These resources cover the Yii 22.0 development line. Choose a guide translation 
 
 | Task                                          | Start here                                                                                                  |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Create a Yii 22.0 application                 | [Installing Yii](guide/start-installation.md)                                                               |
 | Understand how a Yii application is organized | [Application structure](guide/structure-overview.md)                                                        |
 | Upgrade an existing application               | [Upgrading from Yii 2.0](guide/intro-upgrade-from-v2.md)                                                    |
 | Look up a class, method or property           | [API reference](api/index.md)                                                                               |

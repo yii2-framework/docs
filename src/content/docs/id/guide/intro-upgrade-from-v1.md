@@ -1,7 +1,10 @@
 ---
 title: "Upgrade dari Versi 1.1"
 description: "Ada banyak perbedaan antara versi 1.1 dan 2.0 karena Yii Framework benar-benar ditulis ulang di versi 2.0."
+frameworkVersion: "2.0"
 ---
+
+> **Yii 1.1 → 2.0** · [Yii 2.0 → 22.0 (bahasa Inggris)](../../guide/intro-upgrade-from-v2.md)
 
 Ada banyak perbedaan antara versi 1.1 dan 2.0 karena Yii Framework benar-benar ditulis ulang di versi 2.0.
 Akibatnya, upgrade dari versi 1.1 tidak mudah seperti upgrade untuk versi minor. Dalam panduan ini Anda akan

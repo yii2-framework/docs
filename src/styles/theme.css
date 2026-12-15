@@ -195,21 +195,28 @@
 
 /* The framework entry points on the Documentation hub also form a plain list in its Markdown edition. */
 .sl-markdown-content .sl-heading-wrapper:has(> #yii-220-framework) + ul {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.625rem;
     padding: 0;
     list-style: none;
+
+    @media (width >= 62rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 
     & > li {
         margin: 0;
     }
 
     & a {
-        display: inline-flex;
+        display: flex;
         align-items: center;
+        justify-content: center;
         min-block-size: 2.75rem;
-        padding: 0.5rem 1rem;
+        block-size: 100%;
+        padding: 0.5rem;
+        text-align: center;
         border: 1px solid var(--site-border-strong);
         border-radius: var(--site-radius-control);
         color: var(--site-link);

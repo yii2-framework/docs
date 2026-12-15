@@ -47,14 +47,26 @@ main:has(.folio-gallery) h1 {
 }
 .gallery-controls label {
     display: grid;
+    min-width: 0;
     gap: 0.25rem;
 }
-.gallery-controls label:first-child {
-    flex: 1 1 20rem;
+.gallery-refine {
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+    min-width: 0;
+}
+.gallery-refine .gallery-back {
+    flex: none;
+    margin: 0;
+    min-height: 2.8rem;
+}
+.gallery-controls > label:first-child {
+    flex: 1 1 16rem;
     max-width: 41rem;
 }
 .gallery-controls label span {
-    font-size: 0.85rem;
+    font-size: var(--sl-text-xs);
     font-weight: 630;
     color: var(--folio-muted);
 }
@@ -69,8 +81,8 @@ main:has(.folio-gallery) h1 {
 .viewer-copy,
 .docs-demo-expand {
     font: inherit;
-    border: 1px solid var(--folio-line);
-    border-radius: 0.42rem;
+    border: 1px solid var(--site-border-strong);
+    border-radius: var(--site-radius-control);
     background: var(--folio-sheet);
     color: var(--folio-ink);
     min-width: 0;
@@ -172,7 +184,7 @@ main:has(.folio-gallery) h1 {
     color: var(--folio-muted);
 }
 .gallery-tasks b {
-    font: 650 0.78rem/1.6 var(--folio-sans);
+    font: 650 var(--sl-text-2xs) / 1.6 var(--folio-sans);
     font-variant-numeric: tabular-nums;
     color: var(--folio-blue);
     background: color-mix(in srgb, var(--folio-blue) 9%, var(--folio-sheet));
@@ -234,7 +246,7 @@ main:has(.folio-gallery) h1 {
     background: var(--folio-sheet);
 }
 .gallery-groups small {
-    font-size: 0.81rem;
+    font-size: var(--sl-text-xs);
 }
 .variant-actions {
     display: flex;
@@ -294,7 +306,7 @@ dialog.folio-viewer {
 }
 .viewer-header [data-owner] {
     color: var(--folio-muted);
-    font-size: 0.85rem;
+    font-size: var(--sl-text-xs);
     font-weight: 650;
 }
 .viewer-close {
@@ -323,8 +335,8 @@ dialog.folio-viewer {
 }
 .viewer-reset,
 .viewer-copy {
-    min-height: 2.25rem;
-    font-size: 0.84rem;
+    min-height: 2.5rem;
+    font-size: var(--sl-text-2xs);
 }
 .folio-viewer [role="tabpanel"] {
     min-height: 0;
@@ -360,7 +372,8 @@ dialog.folio-viewer {
 }
 #viewer-code pre code {
     font: inherit;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: inherit;
     background: transparent;
 }
@@ -384,13 +397,16 @@ dialog.folio-viewer {
         padding: 0.78rem 0.85rem;
     }
     .gallery-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 9rem;
         margin: 1.1rem 0 1.4rem;
     }
-    .gallery-controls label:first-child {
-        flex: 1 1 10rem;
+    .gallery-refine {
+        grid-column: 1 / -1;
+        gap: 0.65rem;
     }
-    .gallery-controls label:last-child {
-        flex: 0 1 9rem;
+    .gallery-refine label {
+        flex: 1;
     }
     .gallery-groups > li {
         padding: 0.75rem;
@@ -407,11 +423,22 @@ dialog.folio-viewer {
         padding: 0.3rem 0.4rem;
     }
     .viewer-bar [role="tab"] {
-        font-size: 0.87rem;
+        font-size: var(--sl-text-2xs);
         padding: 0.45rem 0.4rem;
     }
     .viewer-reset {
         padding: 0.4rem 0.5rem;
+    }
+}
+@media (max-width: 22rem) {
+    .gallery-refine {
+        flex-wrap: wrap;
+    }
+    .gallery-refine label {
+        flex-basis: 100%;
+    }
+    .viewer-bar {
+        flex-wrap: wrap;
     }
 }
 @media (max-height: 28rem) {

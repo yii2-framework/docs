@@ -115,3 +115,4 @@
 - feat(portal): redesign the Astro prototype with local documentation, a package catalog grouped by task, and interactive demos that open in a modal.
 - feat(docs): clarify guide navigation and language fallbacks, find exact API symbols, and link package demos to the gallery.
 - docs: integrate SVG Sanitizer 0.1 guides, examples and PHPDoc reference.
+- feat(docs): surface Yii 22.0 setup in navigation and search, separate archived upgrades, and filter package demos by task.
