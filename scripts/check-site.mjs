@@ -5,7 +5,7 @@
 //    turned into a link or an `api-unresolved` span by plugins/remark-yii-links.mjs). The `[[` left in translations
 //    and the unresolved targets (top 20) are reported, not gated.
 // 2. Links of the generated API reference (`api/`, `extensions/<package>/reference/`), the package directory
-//    (`packages/`), the Documentation hub (`documentation/`) and the home page (`index.html`): every internal
+//    (`packages/`), development tools, the Documentation hub and the home page: every internal
 //    `href`/`src` must point to a built file and every fragment to an `id` on the target page.
 // 3. Live demos: every `<iframe src>` under `/docs/demos/` (written by plugins/remark-demos.mjs) and every
 //    base-absolute script, stylesheet and image of the demo pages (`demos/<package>/<slug>.html`, written by
@@ -16,6 +16,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { dockerBookmarkIds } from "../src/lib/docker-sections.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const BASE = "/docs/";
@@ -50,6 +51,7 @@ export const LINK_PREFIXES = Object.freeze([
   "extensions/",
   "packages/",
   "documentation/",
+  "development-tools/",
   "index.html",
 ]);
 
@@ -171,6 +173,16 @@ export function checkLinks(dist, files) {
   for (const file of files) {
     const html = readFileSync(path.join(dist, file), "utf8");
     const pageUrl = `${BASE}${file.replace(/index\.html$/, "")}`;
+    const bookmarks = dockerBookmarkIds(file.replace(/\/index\.html$/, ""));
+    if (bookmarks.length) {
+      const ids = [...html.matchAll(/\sid="([^"]*)"/g)].map((match) => match[1]);
+      for (const fragment of bookmarks) {
+        const count = ids.filter((id) => id === fragment).length;
+        if (count !== 1) {
+          broken.push(`${file}: #${fragment} (${count} bookmark targets)`);
+        }
+      }
+    }
     const attributes = [...html.matchAll(TAG)].flatMap((tag) => [
       ...tag[0].matchAll(/\s(?:href|src)="([^"]*)"/g),
     ]);
@@ -340,7 +352,7 @@ function main(argv) {
   const links = checkLinks(dist, referencePages);
 
   process.stdout.write(
-    `[check-site] link-checked pages (reference, packages, documentation, home): ${referencePages.length}, internal links checked: ` +
+    `[check-site] link-checked pages (reference, packages, documentation, development tools, home): ${referencePages.length}, internal links checked: ` +
       `${links.checked}, broken: ${links.broken.length}.\n`,
   );
 

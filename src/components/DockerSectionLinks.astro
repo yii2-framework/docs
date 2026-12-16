@@ -1,0 +1,42 @@
+---
+import { movedDockerSections } from "../lib/docker-sections.mjs";
+
+const links = movedDockerSections(Astro.locals.starlightRoute.id, import.meta.env.BASE_URL);
+---
+
+{links.length > 0 && (
+  <div class="docker-section-links" data-pagefind-ignore>
+    {links.map(({ fragment, href, label }) => (
+      <a id={fragment} href={href}>This section moved to {label}.</a>
+    ))}
+    <script is:inline>
+      (() => {
+        const links = document.currentScript.parentElement;
+        function followSection() {
+          const link = links.querySelector("a:target");
+          if (!link) return;
+          const next = new URL(link.href);
+          if (next.origin === location.origin) next.search = location.search;
+          location.replace(next.href);
+        }
+        window.addEventListener("hashchange", followSection);
+        window.addEventListener("pageshow", followSection);
+      })();
+    </script>
+  </div>
+)}
+
+<style>
+  .docker-section-links a:not(:target) {
+    display: none;
+  }
+
+  .docker-section-links a:target {
+    display: block;
+    margin-block-end: 1rem;
+    padding: 1rem;
+    border-inline-start: .25rem solid var(--folio-blue);
+    background: var(--folio-paper);
+    scroll-margin-block-start: 1rem;
+  }
+</style>

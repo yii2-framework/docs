@@ -1,4 +1,5 @@
 // @ts-check
+import { caddyfile } from "./plugins/caddyfile.mjs";
 import { searchControls } from "./plugins/search-controls.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,7 @@ import {
   invalidateContentCacheOnHubChange,
   remarkHub,
 } from "./plugins/remark-hub.mjs";
+import { rehypeDockerTables } from "./plugins/rehype-docker-tables.mjs";
 import { rehypeFixLinks } from "./plugins/rehype-fix-links.mjs";
 import { rehypeHeadingIdsV5 } from "./plugins/rehype-heading-ids-v5.mjs";
 import { rehypeReferenceWbr } from "./plugins/rehype-reference-wbr.mjs";
@@ -644,8 +646,15 @@ const llmsTxtOptions = {
   // Starlight's "Section titled" heading anchors are noise for agents; keep line breaks so headings stay headings.
   // `wbr`: the API reference's break opportunities would become zero-width spaces inside code.
   // `.docs-demo-tabs`, `.docs-demo-preview`: the tabs and the iframe of the live demos (their code blocks stay).
+  // `.docker-section-links`: fallbacks for old browser bookmarks, outside the guide text.
   customSelectors: {
-    all: [".sl-anchor-link", "wbr", ".docs-demo-tabs", ".docs-demo-preview"],
+    all: [
+      ".sl-anchor-link",
+      "wbr",
+      ".docs-demo-tabs",
+      ".docs-demo-preview",
+      ".docker-section-links",
+    ],
   },
   minify: { whitespace: false },
 };
@@ -714,6 +723,7 @@ export default defineConfig({
       // rehypeReferenceWbr: break opportunities in the table code of API reference pages (HTML only).
       rehypePlugins: [
         rehypeHeadingIdsV5,
+        rehypeDockerTables,
         [rehypeFixLinks, { base, publishedUrl: publishedOrigin + base + "/" }],
         rehypeReferenceWbr,
       ],
@@ -722,6 +732,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: PROJECT_NAME,
+      expressiveCode: { shiki: { langs: [caddyfile] } },
       customCss: [
         "./src/styles/theme.css",
         "./src/styles/custom.css",
