@@ -117,3 +117,4 @@
 - docs: integrate SVG Sanitizer 0.1 guides, examples and PHPDoc reference.
 - feat(docs): surface Yii 22.0 setup in navigation and search, separate archived upgrades, and filter package demos by task.
 - docs: list the pages of the Docker guides in reading order after their `v3.0.0` split.
+- fix(docs): preserve Docker section links, clean up titles and introductions, keep table values readable and highlight Caddyfiles.

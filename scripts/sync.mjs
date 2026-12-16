@@ -40,7 +40,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { describe, yamlQuote } from "./lib/description.mjs";
+import { describe, stripMarkdown, yamlQuote } from "./lib/description.mjs";
 import { safeRelativeDirectory, syncSkills } from "./sync-skills.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -812,7 +812,7 @@ function extractTitle(lines) {
     const heading = /^#\s+(.+?)\s*#*\s*$/.exec(line);
 
     if (title === null && heading) {
-      title = heading[1];
+      title = stripMarkdown(heading[1]);
       continue;
     }
 

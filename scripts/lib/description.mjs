@@ -271,6 +271,14 @@ export function describe(body) {
   return null;
 }
 
+/** The reader already shows the opening paragraph, including the text of any generated summary. */
+export function repeatsOpening(body, description) {
+  const opening = body.slice(0, 1024).trim().split(/\n\s*\n/, 1)[0].replace(/\s+/g, ' ');
+  if (opening.includes(description)) return true;
+
+  return stripMarkdown(opening).includes(description) || describe(opening) === description;
+}
+
 /**
  * Quotes a string as a double-quoted YAML scalar.
  */

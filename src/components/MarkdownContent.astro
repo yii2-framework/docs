@@ -4,6 +4,8 @@ import Home from './portal/Home.astro';
 import { packageDemoLink, packages, requirementParts, withBase } from '../lib/catalog.mjs';
 import { displayOrder, guideLandingPackage, hostedPackages, hostingFor, loadHosting } from '../lib/hosting.mjs';
 import DocsDemo from './DocsDemo.astro';
+import DockerSectionLinks from './DockerSectionLinks.astro';
+import { repeatsOpening } from '../../scripts/lib/description.mjs';
 import { isReferenceRoute } from '../../plugins/reference-id.mjs';
 import '../styles/directory.css';
 import '../styles/reader.css';
@@ -27,8 +29,7 @@ const gallery = examples
   : null;
 const reference = isReferenceRoute(id, locale);
 const description = route.entry.data.description?.trim();
-const opening = (route.entry.body ?? '').slice(0, 1024).trim().split(/\n\s*\n/, 1)[0].replace(/\s+/g, ' ');
-const showLead = !reference && description && !opening.includes(description);
+const showLead = !reference && description && !repeatsOpening(route.entry.body ?? '', description);
 ---
 
 {
@@ -39,6 +40,7 @@ const showLead = !reference && description && !opening.includes(description);
       'api-reference': reference,
       'archived-guide': route.entry.data.frameworkVersion && route.entry.data.frameworkVersion !== DOCS_VERSION,
     }]} aria-labelledby="_top">
+      {id.startsWith('development-tools/docker') && <DockerSectionLinks />}
       {showLead && <p class="reader-lead">{description}</p>}
       {gallery && <p class="reader-example-gallery"><a href={gallery.url}>{gallery.label}</a></p>}
       {entry && (

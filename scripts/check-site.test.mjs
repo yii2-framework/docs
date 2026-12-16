@@ -71,6 +71,24 @@ describe("check-site", () => {
   });
 });
 
+test("Docker bookmarks require one target per ID, even without an inbound link", () => {
+  const site = mkdtempSync(path.join(tmpdir(), "check-docker-"));
+  const file = "development-tools/docker/examples/index.html";
+  try {
+    mkdirSync(path.dirname(path.join(site, file)), { recursive: true });
+    const html = '<a id="roadrunner"></a><a id="php-fpm-behind-a-web-server"></a>';
+    writeFileSync(path.join(site, file), html + '<h2 id="roadrunner"></h2>');
+    assert.deepEqual(checkLinks(site, [file]).broken.sort(), [
+      file + ": #frankenphp (0 bookmark targets)",
+      file + ": #roadrunner (2 bookmark targets)",
+    ]);
+    writeFileSync(path.join(site, file), html + '<a id="frankenphp"></a>');
+    assert.deepEqual(checkLinks(site, [file]).broken, []);
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
 describe("checkDemos", () => {
   const site = mkdtempSync(path.join(tmpdir(), "check-demos-"));
   const write = (file, html) => {
@@ -119,6 +137,11 @@ test("standalone HTML files keep their filename when resolving fragments", () =>
   } finally {
     rmSync(site, { recursive: true, force: true });
   }
+});
+
+test("development tool pages and their section links are checked by default", () => {
+  const files = ["development-tools/docker/index.html", "development-tools/docker/frankenphp/index.html"];
+  assert.deepEqual(linkCheckedPages(files), files);
 });
 
 test("package directory, Documentation hub and home pages are link-checked like the reference", () => {

@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, describe, test } from "node:test";
+import { describe as summary, repeatsOpening } from "./lib/description.mjs";
 import {
   convertPage,
   gitRemote,
@@ -280,6 +281,26 @@ describe("convertPage", () => {
     assert.match(page, /\n:::caution\nAlpha release\.\n:::\n/);
     assert.match(page, /\n# not a title\n/);
     assert.doesNotMatch(page, /shields\.io|\n# Guide/);
+  });
+
+  test("the page title is plain text but inline code and links in the body survive", () => {
+    const opening = "Run `frankenphp` with [Caddy](https://caddyserver.com/).";
+    const page = convertPage("# The `frankenphp` flavor\n\n" + opening, options);
+    assert.match(page, /\ntitle: "The frankenphp flavor"\n/);
+    assert.ok(page.includes(opening));
+  });
+
+  test("suppress generated leads when the opening has Markdown or was shortened", () => {
+    const first = "The `fpm` flavor serves PHP behind [nginx](https://nginx.org/).";
+    const long = "The `frankenphp` flavor runs [FrankenPHP](https://frankenphp.dev/) " +
+      "in the application directory ".repeat(8) + "under `tini`.";
+    const introduction = "The `cli` flavor supports these commands:";
+    for (const opening of [first, long, introduction]) {
+      assert.equal(repeatsOpening(opening + "\n\nNext paragraph.", summary(opening)), true);
+    }
+    assert.ok(summary(long).endsWith("..."));
+    assert.equal(repeatsOpening(first, "Choose a production image."), false);
+    assert.equal(repeatsOpening("Short.\n\n" + first, summary(first)), false);
   });
 
   test("Packagist (poser) and StyleCI badges are dropped with their section", () => {

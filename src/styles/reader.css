@@ -160,6 +160,35 @@ main:has(.reader-document) .starlight-llm-actions-row h1 {
     overflow-wrap: anywhere;
 }
 
+/* Keep Docker identifiers intact. Only the named, keyboard-accessible table region scrolls. */
+.reader-document .sl-markdown-content .docker-table {
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+.reader-document .sl-markdown-content .docker-table table {
+    display: table;
+    inline-size: 100%;
+    overflow: visible;
+}
+
+.reader-document .sl-markdown-content .docker-table :is(th, td, code, a) {
+    overflow-wrap: normal;
+}
+
+.reader-document .sl-markdown-content .docker-table td:first-child code {
+    white-space: nowrap;
+}
+
+.reader-document .sl-markdown-content .docker-table td:nth-child(3):last-child {
+    min-inline-size: min(16rem, 70vi);
+}
+
+.docker-table tr:target {
+    background: var(--site-chip-bg);
+    scroll-margin-block-start: 1rem;
+}
+
 .reader-document .sl-markdown-content :is(pre, .expressive-code) {
     max-inline-size: 100%;
     direction: ltr;
