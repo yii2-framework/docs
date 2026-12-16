@@ -9,7 +9,17 @@
         "localPath": "../../yii2-extensions/docker-images",
         "order": [
             "installation",
+            "tags",
+            "apache",
+            "fpm",
+            "road-runner",
+            "frankenphp",
+            "cli",
+            "php",
+            "extensions",
             "configuration",
+            "users",
+            "stopping",
             "examples",
             "agents",
             "testing"
