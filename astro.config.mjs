@@ -147,16 +147,20 @@ function developmentToolsGroup() {
     : [
         {
           label: "Development tools",
-          items: synced.map(({ name, title }) => ({
-            label: title,
-            items: [
-              {
-                autogenerate: {
-                  directory: `development-tools/${name}`,
+          items: [
+            // The site's own page on how the installer, the starters and the Docker images fit together.
+            { label: "Create an application", slug: "create-application" },
+            ...synced.map(({ name, title }) => ({
+              label: title,
+              items: [
+                {
+                  autogenerate: {
+                    directory: `development-tools/${name}`,
+                  },
                 },
-              },
-            ],
-          })),
+              ],
+            })),
+          ],
         },
       ];
 }

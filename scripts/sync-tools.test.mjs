@@ -62,6 +62,9 @@ write(
 const skill =
   "---\nname: docker-check\ndescription: Check a Docker fixture.\n---\n\nRun the bundled script.\n";
 const helper = "#!/usr/bin/env bash\nexit 0\n";
+write("docker/docs/images/demo.mp4", "video");
+write("docker/docs/images/demo.gif", "fallback");
+write("docker/docs/images/other.png", "image");
 write("docker/skills/docker-check/SKILL.md", skill);
 write("docker/skills/docker-check/scripts/check.sh", helper);
 write("packages.json", JSON.stringify([extension]));
@@ -144,6 +147,19 @@ test("imports non-Composer guides separately and distributes complete byte-ident
       createHash("sha256").update(helper).digest("hex"),
     );
   }
+  const media = path.join(root, "public/media/docker/images");
+  assert.equal(readFileSync(path.join(media, "demo.mp4"), "utf8"), "video");
+  assert.equal(readFileSync(path.join(media, "demo.gif"), "utf8"), "fallback");
+  assert.ok(!existsSync(path.join(media, "other.png")));
+  assert.ok(
+    !existsSync(
+      path.join(
+        root,
+        "src/content/docs/development-tools/docker/images/demo.mp4",
+      ),
+    ),
+  );
+  write("public/media/docker/images/stale.mp4", "removed upstream");
   write(
     "src/content/docs/development-tools/docker/stale.md",
     "Removed upstream.\n",
@@ -157,6 +173,7 @@ test("imports non-Composer guides separately and distributes complete byte-ident
       path.join(root, "src/content/docs/development-tools/docker/stale.md"),
     ),
   );
+  assert.ok(!existsSync(path.join(media, "stale.mp4")));
 });
 
 test("custom manifests isolate callers from default tools unless explicitly requested", () => {
@@ -184,4 +201,29 @@ test("rejects extension entries in the tools manifest", () => {
   const result = run(["--tools-manifest=wrong-tools.json"]);
   assert.notEqual(result.status, 0);
   assert.ok(!result.stdout.includes("[sync] demo:"));
+});
+
+test("the site manifest registers Docker, the installer and its starters in reading order", () => {
+  const manifest = JSON.parse(
+    readFileSync(path.join(scriptRoot, "tools.json"), "utf8"),
+  );
+  assert.deepEqual(validateManifest(manifest, "tools.json"), manifest);
+  assert.deepEqual(
+    manifest.map(({ name, type, ref, docsDir }) => [name, type, ref, docsDir]),
+    [
+      ["docker", "tool", "main", "docs"],
+      ["installer", "tool", "main", "docs"],
+      ["starter", "tool", "main", "docs"],
+      ["starter-frontend", "tool", "main", "docs"],
+      ["starter-runtime", "tool", "main", "docs"],
+    ],
+  );
+  const byName = Object.fromEntries(manifest.map((entry) => [entry.name, entry]));
+  for (const name of ["installer", "starter", "starter-frontend", "starter-runtime"]) {
+    assert.equal(byName[name].repo, `https://github.com/yii2-framework/${name}`);
+    assert.equal(byName[name].localPath, `../../yii2-framework/${name}`);
+    assert.equal(byName[name].order[0], "installation", name);
+  }
+  assert.deepEqual(byName.installer.order, ["installation", "usage", "testing"]);
+  assert.equal(byName.starter.skillsDir, "skills");
 });

@@ -17,6 +17,7 @@ These resources cover the Yii 22.0 development line. Choose a guide translation 
 
 | Task                                          | Start here                                                                                                  |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Create a new application                      | [Create an application with the installer](create-application.md)                                           |
 | Understand how a Yii application is organized | [Application structure](guide/structure-overview.md)                                                        |
 | Upgrade an existing application               | [Upgrading from Yii 2.0](guide/intro-upgrade-from-v2.md)                                                    |
 | Look up a class, method or property           | [API reference](api/index.md)                                                                               |
@@ -35,8 +36,9 @@ skill, all on this site. Versions and requirements are recorded in the matching 
 
 ## Development tools
 
-Tools that set up your environment rather than your application code. They have guides and skills, but no Composer
-package or PHP API.
+Tools that create an application or set up its environment. They have guides and, for some, skills, but no PHP API
+reference. [Create an application with the installer](create-application.md) explains how the installer, the starters
+and the Docker images fit together.
 
 <!-- hub:tools -->
 
