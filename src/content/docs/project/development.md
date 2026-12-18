@@ -91,9 +91,9 @@ registry as extension skills. Videos under `docsDir`, with the image of the same
 
 The navigation groups these guides under **Development tools**, separate from **Extensions**. Docker is maintained in
 `yii2-extensions/docker-images`, the installer and its starters in `yii2-framework/<name>`; fix their guides and skills
-there, then run `npm run sync:local` and build. A custom `--manifest` sync excludes tools unless
-`--tools-manifest=<path>` is also supplied. Publish source changes before a remote build can consume newly declared
-guides or skills.
+there, then run `SYNC_LOCAL=1 npm run build`: a plain `npm run build` syncs the remote sources again. A custom
+`--manifest` sync excludes tools unless `--tools-manifest=<path>` is also supplied. Publish source changes before a
+remote build can consume newly declared guides or skills.
 
 ## External API links
 
