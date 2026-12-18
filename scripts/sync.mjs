@@ -6,6 +6,8 @@
 // For each package the sources come from `localPath` (with `--local` or `SYNC_LOCAL=1`, when the directory exists)
 // or from a shallow clone of `repo` at `ref` in `.cache/packages/<name>/`. The package `README.md` becomes the landing
 // page (`index.md`) and every `<docsDir>/*.md` file one page; images under `<docsDir>` are copied next to the pages.
+// Videos under `<docsDir>` (with the image of the same name next to them, their fallback) go to
+// `public/media/<name>/`, which the site serves as files.
 // Optional `skillsDir` imports complete package-owned bundles into .cache/skills and public/skills unchanged.
 // The required `framework-skills.json` selects the common skill package; without `localPath` it always uses `repo`/`ref`.
 // Each page gets frontmatter (`title` from the first H1, which is removed; `description`; `sidebar.order`; `editUrl`)
@@ -49,6 +51,7 @@ const CACHE_DIR = path.join(ROOT, ".cache", "packages");
 const SOURCES_FILE = path.join(ROOT, ".cache", "sources.json");
 const SKILLS_CACHE = path.join(ROOT, ".cache", "skills");
 const SKILLS_PUBLIC = path.join(ROOT, "public", "skills");
+const MEDIA_PUBLIC = path.join(ROOT, "public", "media");
 const REQUIRED_KEYS = [
   "name",
   "title",
@@ -79,6 +82,7 @@ const DEFAULT_ORDER = [
   "testing",
 ];
 const IMAGE = /\.(avif|gif|jpe?g|png|svg|webp)$/i;
+const VIDEO = /\.(mp4|webm)$/i;
 const FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 // `](href)` or `](href "title")` of an inline link or image.
 const INLINE_LINK = /\]\(\s*<?([^)\s>]+)>?((?:\s+(?:"[^"]*"|'[^']*'))?\s*)\)/g;
@@ -1095,7 +1099,7 @@ export function packagePages(docsDir, markdown) {
 /**
  * Syncs one package into `src/content/docs/extensions/<name>/`; a framework entry only gets its sources.
  *
- * @returns {{ pages: number, images: number, source: string, dir: string, commit: string }
+ * @returns {{ pages: number, images: number, videos: number, source: string, dir: string, commit: string }
  *   | { skipped: string, source: string, dir: string, commit: string }}
  */
 export function syncPackage(pkg, useLocal) {
@@ -1119,7 +1123,7 @@ export function syncPackage(pkg, useLocal) {
   }
 
   if (framework) {
-    return { pages: 0, images: 0, source, dir, commit };
+    return { pages: 0, images: 0, videos: 0, source, dir, commit };
   }
 
   const docsDir = pkg.docsDir.replace(/^\.\/|\/$/g, "");
@@ -1204,7 +1208,28 @@ export function syncPackage(pkg, useLocal) {
     copyFileSync(path.join(dir, image), target);
   }
 
-  return { pages: pages.size, images: images.size, source, dir, commit };
+  // Pages cannot import a video: copy it, and the image of the same name as its fallback, to a served directory.
+  const videos = docsFiles.filter((file) => VIDEO.test(file));
+  const stems = new Set(videos.map((file) => file.replace(VIDEO, "")));
+  const fallbacks = docsFiles.filter(
+    (file) => IMAGE.test(file) && stems.has(file.replace(IMAGE, "")),
+  );
+
+  for (const file of [...videos, ...fallbacks]) {
+    const target = path.join(MEDIA_PUBLIC, pkg.name, file);
+
+    mkdirSync(path.dirname(target), { recursive: true });
+    copyFileSync(path.join(docsPath, file), target);
+  }
+
+  return {
+    pages: pages.size,
+    images: images.size,
+    videos: videos.length,
+    source,
+    dir,
+    commit,
+  };
 }
 
 function main(argv) {
@@ -1265,6 +1290,7 @@ function main(argv) {
   rmSync(TOOLS_OUTPUT_DIR, { recursive: true, force: true });
   rmSync(SKILLS_CACHE, { recursive: true, force: true });
   rmSync(SKILLS_PUBLIC, { recursive: true, force: true });
+  rmSync(MEDIA_PUBLIC, { recursive: true, force: true });
   const skills = {};
 
   // Common bundles come only from the owning package, with site-owned navigation.
@@ -1327,7 +1353,7 @@ function main(argv) {
       source: result.source,
     });
     process.stdout.write(
-      `[sync] ${pkg.name}: ${result.pages} pages, ${result.images} images, ${names.length} skills from ${result.source}.\n`,
+      `[sync] ${pkg.name}: ${result.pages} pages, ${result.images} images, ${result.videos > 0 ? `${result.videos} videos, ` : ""}${names.length} skills from ${result.source}.\n`,
     );
   }
 

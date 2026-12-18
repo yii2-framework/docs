@@ -82,16 +82,18 @@ build can consume newly declared skills. See [skill installation](ai-agents.md#i
 
 ## Development tool guides
 
-`tools.json` lists non-Composer repositories separately from `packages.json`. Tool entries use `type: "tool"`, `name`,
+`tools.json` lists the development tools separately from `packages.json`. Tool entries use `type: "tool"`, `name`,
 `title`, `repo`, `ref`, `localPath`, `docsDir`, optional `order`, and optional `skillsDir`. They do not declare PHP
 namespaces, Composer packages, API references or live PHP demos. `scripts/sync.mjs` imports their README and
 package-owned guides into `src/content/docs/development-tools/<name>/`, and distributes skills through the same checksum
-registry as extension skills. Generated pages are never edited or committed.
+registry as extension skills. Videos under `docsDir`, with the image of the same name as their fallback, are copied to
+`public/media/<name>/`. Generated pages and copies are never edited or committed.
 
 The navigation groups these guides under **Development tools**, separate from **Extensions**. Docker is maintained in
-`yii2-extensions/docker-images`; fix its guides and skill there, then run `npm run sync:local` and build. A custom
-`--manifest` sync excludes tools unless `--tools-manifest=<path>` is also supplied. Publish source changes before a
-remote build can consume newly declared guides or skills.
+`yii2-extensions/docker-images`, the installer and its starters in `yii2-framework/<name>`; fix their guides and skills
+there, then run `npm run sync:local` and build. A custom `--manifest` sync excludes tools unless
+`--tools-manifest=<path>` is also supplied. Publish source changes before a remote build can consume newly declared
+guides or skills.
 
 ## External API links
 

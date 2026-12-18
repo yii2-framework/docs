@@ -69,3 +69,49 @@ test("the Yii 1.1 migration keeps its edition and offers the current upgrade pat
     assert.ok(chapter.includes("](" + destination + ")"), path);
   }
 });
+
+test("the installer entry page links each guide and is linked from the hub and the sidebar", () => {
+  const page = read("create-application.md");
+  for (const target of [
+    "development-tools/installer/index.md",
+    "development-tools/installer/installation.md",
+    "development-tools/installer/usage.md",
+    "development-tools/starter/index.md",
+    "development-tools/starter/configuration.md#database-configuration",
+    "development-tools/starter-frontend/index.md",
+    "development-tools/starter-runtime/index.md",
+    "development-tools/docker/index.md",
+    "extensions/scaffold/index.md",
+  ]) {
+    assert.ok(page.includes("](" + target + ")"), target);
+  }
+  assert.match(page, /runtime\/db\.sqlite/);
+  assert.ok(page.includes("curl -fsSL https://raw.githubusercontent.com/yii2-framework/installer/main/install.sh | sh"));
+  assert.ok(page.includes("yii-installer new my-app"));
+  assert.ok(read("documentation.md").includes("](create-application.md)"));
+  const config = readFileSync(new URL("../astro.config.mjs", import.meta.url), "utf8");
+  assert.match(config, /label: "Development tools",\s+items: \[\s+\/\/[^\n]*\n\s+\{ label: "Create an application", slug: "create-application" \}/);
+});
+
+test("the front page starts with the installer section, in the HTML home and in the Markdown version", () => {
+  const home = readFileSync(new URL("../src/components/portal/Home.astro", import.meta.url), "utf8");
+  const start = home.indexOf('<section aria-labelledby="start-title">');
+  assert.ok(start > 0 && start < home.indexOf('<section aria-labelledby="live-examples-title">'));
+  const section = home.slice(start, home.indexOf("</section>", start));
+  assert.ok(section.includes('local("/create-application/")'));
+  assert.ok(section.includes('local("/media/installer/images/yii-installer-new.mp4")'));
+  assert.match(section, /<video class="start-video" controls preload="metadata"/);
+  assert.doesNotMatch(section, /autoplay/);
+  const mdx = read("index.mdx");
+  const markdown = mdx.slice(mdx.indexOf("## Start a Yii 22.0 application"), mdx.indexOf("## Live examples"));
+  assert.ok(mdx.indexOf("## Start a Yii 22.0 application") > 0 && markdown.length > 0);
+  for (const command of [
+    "curl -fsSL https://raw.githubusercontent.com/yii2-framework/installer/main/install.sh | sh",
+    "yii-installer new my-app",
+  ]) {
+    assert.ok(section.includes(command), command);
+    assert.ok(markdown.includes("\n" + command + "\n"), command);
+    assert.ok(read("create-application.md").includes("\n" + command + "\n"), command);
+  }
+  assert.ok(markdown.includes("](create-application.md)"));
+});

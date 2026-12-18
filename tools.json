@@ -25,5 +25,65 @@
             "testing"
         ],
         "skillsDir": "skills"
+    },
+    {
+        "name": "installer",
+        "title": "Installer",
+        "type": "tool",
+        "repo": "https://github.com/yii2-framework/installer",
+        "ref": "main",
+        "docsDir": "docs",
+        "localPath": "../../yii2-framework/installer",
+        "order": [
+            "installation",
+            "usage",
+            "testing"
+        ]
+    },
+    {
+        "name": "starter",
+        "title": "Starter",
+        "type": "tool",
+        "repo": "https://github.com/yii2-framework/starter",
+        "ref": "main",
+        "docsDir": "docs",
+        "localPath": "../../yii2-framework/starter",
+        "order": [
+            "installation",
+            "configuration",
+            "scaffold",
+            "frontend-overlays",
+            "dependencies",
+            "agents",
+            "testing"
+        ],
+        "skillsDir": "skills"
+    },
+    {
+        "name": "starter-frontend",
+        "title": "Starter Frontend",
+        "type": "tool",
+        "repo": "https://github.com/yii2-framework/starter-frontend",
+        "ref": "main",
+        "docsDir": "docs",
+        "localPath": "../../yii2-framework/starter-frontend",
+        "order": [
+            "installation",
+            "inertia",
+            "testing"
+        ]
+    },
+    {
+        "name": "starter-runtime",
+        "title": "Starter Runtime",
+        "type": "tool",
+        "repo": "https://github.com/yii2-framework/starter-runtime",
+        "ref": "main",
+        "docsDir": "docs",
+        "localPath": "../../yii2-framework/starter-runtime",
+        "order": [
+            "installation",
+            "testing"
+        ]
     }
 ]

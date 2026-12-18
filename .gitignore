@@ -77,3 +77,6 @@ src/content/docs/development-tools/
 
 # Framework skill pages generated from the owning common package
 src/content/docs/guide/skills/
+
+# Videos of package and tool docs, with their fallback images, copied by scripts/sync.mjs
+/public/media/

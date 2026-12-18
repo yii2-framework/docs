@@ -53,6 +53,28 @@ const shelf = [
     </a>
   </section>
 
+  <section aria-labelledby="start-title">
+    <header class="shelf-heading">
+      <h2 id="start-title">Start a Yii 22.0 application</h2>
+      <a href={local("/create-application/")}>Create an application with the installer</a>
+    </header>
+    <div class="feature-demo start-application">
+      <div class="demo-description">
+        <p>Install the binary for Linux x86-64, which contains PHP and Composer:</p>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/yii2-framework/installer/main/install.sh | sh</code></pre>
+        <p>Create an application:</p>
+        <pre><code>yii-installer new my-app</code></pre>
+        <p id="start-video-description">The video shows <code>yii-installer new</code>: it asks for the directory, the package name and one question per group of layers, then starts the application with Docker Compose.</p>
+      </div>
+      <div class="demo-preview">
+        <video class="start-video" controls preload="metadata" width="1944" height="2372" aria-describedby="start-video-description">
+          <source src={local("/media/installer/images/yii-installer-new.mp4")} type="video/mp4"/>
+          <img src={local("/media/installer/images/yii-installer-new.gif")} width="860" height="1049" alt="yii-installer new creating an application"/>
+        </video>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="live-examples-title">
     <header class="shelf-heading">
       <h2 id="live-examples-title">Live examples</h2>
