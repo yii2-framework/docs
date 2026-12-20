@@ -37,8 +37,8 @@ layers:
 | [`yii2-framework/app-react`](https://github.com/yii2-framework/app-react) | `inertia-react`, `nginx`, `vscode` |
 | [`yii2-framework/app-vue`](https://github.com/yii2-framework/app-vue)     | `inertia-vue`, `nginx`, `vscode`   |
 
-They need PHP 8.3 or higher with Composer, npm and Docker. On PHP 8.6, add `--ignore-platform-req=php` to every
-Composer command. Run one of them:
+They need PHP 8.3 or higher with Composer, npm and Docker. On PHP 8.6, add `--ignore-platform-req=php` to every Composer
+command. Run one of them:
 
 ```bash
 git clone https://github.com/yii2-framework/app.git
@@ -62,7 +62,8 @@ vendor/bin/scaffold prune --force
 docker compose up --detach --wait
 ```
 
-- `docker compose down` goes first: the `web` container of `nginx` is not part of the other layers and would keep port 8080.
+- `docker compose down` goes first: the `web` container of `nginx` is not part of the other layers and would keep
+  port 8080.
 - [`add`](extensions/scaffold/console.md#add) replaces the layer of the group `runtime` and keeps the others, such as
   `vscode`.
 - `apache` and `franken-php` need `composer update --lock`. `franken-php-worker` and `road-runner` require packages, so
@@ -124,6 +125,7 @@ vendor/bin/scaffold status --exit-code
 ```
 
 It exits with `0` when the files match what the layers ship, and with `1` when a file has drifted or is still pending.
-The build workflow of the three repositories runs this command. The [console reference](extensions/scaffold/console.md#status) lists every state, and
-the [scaffold guide of the starter](development-tools/starter/scaffold.md) explains how the starter and its layers are
+The build workflow of the three repositories runs this command. The
+[console reference](extensions/scaffold/console.md#status) lists every state, and the
+[scaffold guide of the starter](development-tools/starter/scaffold.md) explains how the starter and its layers are
 tracked.
