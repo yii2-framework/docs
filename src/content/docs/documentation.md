@@ -18,6 +18,7 @@ These resources cover the Yii 22.0 development line. Choose a guide translation 
 | Task                                          | Start here                                                                                                  |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Create a new application                      | [Create an application with the installer](create-application.md)                                           |
+| Change the layers of an existing application  | [Change an application with scaffold](change-application.md)                                                |
 | Understand how a Yii application is organized | [Application structure](guide/structure-overview.md)                                                        |
 | Upgrade an existing application               | [Upgrading from Yii 2.0](guide/intro-upgrade-from-v2.md)                                                    |
 | Look up a class, method or property           | [API reference](api/index.md)                                                                               |

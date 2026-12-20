@@ -622,6 +622,20 @@
         "skillsDir": "skills"
     },
     {
+        "name": "html-field",
+        "title": "HTML Field",
+        "repo": "https://github.com/ui-awesome/html-field",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "UIAwesome\\Html\\Field",
+        "localPath": "../../ui-awesome/html-field",
+        "packagist": "ui-awesome/html-field",
+        "order": ["agents", "testing"],
+        "skillsDir": "skills"
+    },
+    {
         "name": "svg-sanitizer",
         "title": "SVG Sanitizer",
         "repo": "https://github.com/ui-awesome/svg-sanitizer",

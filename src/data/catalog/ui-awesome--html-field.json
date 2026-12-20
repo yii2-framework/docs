@@ -1,0 +1,34 @@
+{
+    "id": "ui-awesome/html-field",
+    "name": "HTML Field",
+    "summary": "Form field widget with model binding, semantic controls, labels, hints and validation errors.",
+    "family": "ui-awesome",
+    "topic": "html-views",
+    "tags": ["html", "forms", "widgets", "validation"],
+    "ecosystems": ["php"],
+    "kind": "library",
+    "php": "^8.3",
+    "compatibility": [
+        {
+            "ecosystem": "php",
+            "constraint": "^8.3",
+            "evidence": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json"
+        }
+    ],
+    "docsUrl": "/extensions/html-field/",
+    "repository": "https://github.com/ui-awesome/html-field",
+    "license": "BSD-3-Clause",
+    "maintainer": {
+        "name": "Wilmer Arambula",
+        "url": "https://github.com/terabytesoftw"
+    },
+    "relationship": "maintained",
+    "relationshipEvidence": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json",
+    "provenance": {
+        "ref": "main",
+        "commit": "495791cb49ee1739ab01e278a339da7becacf0f9",
+        "reviewedAt": "2026-12-18",
+        "url": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json",
+        "kind": "source"
+    }
+}
