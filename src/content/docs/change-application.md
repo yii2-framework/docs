@@ -1,6 +1,6 @@
 ---
 title: "Change an application with scaffold"
-description: "How to replace the web server or the frontend of a Yii 22.0 application, or add PHP extensions, Xdebug or an IDE, with vendor/bin/scaffold."
+description: "How to replace the web server or the frontend of a Yii 22.0 application, or add PHP extensions, Xdebug, an IDE or agent skills, with vendor/bin/scaffold."
 ---
 
 An application is the starter plus one frontend layer and optional runtime layers. `vendor/bin/scaffold add` replaces or
@@ -31,11 +31,11 @@ update does to each path.
 Three repositories hold only the manifest of an application; `composer install` assembles it from the starter and its
 layers:
 
-| Repository                                                                | Layers                             |
-| ------------------------------------------------------------------------- | ---------------------------------- |
-| [`yii2-framework/app`](https://github.com/yii2-framework/app)             | `bootstrap`, `nginx`, `vscode`     |
-| [`yii2-framework/app-react`](https://github.com/yii2-framework/app-react) | `inertia-react`, `nginx`, `vscode` |
-| [`yii2-framework/app-vue`](https://github.com/yii2-framework/app-vue)     | `inertia-vue`, `nginx`, `vscode`   |
+| Repository                                                                | Layers                                       |
+| ------------------------------------------------------------------------- | -------------------------------------------- |
+| [`yii2-framework/app`](https://github.com/yii2-framework/app)             | `bootstrap`, `nginx`, `vscode`, `skills`     |
+| [`yii2-framework/app-react`](https://github.com/yii2-framework/app-react) | `inertia-react`, `nginx`, `vscode`, `skills` |
+| [`yii2-framework/app-vue`](https://github.com/yii2-framework/app-vue)     | `inertia-vue`, `nginx`, `vscode`, `skills`   |
 
 They need PHP 8.3 or higher with Composer, npm and Docker. On PHP 8.6, add `--ignore-platform-req=php` to every Composer
 command. Run one of them:
@@ -93,16 +93,17 @@ vendor/bin/scaffold prune --force
 Composer runs npm again, so `package.json` follows the new layer, and `npm run build` builds the client when the layer
 has a build script.
 
-## Add PHP extensions, Xdebug or an IDE
+## Add PHP extensions, Xdebug, an IDE or agent skills
 
 The same command adds a layer of another group of Starter Runtime. Start the containers again afterwards with
-`docker compose up --detach --wait`.
+`docker compose up --detach --wait`; the `skills` layer changes no container.
 
-| To get                       | Layer                                    | Then run                                       |
-| ---------------------------- | ---------------------------------------- | ---------------------------------------------- |
-| A PHP extension in the image | `memcached`, `mongodb`, `soap` or `yaml` | `composer update --lock`                       |
-| Xdebug on every request      | `xdebug-request`                         | `composer update --lock`                       |
-| PhpStorm instead of VS Code  | `phpstorm`                               | `composer update --lock`, then `prune --force` |
+| To get                                               | Layer                                    | Then run                                       |
+| ---------------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
+| A PHP extension in the image                         | `memcached`, `mongodb`, `soap` or `yaml` | `composer update --lock`                       |
+| Xdebug on every request                              | `xdebug-request`                         | `composer update --lock`                       |
+| PhpStorm instead of VS Code                          | `phpstorm`                               | `composer update --lock`, then `prune --force` |
+| Agent skills for Claude Code, Codex and other agents | `skills`                                 | `composer update`                              |
 
 Add the `yaml` extension:
 
@@ -115,6 +116,11 @@ composer update --lock
 - With `xdebug-request` and no IDE listening, Xdebug waits 200 ms at every request.
 - `phpstorm` writes `.idea/php.xml` with the server `app` mapped to `/app`. `prune` keeps `.vscode/extensions.json` when
   an earlier `add` rewrote it; delete it by hand.
+- `skills` requires the Composer plugin `llm/skills` and `yii2-extensions/skill` in `require-dev` and writes
+  `skills.json`. Every `composer install` and `composer update` then synchronizes the skills of the installed packages
+  of `php-forge`, `ui-awesome`, `yii2-extensions` and `yii2-framework` into `.agents/skills`, with `.claude/skills` as
+  an alias. `composer skills:show` lists them by package with their state; both directories stay out of Git, and
+  `skills.json` is the file to commit.
 
 ## Check the result
 

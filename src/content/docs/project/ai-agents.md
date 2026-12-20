@@ -85,6 +85,12 @@ Installing any skill does not install or switch PHP packages.
 
 ### Composer installation
 
+An application created by the [installer](../create-application.md) with the recommended agent skills, or one that adds
+the `skills` layer of [Starter Runtime](../development-tools/starter-runtime/installation.md) as
+[Change an application with scaffold](../change-application.md) shows, already has this setup: it requires `llm/skills`
+and `yii2-extensions/skill`, allows the plugin and writes a `skills.json` that trusts the packages of `php-forge`,
+`ui-awesome`, `yii2-extensions` and `yii2-framework`. The steps below set it up by hand.
+
 Bootstrap [`llm/skills`](https://packagist.org/packages/llm/skills) 1.15.0 once in the application (PHP 8.2+). Package
 metadata declares where skills live; it does not install or enable the plugin. Create `skills.json` first, or use the
 [optional initializer](#optional-initializer) below:

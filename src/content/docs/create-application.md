@@ -26,8 +26,9 @@ yii-installer new my-app
 ```
 
 The installer asks for the directory and the package name, then one question per group of layers: the frontend, the
-runtime, the PHP extensions, debugging of every request and the IDE. The recommended layers are already chosen. The
-[usage guide](development-tools/installer/usage.md) lists the options that answer these questions on the command line.
+runtime, the PHP extensions, debugging of every request, the IDE and the agent skills. The recommended layers are
+already chosen. The [usage guide](development-tools/installer/usage.md) lists the options that answer these questions on
+the command line.
 
 ## How the pieces fit together
 
@@ -39,7 +40,7 @@ In the order a new project meets them:
 | [Starter](development-tools/starter/index.md)                   | `yii2-framework/starter`, the base application: web actions, user authentication, RBAC, migrations, mail templates, views and console commands.                                               |
 | [Scaffold](extensions/scaffold/index.md)                        | `php-forge/scaffold`, the Composer plugin that copies the files of the starter and of each layer into the project and tracks them. `vendor/bin/scaffold` adds a layer later or ejects a file. |
 | [Starter Frontend](development-tools/starter-frontend/index.md) | `yii2-framework/starter-frontend`, the frontend layers: Bootstrap 6 views, or Inertia pages in React or Vue. They need npm.                                                                   |
-| [Starter Runtime](development-tools/starter-runtime/index.md)   | `yii2-framework/starter-runtime`, the runtime layers: Apache, nginx, FrankenPHP or RoadRunner, run with Docker Compose, plus PHP extensions, Xdebug and IDE settings.                         |
+| [Starter Runtime](development-tools/starter-runtime/index.md)   | `yii2-framework/starter-runtime`, the runtime layers: Apache, nginx, FrankenPHP or RoadRunner, run with Docker Compose, plus PHP extensions, Xdebug, IDE settings and agent skills.           |
 | [Docker](development-tools/docker/index.md)                     | The images of `yii2-extensions/docker-images` that the runtime layers build on.                                                                                                               |
 
 Without a runtime layer the installer starts the application with `php yii serve`, which needs PHP on the machine. With
