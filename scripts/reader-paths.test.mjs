@@ -93,6 +93,26 @@ test("the installer entry page links each guide and is linked from the hub and t
   assert.match(config, /label: "Development tools",\s+items: \[\s+\/\/[^\n]*\n\s+\{ label: "Create an application", slug: "create-application" \}/);
 });
 
+test("the scaffold page links the layer guides and follows the installer page in the hub and the sidebar", () => {
+  const page = read("change-application.md");
+  for (const target of [
+    "create-application.md",
+    "development-tools/starter-frontend/index.md",
+    "development-tools/starter-runtime/index.md",
+    "development-tools/starter/scaffold.md",
+    "extensions/scaffold/console.md#add",
+    "extensions/scaffold/console.md#prune",
+    "extensions/scaffold/console.md#status",
+  ]) {
+    assert.ok(page.includes("](" + target + ")"), target);
+  }
+  assert.ok(page.includes("vendor/bin/scaffold status --exit-code"));
+  assert.ok(read("create-application.md").includes("](change-application.md)"));
+  assert.ok(read("documentation.md").includes("](change-application.md)"));
+  const config = readFileSync(new URL("../astro.config.mjs", import.meta.url), "utf8");
+  assert.match(config, /slug: "create-application" \},\s+\{ label: "Change an application", slug: "change-application" \}/);
+});
+
 test("the front page starts with the installer section, in the HTML home and in the Markdown version", () => {
   const home = readFileSync(new URL("../src/components/portal/Home.astro", import.meta.url), "utf8");
   const start = home.indexOf('<section aria-labelledby="start-title">');

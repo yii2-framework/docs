@@ -44,6 +44,7 @@ In the order a new project meets them:
 
 Without a runtime layer the installer starts the application with `php yii serve`, which needs PHP on the machine. With
 a runtime layer it starts the containers with Docker Compose and the application answers at `http://127.0.0.1:8080`.
+[Change an application with scaffold](change-application.md) replaces or adds a layer in an existing project.
 
 ## Database
 
