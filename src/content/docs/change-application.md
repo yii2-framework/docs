@@ -112,6 +112,15 @@ vendor/bin/scaffold add yii2-framework/starter-runtime --layer=yaml --yes
 composer update --lock
 ```
 
+Add the agent skills. The layer ships since Starter Runtime 0.1.4, so require that version first, which also widens a
+constraint that excludes it; with an older package `add` answers `The provider has no layer "skills"`:
+
+```bash
+composer require "yii2-framework/starter-runtime:^0.1.4"
+vendor/bin/scaffold add yii2-framework/starter-runtime --layer=skills --yes
+composer update
+```
+
 - An extension is built into the image at the next `docker compose up`; several extension layers can be added.
 - With `xdebug-request` and no IDE listening, Xdebug waits 200 ms at every request.
 - `phpstorm` writes `.idea/php.xml` with the server `app` mapped to `/app`. `prune` keeps `.vscode/extensions.json` when
@@ -121,6 +130,8 @@ composer update --lock
   of `php-forge`, `ui-awesome`, `yii2-extensions` and `yii2-framework` into `.agents/skills`, with `.claude/skills` as
   an alias. `composer skills:show` lists them by package with their state; both directories stay out of Git, and
   `skills.json` is the file to commit.
+- A `skills.json` the project already has is kept as it is, with its `auto-sync` and its trusted packages. Review both
+  after adding the layer; with `auto-sync` set to `false`, run `composer skills:update` to synchronize.
 
 ## Check the result
 
