@@ -112,11 +112,11 @@ vendor/bin/scaffold add yii2-framework/starter-runtime --layer=yaml --yes
 composer update --lock
 ```
 
-Add the agent skills. The layer ships since Starter Runtime 0.1.4, so update the package first; with an older one `add`
-answers `The provider has no layer "skills"`:
+Add the agent skills. The layer ships since Starter Runtime 0.1.4, so require that version first, which also widens a
+constraint that excludes it; with an older package `add` answers `The provider has no layer "skills"`:
 
 ```bash
-composer update yii2-framework/starter-runtime
+composer require "yii2-framework/starter-runtime:^0.1.4"
 vendor/bin/scaffold add yii2-framework/starter-runtime --layer=skills --yes
 composer update
 ```
