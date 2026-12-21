@@ -12,10 +12,10 @@
         {
             "ecosystem": "php",
             "constraint": ">=8.3",
-            "evidence": "https://github.com/php-forge/vite/blob/adfda8b861bd77875e824809b78085a9c42c4156/composer.json"
+            "evidence": "https://github.com/php-forge/vite/blob/78ec43b00bd755992c4669a570fc0f3fa51597ec/composer.json"
         }
     ],
-    "docsUrl": "https://github.com/php-forge/vite/blob/adfda8b861bd77875e824809b78085a9c42c4156/README.md",
+    "docsUrl": "https://github.com/php-forge/vite/blob/78ec43b00bd755992c4669a570fc0f3fa51597ec/README.md",
     "repository": "https://github.com/php-forge/vite",
     "license": "BSD-3-Clause",
     "maintainer": {
@@ -23,18 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/php-forge/vite/blob/adfda8b861bd77875e824809b78085a9c42c4156/composer.json",
+    "relationshipEvidence": "https://github.com/php-forge/vite/blob/78ec43b00bd755992c4669a570fc0f3fa51597ec/composer.json",
     "provenance": {
-        "ref": "0.5.2",
-        "commit": "adfda8b861bd77875e824809b78085a9c42c4156",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/php-forge/vite/blob/adfda8b861bd77875e824809b78085a9c42c4156/composer.json",
+        "ref": "0.5.3",
+        "commit": "78ec43b00bd755992c4669a570fc0f3fa51597ec",
+        "reviewedAt": "2026-12-21",
+        "url": "https://github.com/php-forge/vite/blob/78ec43b00bd755992c4669a570fc0f3fa51597ec/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 960,
-        "downloadsTotal": 6107,
+        "downloadsMonthly": 2195,
+        "downloadsTotal": 8916,
         "favers": 2,
-        "fetchedAt": "2026-10-25"
+        "fetchedAt": "2026-12-21"
     }
 }

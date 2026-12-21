@@ -19,7 +19,7 @@
         {
             "ecosystem": "yii2",
             "constraint": "^22.0@dev",
-            "evidence": "https://github.com/yii2-extensions/debug/blob/d1b208afa729a26cb2aeb742710e13f277cac099/composer.json"
+            "evidence": "https://github.com/yii2-extensions/debug/blob/3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6/composer.json"
         }
     ],
     "docsUrl": "/extensions/debug/",
@@ -30,18 +30,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/yii2-extensions/debug/blob/d1b208afa729a26cb2aeb742710e13f277cac099/composer.json",
+    "relationshipEvidence": "https://github.com/yii2-extensions/debug/blob/3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6/composer.json",
     "provenance": {
-        "ref": "0.2.2",
-        "commit": "d1b208afa729a26cb2aeb742710e13f277cac099",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/yii2-extensions/debug/blob/d1b208afa729a26cb2aeb742710e13f277cac099/composer.json",
+        "ref": "0.3.0",
+        "commit": "3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6",
+        "reviewedAt": "2026-12-21",
+        "url": "https://github.com/yii2-extensions/debug/blob/3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 136,
-        "downloadsTotal": 5516,
+        "downloadsMonthly": 3021,
+        "downloadsTotal": 8725,
         "favers": 4,
-        "fetchedAt": "2026-10-25"
+        "fetchedAt": "2026-12-21"
     }
 }

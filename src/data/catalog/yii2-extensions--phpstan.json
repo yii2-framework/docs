@@ -11,8 +11,8 @@
     "compatibility": [
         {
             "ecosystem": "yii2",
-            "constraint": "~2.0.55 || ^22.0@dev",
-            "evidence": "https://github.com/yii2-extensions/phpstan/blob/f9f926aafdf8fd4e604ce4365e7b7a56f7456cdb/composer.json"
+            "constraint": "~2.0.56 || ^22.0@dev",
+            "evidence": "https://github.com/yii2-extensions/phpstan/blob/396dcc75f5406258abca5a164b42d3c412fac8d0/composer.json"
         }
     ],
     "docsUrl": "/extensions/phpstan/",
@@ -23,18 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/yii2-extensions/phpstan/blob/f9f926aafdf8fd4e604ce4365e7b7a56f7456cdb/composer.json",
+    "relationshipEvidence": "https://github.com/yii2-extensions/phpstan/blob/396dcc75f5406258abca5a164b42d3c412fac8d0/composer.json",
     "provenance": {
-        "ref": "0.5.2",
-        "commit": "f9f926aafdf8fd4e604ce4365e7b7a56f7456cdb",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/yii2-extensions/phpstan/blob/f9f926aafdf8fd4e604ce4365e7b7a56f7456cdb/composer.json",
+        "ref": "0.7.0",
+        "commit": "396dcc75f5406258abca5a164b42d3c412fac8d0",
+        "reviewedAt": "2026-12-21",
+        "url": "https://github.com/yii2-extensions/phpstan/blob/396dcc75f5406258abca5a164b42d3c412fac8d0/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 35514,
-        "downloadsTotal": 256398,
-        "favers": 19,
-        "fetchedAt": "2026-10-25"
+        "downloadsMonthly": 53490,
+        "downloadsTotal": 349684,
+        "favers": 20,
+        "fetchedAt": "2026-12-21"
     }
 }

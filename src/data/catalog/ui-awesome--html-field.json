@@ -12,7 +12,7 @@
         {
             "ecosystem": "php",
             "constraint": "^8.3",
-            "evidence": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json"
+            "evidence": "https://github.com/ui-awesome/html-field/blob/f727cb06b3e5a1a903643130d4d4a942755f17dd/composer.json"
         }
     ],
     "docsUrl": "/extensions/html-field/",
@@ -23,12 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json",
+    "relationshipEvidence": "https://github.com/ui-awesome/html-field/blob/f727cb06b3e5a1a903643130d4d4a942755f17dd/composer.json",
     "provenance": {
-        "ref": "main",
-        "commit": "495791cb49ee1739ab01e278a339da7becacf0f9",
-        "reviewedAt": "2026-12-18",
-        "url": "https://github.com/ui-awesome/html-field/blob/495791cb49ee1739ab01e278a339da7becacf0f9/composer.json",
-        "kind": "source"
+        "ref": "0.2.0",
+        "commit": "f727cb06b3e5a1a903643130d4d4a942755f17dd",
+        "reviewedAt": "2026-12-21",
+        "url": "https://github.com/ui-awesome/html-field/blob/f727cb06b3e5a1a903643130d4d4a942755f17dd/composer.json",
+        "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 2816,
+        "downloadsTotal": 3008,
+        "favers": 1,
+        "fetchedAt": "2026-12-21"
     }
 }
