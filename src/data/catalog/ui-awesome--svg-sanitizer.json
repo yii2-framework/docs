@@ -12,7 +12,7 @@
         {
             "ecosystem": "php",
             "constraint": "^8.3",
-            "evidence": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json"
+            "evidence": "https://github.com/ui-awesome/svg-sanitizer/blob/91cd0faf9ed71b5e944a8afb28661025deea8ae6/composer.json"
         }
     ],
     "docsUrl": "/extensions/svg-sanitizer/",
@@ -23,12 +23,18 @@
         "url": "https://github.com/terabytesoftw"
     },
     "relationship": "maintained",
-    "relationshipEvidence": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json",
+    "relationshipEvidence": "https://github.com/ui-awesome/svg-sanitizer/blob/91cd0faf9ed71b5e944a8afb28661025deea8ae6/composer.json",
     "provenance": {
-        "ref": "0.1.0",
-        "commit": "1255f8a198eea354784673ad1d5bfcc62cd2c9f4",
-        "reviewedAt": "2026-12-10",
-        "url": "https://github.com/ui-awesome/svg-sanitizer/blob/1255f8a198eea354784673ad1d5bfcc62cd2c9f4/composer.json",
+        "ref": "0.1.1",
+        "commit": "91cd0faf9ed71b5e944a8afb28661025deea8ae6",
+        "reviewedAt": "2026-12-21",
+        "url": "https://github.com/ui-awesome/svg-sanitizer/blob/91cd0faf9ed71b5e944a8afb28661025deea8ae6/composer.json",
         "kind": "release"
+    },
+    "stats": {
+        "downloadsMonthly": 2756,
+        "downloadsTotal": 2756,
+        "favers": 1,
+        "fetchedAt": "2026-12-21"
     }
 }
