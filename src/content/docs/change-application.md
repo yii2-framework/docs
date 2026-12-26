@@ -71,6 +71,8 @@ docker compose up --detach --wait
 - [`prune --force`](extensions/scaffold/console.md#prune) deletes the files only the old layer shipped, here
   `docker/nginx/default.conf`.
 
+To compare response times, memory, and errors before switching, [benchmark the same page on both runtimes](benchmark.md).
+
 ## Change the frontend
 
 The layers of [Starter Frontend](development-tools/starter-frontend/index.md) replace each other. The Composer command
