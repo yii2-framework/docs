@@ -56,6 +56,11 @@
             "warnings": 0,
             "unresolvedLinks": 0
         },
+        "rapira": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
+        },
         "select2": {
             "errors": 0,
             "warnings": 27,

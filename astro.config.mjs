@@ -151,6 +151,7 @@ function developmentToolsGroup() {
             // The site's own page on how the installer, the starters and the Docker images fit together.
             { label: "Create an application", slug: "create-application" },
             { label: "Change an application", slug: "change-application" },
+            { label: "Compare HTTP runtimes", slug: "benchmark" },
             ...synced.map(({ name, title }) => ({
               label: title,
               items: [
