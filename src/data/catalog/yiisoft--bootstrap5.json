@@ -7,15 +7,15 @@
     "tags": ["bootstrap5", "bootstrap"],
     "ecosystems": ["yii3"],
     "kind": "extension",
-    "php": "8.1 - 8.5",
+    "php": "8.1 - 8.6",
     "compatibility": [
         {
             "ecosystem": "yii3",
             "constraint": "yiisoft/html ^3.13 || ^4.0; yiisoft/widget ^2.0",
-            "evidence": "https://github.com/yiisoft/bootstrap5/blob/46d48f44b35e2c938b78733a7f479f2b48041c6c/composer.json"
+            "evidence": "https://github.com/yiisoft/bootstrap5/blob/62927188273dab4e958d3be9cca06a00aeadee62/composer.json"
         }
     ],
-    "docsUrl": "https://github.com/yiisoft/bootstrap5/blob/46d48f44b35e2c938b78733a7f479f2b48041c6c/docs/guide/en/README.md",
+    "docsUrl": "https://github.com/yiisoft/bootstrap5/blob/62927188273dab4e958d3be9cca06a00aeadee62/docs/guide/en/README.md",
     "repository": "https://github.com/yiisoft/bootstrap5",
     "license": "BSD-3-Clause",
     "maintainer": {
@@ -23,18 +23,18 @@
         "url": "https://www.yiiframework.com/"
     },
     "relationship": "community",
-    "relationshipEvidence": "https://github.com/yiisoft/bootstrap5/blob/46d48f44b35e2c938b78733a7f479f2b48041c6c/README.md",
+    "relationshipEvidence": "https://github.com/yiisoft/bootstrap5/blob/62927188273dab4e958d3be9cca06a00aeadee62/README.md",
     "provenance": {
-        "ref": "1.2.0",
-        "commit": "46d48f44b35e2c938b78733a7f479f2b48041c6c",
-        "reviewedAt": "2026-10-25",
-        "url": "https://github.com/yiisoft/bootstrap5/blob/46d48f44b35e2c938b78733a7f479f2b48041c6c/composer.json",
+        "ref": "1.2.1",
+        "commit": "62927188273dab4e958d3be9cca06a00aeadee62",
+        "reviewedAt": "2026-12-28",
+        "url": "https://github.com/yiisoft/bootstrap5/blob/62927188273dab4e958d3be9cca06a00aeadee62/composer.json",
         "kind": "release"
     },
     "stats": {
-        "downloadsMonthly": 1955,
-        "downloadsTotal": 32653,
+        "downloadsMonthly": 4235,
+        "downloadsTotal": 40128,
         "favers": 70,
-        "fetchedAt": "2026-10-25"
+        "fetchedAt": "2026-12-28"
     }
 }
