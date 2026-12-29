@@ -185,6 +185,11 @@
             "errors": 0,
             "warnings": 0,
             "unresolvedLinks": 0
+        },
+        "html-purifier": {
+            "errors": 0,
+            "warnings": 0,
+            "unresolvedLinks": 0
         }
     }
 }

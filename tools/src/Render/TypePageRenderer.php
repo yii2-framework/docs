@@ -271,7 +271,7 @@ final class TypePageRenderer
     }
 
     /**
-     * Returns the names of the native properties documented beyond their summary (they get a detail card).
+     * Show a declaration for hooks and explicit write visibility even when the PHPDoc has only a summary.
      *
      * @param TypeData $data
      *
@@ -282,7 +282,10 @@ final class TypePageRenderer
         $names = [];
 
         foreach ($data['properties'] as $name => $property) {
-            if ($property['definedBy'] === $data['name'] && trim($property['description']) !== '') {
+            $hasDetails = $property['setVisibility'] !== null || $property['hooks'] !== []
+                || trim($property['description']) !== '';
+
+            if ($property['definedBy'] === $data['name'] && $hasDetails) {
                 $names[] = (string) $name;
             }
         }
@@ -354,12 +357,20 @@ final class TypePageRenderer
             $flags[] = $property['visibility'];
         }
 
+        if ($property['setVisibility'] !== null) {
+            $flags[] = $property['setVisibility'] . '(set)';
+        }
+
         if ($property['static']) {
             $flags[] = 'static';
         }
 
-        if ($property['readonly'] && $property['access'] !== 'read-only') {
+        if ($property['readonly']) {
             $flags[] = 'readonly';
+        }
+
+        if ($property['hooks'] !== []) {
+            $flags[] = implode('/', $property['hooks']) . (count($property['hooks']) === 1 ? ' hook' : ' hooks');
         }
 
         if ($property['access'] !== 'read-write') {
@@ -567,7 +578,41 @@ final class TypePageRenderer
     }
 
     /**
-     * Returns one card per native property with a description beyond its summary.
+     * Returns the declaration of a property, showing only its effective hooks.
+     *
+     * @param PropertyData $property
+     */
+    private function propertyDeclaration(array $property): string
+    {
+        $declaration = implode(' ', array_filter([
+            $property['visibility'],
+            $property['setVisibility'] === null ? '' : $property['setVisibility'] . '(set)',
+            $property['static'] ? 'static' : '',
+            $property['readonly'] ? 'readonly' : '',
+            (string) $property['type'],
+            $property['name'],
+        ]));
+
+        if ($property['default'] !== null) {
+            $declaration .= ' = ' . $property['default'];
+        }
+
+        $hooks = [];
+
+        foreach ($property['hooks'] as $hook) {
+            if ($hook === 'set' && $property['setParameter'] !== null) {
+                $type = $property['setType'] === null ? '' : $property['setType'] . ' ';
+                $hook .= '(' . $type . '$' . $property['setParameter'] . ')';
+            }
+
+            $hooks[] = $hook . ';';
+        }
+
+        return $declaration . ($hooks === [] ? '' : ' { ' . implode(' ', $hooks) . ' }');
+    }
+
+    /**
+     * Returns one card per property with a detailed declaration or description.
      *
      * @param TypeData $data
      * @param list<string> $withDetails
@@ -589,22 +634,18 @@ final class TypePageRenderer
                 continue;
             }
 
-            $declaration = implode(' ', array_filter([
-                $property['visibility'],
-                $property['static'] ? 'static' : '',
-                $property['readonly'] && !$property['virtual'] ? 'readonly' : '',
-                (string) $property['type'],
-                $property['name'],
-            ]));
-
-            if ($property['default'] !== null) {
-                $declaration .= ' = ' . $property['default'];
-            }
-
             $facts = [];
 
             if ($property['access'] !== 'read-write') {
                 $facts['Access'] = ucfirst($property['access']) . ' (virtual property).';
+            } elseif ($property['setVisibility'] !== null) {
+                $facts['Access'] = ucfirst($property['visibility']) . ' read access and ' . $property['setVisibility']
+                    . ($property['readonly'] ? ' initialization' : ' write access')
+                    . ($property['virtual'] ? ' (virtual property).' : '.');
+            } elseif ($property['hooks'] !== []) {
+                $facts['Access'] = $property['virtual']
+                    ? 'Read-write (virtual property).'
+                    : 'Read-write (backed property).';
             }
 
             $facts = [...$facts, ...$this->lifecycleFacts($property['since'], $property['deprecated'], $page)];
@@ -616,7 +657,7 @@ final class TypePageRenderer
                 sprintf('### %s %s', $property['name'], $this->anchor(Anchor::property($name))),
                 '',
                 '```php wrap',
-                $declaration,
+                $this->propertyDeclaration($property),
                 '```',
                 '',
             ];
@@ -626,8 +667,10 @@ final class TypePageRenderer
                 $lines[] = '';
             }
 
-            $lines[] = $page->markdown($property['description']);
-            $lines[] = '';
+            if (trim($property['description']) !== '') {
+                $lines[] = $page->markdown($property['description']);
+                $lines[] = '';
+            }
 
             $lines = [...$lines, ...$this->facts($facts), '</div>', ''];
         }

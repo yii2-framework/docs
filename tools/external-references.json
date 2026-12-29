@@ -42,6 +42,8 @@
     "PHPStan\\Type\\ExpressionTypeResolverExtension": "https://apiref.phpstan.org/2.3.x/PHPStan.Type.ExpressionTypeResolverExtension.html",
     "PHPStan\\Type\\MixedType": "https://apiref.phpstan.org/2.3.x/PHPStan.Type.MixedType.html",
     "Symfony\\Component\\Console\\Output\\ConsoleOutputInterface": "https://github.com/symfony/console/blob/21f1bc2296f7ff6043241a8dcbc09559b3732820/Output/ConsoleOutputInterface.php#L20",
+    "Psr\\Container\\ContainerInterface": "https://github.com/php-fig/container/blob/c71ecc56dfe541dbd90c5360474fbc405f8d5963/src/ContainerInterface.php",
+    "Psr\\Http\\Message\\UploadedFileInterface": "https://github.com/php-fig/http-message/blob/402d35bcb92c70c026d1a6a9883f06b2ead23d71/src/UploadedFileInterface.php",
     "Rapira\\Http\\Exchange": "https://github.com/rapira-rs/contract/blob/1cfb65b3560e83e9f2830317a7903736a9eb4f27/src/Http/Exchange.php",
     "UIAwesome\\Html\\Helper\\Enum::normalizeStringValue()": "https://github.com/ui-awesome/html-helper/blob/ab5b9c6fd20a29ad0e3606b41bc4c45068b467aa/src/Base/BaseEnum.php#L95",
     "UIAwesome\\Html\\Interop\\Block": "https://github.com/ui-awesome/html-interop/blob/bbc56fa772c4b4772a6a83d4a3e602c5c27313c9/src/Block.php",
