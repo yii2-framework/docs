@@ -101,7 +101,7 @@ final class GenerationTest extends TestCase
     {
         self::assertSame(0, self::$exitCode, 'Exit code must be 0. Output: ' . self::$output);
         self::assertStringContainsString('[reference] yii2: 6 types', self::$output, 'Framework count.');
-        self::assertStringContainsString('[reference] pkg: 4 types', self::$output, 'Package count.');
+        self::assertStringContainsString('[reference] pkg: 11 types', self::$output, 'Package count.');
         self::assertStringContainsString('[reference] empty: 0 types', self::$output, 'Empty package count.');
     }
 
@@ -144,6 +144,157 @@ final class GenerationTest extends TestCase
             $page,
             'Generic type from `@param`.',
         );
+    }
+
+    public function testPropertyDeclarationsKeepTheirReadAndWriteVisibility(): void
+    {
+        $page = $this->page('extensions/pkg/reference/PropertyExample.md');
+        $child = $this->page('extensions/pkg/reference/SpecialExample.md');
+        $catalog = $this->packageTypes();
+        $properties = $catalog['vendor\pkg\PropertyExample']['properties'];
+
+        self::assertStringContainsString('public private(set) string $state = \'new\'', $page);
+        self::assertStringContainsString('Only the declaring class can change this value.', $page);
+        self::assertStringContainsString('public protected(set) string|null $note = null', $page);
+        self::assertStringContainsString('public public(set) readonly int $number', $page);
+        self::assertStringContainsString('public private(set) list<string> $keys', $page);
+        self::assertStringContainsString('public private(set) string $token { set; }', $page);
+        self::assertStringContainsString('Public read access and private write access.', $page);
+        self::assertStringContainsString('Public read access and public initialization.', $page);
+        self::assertStringContainsString(
+            '[`$state`](PropertyExample.md#property-state) <span class="api-flag">private(set)</span>',
+            $child,
+        );
+        self::assertSame('private', $properties['state']['setVisibility']);
+        self::assertArrayNotHasKey('visibility', $properties['state'], 'Public reads use the default visibility.');
+        self::assertArrayNotHasKey('readonly', $properties['state']);
+        self::assertArrayNotHasKey('hooks', $properties['state']);
+        self::assertSame('protected', $properties['note']['setVisibility']);
+        self::assertSame('public', $properties['number']['setVisibility']);
+        self::assertTrue($properties['number']['readonly']);
+        self::assertSame('private', $properties['keys']['setVisibility']);
+        self::assertTrue($properties['keys']['promoted']);
+        self::assertSame('list<string>', $properties['keys']['type']);
+        self::assertSame('Keys supplied at construction.', $properties['keys']['description']);
+        self::assertTrue($properties['token']['promoted']);
+        self::assertSame(['set'], $properties['token']['hooks']);
+        self::assertSame('private', $properties['token']['setVisibility']);
+        self::assertArrayNotHasKey('access', $properties['token']);
+        self::assertArrayNotHasKey('secret', $properties);
+        self::assertStringNotContainsString('$secret', $page);
+
+        $revision = $catalog['vendor\pkg\HasRevision']['properties']['revision'];
+        self::assertSame('protected', $revision['visibility']);
+        self::assertSame('private', $revision['setVisibility']);
+        $inherited = $catalog['vendor\pkg\SpecialExample']['inherited']['properties'];
+        self::assertSame('vendor\pkg\PropertyExample', $inherited['state']);
+        self::assertSame('vendor\pkg\HasRevision', $inherited['revision']);
+    }
+
+    public function testNativeHooksDescribeOnlyTheOperationsThatExist(): void
+    {
+        $page = $this->page('extensions/pkg/reference/PropertyExample.md');
+        $types = $this->packageTypes();
+        $example = $types['vendor\pkg\PropertyExample'];
+        $properties = $example['properties'];
+
+        self::assertStringContainsString('public string $label { get; }', $page);
+        self::assertStringContainsString('public string $input { set; }', $page);
+        self::assertStringContainsString('public $raw { set($input); }', $page);
+        self::assertStringContainsString('public protected(set) string $caption { get; set; }', $page);
+        self::assertStringContainsString('public string $code { get; set(string|int $value); }', $page);
+        self::assertStringContainsString('public string $title = \'draft\' { get; }', $page);
+        self::assertStringContainsString('public $alias { get; }', $page);
+        self::assertStringContainsString(
+            '[`$label`](#property-label) <span class="api-flag">get hook</span> '
+            . '<span class="api-flag">read-only</span>',
+            $page,
+        );
+        self::assertStringContainsString('Read-only (virtual property).', $page);
+        self::assertStringContainsString('Read-write (backed property).', $page);
+        self::assertStringContainsString('Public read access and protected write access (virtual property).', $page);
+        self::assertStringNotContainsString('readonly string $label', $page);
+        self::assertStringNotContainsString('function setValues(', $page);
+
+        foreach (['label', 'alias', 'values'] as $name) {
+            self::assertSame(['get'], $properties[$name]['hooks']);
+            self::assertTrue($properties[$name]['virtual']);
+            self::assertSame('read-only', $properties[$name]['access']);
+            foreach (['readonly', 'default', 'setVisibility', 'setType'] as $absent) {
+                self::assertArrayNotHasKey($absent, $properties[$name], $name);
+            }
+        }
+
+        self::assertSame('array<string, int>', $properties['values']['type']);
+        self::assertSame('Values indexed by name.', $properties['values']['description']);
+        self::assertArrayHasKey('setLabel', $example['methods'], 'The independent Yii method stays documented.');
+        self::assertArrayNotHasKey('setValues', $example['methods']);
+        self::assertSame('write-only', $properties['input']['access']);
+        self::assertSame(['set'], $properties['input']['hooks']);
+        self::assertSame('write-only', $properties['raw']['access']);
+        self::assertArrayNotHasKey('setType', $properties['raw']);
+        self::assertSame('protected', $properties['caption']['setVisibility']);
+        self::assertSame(['get', 'set'], $properties['caption']['hooks']);
+        self::assertTrue($properties['caption']['virtual']);
+        self::assertArrayNotHasKey('access', $properties['caption'], 'Both hooks exist with separate visibility.');
+
+        foreach (['title' => 'get', 'slug' => 'set'] as $name => $hook) {
+            self::assertSame([$hook], $properties[$name]['hooks']);
+            self::assertArrayNotHasKey('virtual', $properties[$name]);
+            self::assertArrayNotHasKey('access', $properties[$name], 'A backed field keeps its default operation.');
+        }
+
+        self::assertSame('string', $properties['code']['type']);
+        self::assertSame('string|int', $properties['code']['setType']);
+    }
+
+    public function testInheritedHooksKeepTheirTypesAndStorage(): void
+    {
+        $types = $this->packageTypes();
+        self::assertSame('read-only', $types['vendor\pkg\Labelled']['properties']['label']['access']);
+        self::assertStringContainsString(
+            'public string $label { get; }',
+            $this->page('extensions/pkg/reference/Labelled.md'),
+        );
+        self::assertSame(['get', 'set'], $types['vendor\pkg\EditableLabel']['properties']['label']['hooks']);
+        self::assertArrayNotHasKey('internalLabel', $types['vendor\pkg\EditableLabel']['properties']);
+        self::assertSame('vendor\pkg\Labelled', $types['vendor\pkg\AbstractLabel']['inherited']['properties']['label']);
+        $stored = $types['vendor\pkg\StoredLabel']['properties']['label'];
+        self::assertSame('Label required by the interface.', $stored['description']);
+        self::assertArrayNotHasKey('hooks', $stored);
+        self::assertArrayNotHasKey('access', $stored);
+
+        $child = $types['vendor\pkg\SpecialExample'];
+        self::assertSame('vendor\pkg\PropertyExample', $child['inherited']['properties']['label']);
+        self::assertSame(['get', 'set'], $child['properties']['code']['hooks']);
+        self::assertSame('string|int', $child['properties']['code']['setType']);
+        self::assertSame('Accepts a string or an integer.', $child['properties']['code']['description']);
+        self::assertArrayNotHasKey('access', $child['properties']['code']);
+        self::assertSame(['get'], $child['properties']['title']['hooks']);
+        self::assertArrayNotHasKey('virtual', $child['properties']['title']);
+        self::assertArrayNotHasKey('access', $child['properties']['title']);
+        self::assertArrayNotHasKey('default', $child['properties']['title']);
+        self::assertSame('string', $child['properties']['displayName']['type']);
+        self::assertSame('Optional display name.', $child['properties']['displayName']['description']);
+        self::assertSame('read-only', $child['properties']['displayName']['access']);
+        self::assertSame('array<string, int>', $child['properties']['values']['type']);
+        self::assertSame('Values indexed by name.', $child['properties']['values']['description']);
+        $page = $this->page('extensions/pkg/reference/SpecialExample.md');
+        self::assertStringContainsString('public string $displayName { get; }', $page);
+        self::assertStringContainsString('public string $code { get; set(string|int $value); }', $page);
+
+        $report = json_decode((string) file_get_contents(self::$root . '/.cache/reference/report.json'), true);
+        self::assertSame(0, $report['deprecations']);
+        self::assertSame(0, $report['packages']['pkg']['warnings']);
+        self::assertSame(0, $report['packages']['pkg']['errors']);
+    }
+
+    /** @return array<string, mixed> */
+    private function packageTypes(): array
+    {
+        $catalog = json_decode((string) file_get_contents(self::$root . '/public/reference/pkg.json'), true);
+
+        return $catalog['types'];
     }
 
     public function testVarSummaryFallbackAndImportedShortNames(): void
@@ -398,6 +549,11 @@ final class GenerationTest extends TestCase
         self::assertSame('method-begin', $widget['members']['begin()'], 'Method anchor.');
         self::assertSame('property-options', $widget['members']['$options'], 'Property anchor.');
         self::assertArrayNotHasKey('getClassName()', $widget['members'], 'Inherited members stay on the parent.');
+
+        $members = $map['types']['vendor\pkg\PropertyExample']['members'];
+        self::assertSame('property-label', $members['$label']);
+        self::assertSame('method-setLabel', $members['setLabel()']);
+        self::assertArrayNotHasKey('setValues()', $members);
     }
 
     public function testInheritedUnresolvedLinksRemainReportedAtTheirOwningDeclaration(): void

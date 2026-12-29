@@ -115,7 +115,7 @@
         },
         "property": {
             "type": "object",
-            "description": "Property keyed by its name without `$`; `virtual` marks `@property` tags and getters/setters.",
+            "description": "Property keyed by its name without `$`. Visibility defaults to public. Access describes the operations available, subject to visibility and readonly.",
             "additionalProperties": false,
             "properties": {
                 "type": { "type": "string" },
@@ -125,10 +125,28 @@
                 },
                 "description": { "$ref": "#/$defs/text" },
                 "visibility": { "const": "protected" },
+                "setVisibility": {
+                    "enum": ["public", "protected", "private"],
+                    "description": "Explicit PHP (set) visibility, independent of the read visibility and hook declarations."
+                },
+                "hooks": {
+                    "type": "array",
+                    "items": { "enum": ["get", "set"] },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "description": "Effective PHP property hooks, including inherited hooks. Backed fields retain the default operation for an omitted hook."
+                },
+                "setType": {
+                    "type": "string",
+                    "description": "Explicit parameter type of a set hook, which may be wider than the property type."
+                },
                 "static": { "const": true },
-                "readonly": { "const": true },
+                "readonly": { "const": true, "description": "PHP readonly property or readonly class." },
                 "access": { "enum": ["read-only", "write-only"] },
-                "virtual": { "const": true },
+                "virtual": {
+                    "const": true,
+                    "description": "A PHP property without backing storage or a Yii property described by tags or accessor methods."
+                },
                 "promoted": {
                     "const": true,
                     "description": "Declared in the constructor signature."

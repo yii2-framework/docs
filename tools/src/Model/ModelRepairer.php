@@ -14,6 +14,7 @@ use phpDocumentor\Reflection\Php\Interface_;
 use phpDocumentor\Reflection\Php\Method;
 use phpDocumentor\Reflection\Php\Property;
 use phpDocumentor\Reflection\Php\Trait_;
+use yii\apidoc\models\ClassDoc;
 use yii\apidoc\models\PropertyDoc;
 use yii\apidoc\models\TypeDoc;
 use yii\helpers\StringHelper;
@@ -25,16 +26,16 @@ use function in_array;
 use function trim;
 
 /**
- * Repairs gaps of the yii2-apidoc 4.0.1 model from the reflection docblocks, before inheritance is resolved.
+ * Repairs gaps of the yii2-apidoc model from reflection, before inheritance is resolved.
  *
  * - A property whose `@var` tag has no description keeps the docblock summary (apidoc overwrites it with the empty
  *   `@var` text).
  * - A constructor-promoted property takes its description and its PHPDoc type (generics) from the constructor `@param`
  *   tag, also when the constructor is private (apidoc skips private methods).
- * - `readonly` classes and properties and promoted properties are recorded (apidoc has no flags for them).
+ * - `readonly` classes are recorded and PHP 8.4 interface properties skipped by apidoc are restored.
  * - Private and `@internal` constants are removed (apidoc lists every constant).
  *
- * Each repair is counted; see {@see $counts}.
+ * See {@see $counts} for the repairs included in the generation report.
  */
 final class ModelRepairer
 {
@@ -53,7 +54,7 @@ final class ModelRepairer
     }
 
     /**
-     * Applies every repair to the classes, traits and enums of the context.
+     * Applies the repairs to classes, interfaces, traits and enums.
      */
     public function repair(): void
     {
@@ -74,7 +75,7 @@ final class ModelRepairer
             $this->repairConstants($type, $reflector);
             $this->recordPropertyTags($name, $reflector);
 
-            if ($reflector instanceof Class_ || $reflector instanceof Trait_) {
+            if ($reflector instanceof Class_ || $reflector instanceof Trait_ || $reflector instanceof Interface_) {
                 if ($reflector instanceof Class_ && $reflector->isReadOnly()) {
                     $this->context->readonlyTypes[$name] = true;
                 }
@@ -84,10 +85,7 @@ final class ModelRepairer
         }
     }
 
-    /**
-     * @param Class_|Trait_ $reflector
-     */
-    private function repairProperties(TypeDoc $type, Class_|Trait_ $reflector): void
+    private function repairProperties(TypeDoc $type, Class_|Trait_|Interface_ $reflector): void
     {
         $constructor = null;
 
@@ -98,26 +96,34 @@ final class ModelRepairer
         }
 
         $params = $constructor === null ? [] : $this->paramTags($constructor);
-        $readonlyClass = $reflector instanceof Class_ && $reflector->isReadOnly();
 
         foreach ($reflector->getProperties() as $property) {
             $key = '$' . $property->getName();
+
+            if ($reflector instanceof Interface_ && !$property->getDocBlock()?->hasTag('internal')) {
+                $type->properties[$key] ??= new PropertyDoc($type, $property, $this->context, [
+                    'sourceFile' => $type->sourceFile,
+                    'definedBy' => $type->name,
+                ]);
+            }
+
             $doc = $type->properties[$key] ?? null;
-            $promoted = $constructor !== null && $this->isPromoted($property, $constructor);
 
-            if ($promoted) {
-                $this->context->promotedProperties[$type->name][$key] = true;
-            }
-
-            if ($readonlyClass || $property->isReadOnly()) {
-                $this->context->readonlyProperties[$type->name][$key] = true;
-            }
-
-            if (!$doc instanceof PropertyDoc) {
+            if (!$doc instanceof PropertyDoc || $doc->startLine === null) {
                 continue;
             }
 
             $this->repairSummary($doc, $property);
+
+            // apidoc leaves the type empty for @inheritdoc. A getter may narrow it and a setter may widen it.
+            // Leave matching types empty so the parent can still supply a more specific PHPDoc type.
+            if ($doc->type === null && $property->getHooks() !== [] && $type instanceof ClassDoc
+                && (string) $property->getType() !== (string) $this->parentProperty($type, $key)?->getType()
+            ) {
+                $doc->type = $property->getType();
+            }
+
+            $promoted = $this->context->propertyDeclarations->get($type->name, $key)['promoted'] ?? false;
 
             if ($promoted && isset($params[$key])) {
                 $this->repairPromoted($doc, $params[$key]);
@@ -127,6 +133,30 @@ final class ModelRepairer
                 $this->removeRepairedPropertyWarnings($doc);
             }
         }
+    }
+
+    private function parentProperty(ClassDoc $type, string $key): ?Property
+    {
+        $parent = $type;
+
+        while ($parent->parentClass !== null && isset($this->context->classes[$parent->parentClass])) {
+            $parent = $this->context->classes[$parent->parentClass];
+            $field = $this->context->propertyDeclarations->get($parent->name, $key)['property'] ?? null;
+
+            if ($field !== null) {
+                return $field;
+            }
+        }
+
+        foreach ($type->interfaces as $interface) {
+            $field = $this->context->propertyDeclarations->get($interface, $key)['property'] ?? null;
+
+            if ($field !== null) {
+                return $field;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -235,17 +265,6 @@ final class ModelRepairer
         }
 
         return $tags;
-    }
-
-    /**
-     * Whether the property is declared in the constructor signature (constructor property promotion).
-     */
-    private function isPromoted(Property $property, Method $constructor): bool
-    {
-        $line = $property->getLocation()->getLineNumber();
-
-        return $line >= $constructor->getLocation()->getLineNumber()
-            && $line <= $constructor->getEndLocation()->getLineNumber();
     }
 
     /**

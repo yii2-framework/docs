@@ -113,23 +113,12 @@ test("the scaffold page links the layer guides and follows the installer page in
   assert.match(config, /slug: "create-application" \},\s+\{ label: "Change an application", slug: "change-application" \}/);
 });
 
-test("the HTTP benchmark is reachable from the task index and development tools", () => {
-  const page = read("benchmark.md");
-  for (const target of [
-    "extensions/psr-bridge/index.md",
-    "extensions/road-runner/index.md",
-    "extensions/franken-php/index.md",
-    "extensions/debug/index.md",
-    "development-tools/docker/index.md",
-    "change-application.md#change-the-web-server",
-    "guide/tutorial-performance-tuning.md",
-  ]) {
-    assert.ok(page.includes("](" + target + ")"), target);
-  }
-  assert.ok(read("documentation.md").includes("](benchmark.md)"));
-  assert.ok(read("change-application.md").includes("](benchmark.md)"));
+test("the provisional HTTP benchmark is excluded from published documentation", () => {
+  assert.ok(!existsSync(new URL("benchmark.md", docs)));
+  assert.ok(!read("documentation.md").includes("](benchmark.md)"));
+  assert.ok(!read("change-application.md").includes("](benchmark.md)"));
   const config = readFileSync(new URL("../astro.config.mjs", import.meta.url), "utf8");
-  assert.match(config, /slug: "change-application" \},\s+\{ label: "Compare HTTP runtimes", slug: "benchmark" \}/);
+  assert.doesNotMatch(config, /slug: "benchmark"/);
 });
 
 test("the front page starts with the installer section, in the HTML home and in the Markdown version", () => {

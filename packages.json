@@ -528,7 +528,7 @@
         "namespace": "PHPForge\\CodingStandard",
         "localPath": "../../php-forge/coding-standard",
         "packagist": "php-forge/coding-standard",
-        "order": ["agents"],
+        "order": ["installation", "configuration", "agents"],
         "skillsDir": "skills"
     },
     {
@@ -667,5 +667,18 @@
         "localPath": "../../ui-awesome/svg-sanitizer",
         "packagist": "ui-awesome/svg-sanitizer",
         "order": ["installation", "examples", "testing"]
+    },
+    {
+        "name": "html-purifier",
+        "title": "HTML Purifier",
+        "repo": "https://github.com/ui-awesome/html-purifier",
+        "ref": "main",
+        "status": "published",
+        "docsDir": "docs",
+        "srcDir": "src",
+        "namespace": "uiawesome\\htmlpurifier",
+        "localPath": "../../ui-awesome/html-purifier",
+        "packagist": "ui-awesome/html-purifier",
+        "order": ["installation", "configuration", "examples", "testing"]
     }
 ]

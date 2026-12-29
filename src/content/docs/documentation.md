@@ -26,7 +26,6 @@ These resources cover the Yii 22.0 development line. Choose a guide translation 
 | Add a widget, integration or tool             | [Extension guides](#extension-guides) below, or compare options in the [package directory](/docs/packages/) |
 | Deploy and operate an application             | [Cookbook](cookbook/index.md)                                                                               |
 | Develop in containers                         | [Docker environments](development-tools/docker/index.md)                                                    |
-| Compare PHP frameworks and HTTP runtimes      | [Run an authenticated benchmark](benchmark.md)                                                              |
 | Use a coding agent                            | [Build Yii applications with AI agents](project/ai-agents.md)                                               |
 
 ## Extension guides

@@ -8,6 +8,8 @@ use phpDocumentor\Reflection\DocBlock\Tags\See;
 use phpDocumentor\Reflection\Php\Argument;
 use phpDocumentor\Reflection\Php\Class_;
 use phpDocumentor\Reflection\Php\Enum_;
+use phpDocumentor\Reflection\Php\Property;
+use phpDocumentor\Reflection\Php\PropertyHook;
 use phpDocumentor\Reflection\Php\Trait_;
 use phpDocumentor\Reflection\Type;
 use yii\apidoc\models\BaseDoc;
@@ -21,12 +23,15 @@ use yii\apidoc\models\TraitDoc;
 use yii\apidoc\models\TypeDoc;
 use Yii2Docs\Tools\Source\Package;
 
+use function array_keys;
 use function array_values;
 use function in_array;
+use function ksort;
 use function ltrim;
 use function preg_replace;
 use function strcasecmp;
 use function strrpos;
+use function strtolower;
 use function substr;
 use function trim;
 use function uksort;
@@ -41,6 +46,7 @@ use function uksort;
  *
  * @phpstan-type Deprecation array{version: string|null, reason: string}
  * @phpstan-type PropertyData array{name: string, type: string|null, default: string|null, visibility: string,
+ *   setVisibility: string|null, hooks: list<string>, setType: string|null, setParameter: string|null,
  *   static: bool, readonly: bool, promoted: bool, virtual: bool, access: string, summary: string,
  *   description: string, definedBy: string, since: string|null, deprecated: Deprecation|null}
  * @phpstan-type ParamData array{name: string, type: string|null, default: string|null, optional: bool,
@@ -255,23 +261,37 @@ final class TypeReader
     {
         $definedBy = (string) ($property->definedBy ?? $owner);
         $key = '$' . ltrim((string) $property->name, '$');
-        $virtual = $property->startLine === null || $property->getter !== null || $property->setter !== null;
-        $promoted = isset($this->context->promotedProperties[$definedBy][$key]);
+        $magic = $property->startLine === null || $property->getter !== null || $property->setter !== null;
+        $declaration = $magic ? null : $this->context->propertyDeclarations->get($definedBy, $key);
+        $native = $declaration['property'] ?? null;
+        $promoted = $declaration['promoted'] ?? false;
+        $readonly = $native !== null && ($native->isReadOnly() || isset($this->context->readonlyTypes[$definedBy]));
+        [$hooks, $virtual] = $native === null ? [[], $magic] : $this->hooks($native, $definedBy, $key);
+        $setter = isset($hooks['set']) ? ($hooks['set']->getArguments()[0] ?? null) : null;
+        // phpDocumentor normalizes an untyped parameter to mixed. An untyped field requires an untyped setter.
+        $setType = $native?->getType() === null ? null : self::typeString($setter?->getType());
         $default = $property->defaultValue;
 
         // An untyped property without a default is `null`; a typed or promoted one without a default has none.
-        if (!$virtual && !$promoted && $default === null && $this->nativeType($definedBy, $key) === false) {
+        if (!$virtual && !$promoted && $default === null && $native !== null && $native->getType() === null) {
             $default = 'null';
         }
 
         $access = 'read-write';
 
-        if ($virtual) {
+        if ($magic) {
             $access = match (true) {
                 $property->getIsReadOnly() => 'read-only',
                 $property->getIsWriteOnly() => 'write-only',
                 $property->getter !== null => 'read-write',
                 default => $this->context->propertyTagAccess[$definedBy][$key] ?? 'read-write',
+            };
+        } elseif ($virtual) {
+            // Only virtual PHP properties lack the default operation for an omitted hook.
+            $access = match (true) {
+                !isset($hooks['set']) => 'read-only',
+                !isset($hooks['get']) => 'write-only',
+                default => 'read-write',
             };
         }
 
@@ -280,8 +300,12 @@ final class TypeReader
             'type' => self::typeString($property->type),
             'default' => self::compactValue($default),
             'visibility' => (string) ($property->visibility ?? 'public'),
+            'setVisibility' => $declaration['setVisibility'] ?? null,
+            'hooks' => array_keys($hooks),
+            'setType' => $setType,
+            'setParameter' => $setter?->getName(),
             'static' => (bool) $property->isStatic,
-            'readonly' => isset($this->context->readonlyProperties[$definedBy][$key]),
+            'readonly' => $readonly,
             'promoted' => $promoted,
             'virtual' => $virtual,
             'access' => $access,
@@ -294,23 +318,49 @@ final class TypeReader
     }
 
     /**
-     * Returns whether the declared property has a native type, or `null` when it has no reflector.
+     * PHP inherits each hook independently. A backed parent also supplies storage to an overriding getter.
+     *
+     * @return array{array<string, PropertyHook>, bool} Effective hooks and whether the field is virtual.
      */
-    private function nativeType(string $class, string $key): ?bool
+    private function hooks(Property $property, string $class, string $key): array
     {
-        $reflector = $this->context->reflectors[$class] ?? null;
+        $hooks = [];
+        $virtual = $property->isVirtual();
 
-        if (!$reflector instanceof Class_ && !$reflector instanceof Trait_) {
-            return null;
+        foreach ($property->getHooks() as $hook) {
+            $hooks[strtolower($hook->getName())] = $hook;
         }
 
-        foreach ($reflector->getProperties() as $property) {
-            if ('$' . $property->getName() === $key) {
-                return $property->getType() !== null;
+        $type = $this->context->getType($class);
+        $parents = match (true) {
+            $type instanceof InterfaceDoc => $type->parentInterfaces,
+            $type instanceof ClassDoc && $type->parentClass !== null => [$type->parentClass],
+            default => [],
+        };
+
+        foreach ($parents as $parent) {
+            $inherited = $this->context->getType($parent)?->properties[$key] ?? null;
+
+            if ($inherited?->startLine === null) {
+                continue;
             }
+
+            $definer = (string) $inherited->definedBy;
+            $field = $this->context->propertyDeclarations->get($definer, $key)['property'] ?? null;
+
+            // A concrete field may implement an interface without declaring any hooks.
+            if ($field === null || ($type instanceof ClassDoc && isset($this->context->interfaces[$definer]))) {
+                continue;
+            }
+
+            [$parentHooks, $parentVirtual] = $this->hooks($field, $definer, $key);
+            $hooks += $parentHooks;
+            $virtual = $virtual && $parentVirtual;
         }
 
-        return null;
+        ksort($hooks);
+
+        return [$hooks, $virtual];
     }
 
     /**

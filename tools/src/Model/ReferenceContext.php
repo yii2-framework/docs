@@ -4,28 +4,40 @@ declare(strict_types=1);
 
 namespace Yii2Docs\Tools\Model;
 
+use phpDocumentor\Reflection\DocBlockFactory;
+use phpDocumentor\Reflection\File\LocalFile;
 use phpDocumentor\Reflection\Php\Class_;
 use phpDocumentor\Reflection\Php\Enum_;
+use phpDocumentor\Reflection\Php\Expression\ExpressionPrinter;
+use phpDocumentor\Reflection\Php\Factory\ClassConstant as ClassConstantFactory;
+use phpDocumentor\Reflection\Php\Factory\ConstructorPromotion;
+use phpDocumentor\Reflection\Php\Factory\Method as MethodFactory;
+use phpDocumentor\Reflection\Php\Factory\Property as PropertyFactory;
+use phpDocumentor\Reflection\Php\Factory\Reducer\Attribute;
+use phpDocumentor\Reflection\Php\Factory\Reducer\Parameter;
 use phpDocumentor\Reflection\Php\File;
 use phpDocumentor\Reflection\Php\Interface_;
 use phpDocumentor\Reflection\Php\Project;
+use phpDocumentor\Reflection\Php\ProjectFactory;
 use phpDocumentor\Reflection\Php\Trait_;
+use yii\apidoc\helpers\PrettyPrinter;
+use yii\apidoc\helpers\TextHelper;
 use yii\apidoc\models\ClassDoc;
 use yii\apidoc\models\Context;
 use yii\apidoc\models\InterfaceDoc;
 use yii\apidoc\models\PropertyDoc;
-use yii\apidoc\helpers\TextHelper;
 use yii\apidoc\models\TraitDoc;
 
-use function array_map;
 use function array_filter;
+use function array_keys;
+use function array_map;
 use function array_values;
 use function count;
 use function lcfirst;
+use function ltrim;
 use function str_starts_with;
 use function strlen;
 use function substr;
-use function ltrim;
 
 /**
  * Extends the yii2-apidoc {@see Context} with enums, reflection lookups and declared (not inherited) relations.
@@ -55,14 +67,9 @@ final class ReferenceContext extends Context
      * @var array<string, true> `readonly` classes by name (set by {@see ModelRepairer}).
      */
     public array $readonlyTypes = [];
-    /**
-     * @var array<string, array<string, true>> `readonly` properties (`$name`) by declaring type.
-     */
-    public array $readonlyProperties = [];
-    /**
-     * @var array<string, array<string, true>> Constructor-promoted properties (`$name`) by declaring type.
-     */
-    public array $promotedProperties = [];
+
+    public readonly PropertyDeclarations $propertyDeclarations;
+
     /**
      * @var array<string, array<string, string>> Access (`read-only`, `write-only`, `read-write`) of the `@property`,
      * `@property-read` and `@property-write` tags (`$name`) by declaring type.
@@ -80,12 +87,46 @@ final class ReferenceContext extends Context
 
     private ?Project $project = null;
 
+    /** @param array<string, mixed> $config */
+    public function __construct(array $config = [])
+    {
+        $this->propertyDeclarations = new PropertyDeclarations();
+        parent::__construct($config);
+    }
+
     /**
      * Returns the reflection project, parsed once.
      */
     public function getReflectionProject(): Project
     {
-        return $this->project ??= parent::getReflectionProject();
+        if ($this->project !== null) {
+            return $this->project;
+        }
+
+        // Keep apidoc's printers for constants and fields. Its property factory omits the reducer for typed setters.
+        $factory = ProjectFactory::createInstance();
+        $docs = DocBlockFactory::createInstance();
+        $printer = new PrettyPrinter();
+        $factory->addStrategy(new ClassConstantFactory($docs, $printer), 1200);
+        $factory->addStrategy(new PropertyFactory($docs, $printer, [
+            new Parameter($printer), $this->propertyDeclarations,
+        ]), 1200);
+
+        // Promoted properties use a separate phpDocumentor strategy, including its own expression printer.
+        $expressions = new ExpressionPrinter();
+        $reducers = [new Attribute(), new Parameter($expressions)];
+        $factory->addStrategy(new ConstructorPromotion(
+            new MethodFactory($docs, $reducers),
+            $docs,
+            $expressions,
+            [...$reducers, $this->propertyDeclarations],
+        ), 1200);
+
+        $files = array_map(static fn(string $path): LocalFile => new LocalFile($path), array_keys($this->files));
+        /** @var Project $project */
+        $project = $factory->create('ApiDoc', $files);
+
+        return $this->project = $project;
     }
 
     /**
@@ -116,6 +157,24 @@ final class ReferenceContext extends Context
                 $this->reflectors[$name] instanceof Class_ ? $this->reflectors[$name]->getInterfaces() : [],
             );
         }
+    }
+
+    /**
+     * Include property contracts alongside the methods and constants that apidoc passes to subinterfaces.
+     *
+     * @param InterfaceDoc $interface
+     */
+    protected function updateSubInterfaceInheritance($interface): void
+    {
+        foreach ($interface->implementedBy as $name) {
+            $type = $this->getType($name);
+
+            if ($type instanceof InterfaceDoc || ($type instanceof ClassDoc && $type->isAbstract)) {
+                $type->properties += $interface->properties;
+            }
+        }
+
+        parent::updateSubInterfaceInheritance($interface);
     }
 
     /**

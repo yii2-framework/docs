@@ -1,0 +1,40 @@
+{
+    "id": "ui-awesome/html-purifier",
+    "name": "HTML Purifier",
+    "summary": "Purifies untrusted HTML5 with an allowlist policy that rebuilds markup from a standard HTML5 parser.",
+    "family": "ui-awesome",
+    "topic": "html-views",
+    "tags": ["html", "sanitization", "rendering"],
+    "ecosystems": ["php"],
+    "kind": "library",
+    "php": "^8.4",
+    "compatibility": [
+        {
+            "ecosystem": "php",
+            "constraint": "^8.4",
+            "evidence": "https://github.com/ui-awesome/html-purifier/blob/552495c72288e65ead4610742a51865b35fbe597/composer.json"
+        }
+    ],
+    "docsUrl": "/extensions/html-purifier/",
+    "repository": "https://github.com/ui-awesome/html-purifier",
+    "license": "BSD-3-Clause",
+    "maintainer": {
+        "name": "Wilmer Arambula",
+        "url": "https://github.com/terabytesoftw"
+    },
+    "relationship": "maintained",
+    "relationshipEvidence": "https://github.com/ui-awesome/html-purifier/blob/552495c72288e65ead4610742a51865b35fbe597/composer.json",
+    "provenance": {
+        "ref": "main",
+        "commit": "552495c72288e65ead4610742a51865b35fbe597",
+        "reviewedAt": "2026-12-29",
+        "url": "https://github.com/ui-awesome/html-purifier/blob/552495c72288e65ead4610742a51865b35fbe597/composer.json",
+        "kind": "source"
+    },
+    "stats": {
+        "downloadsMonthly": 0,
+        "downloadsTotal": 0,
+        "favers": 1,
+        "fetchedAt": "2026-12-29"
+    }
+}
